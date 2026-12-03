@@ -477,7 +477,7 @@ Confirm eligible Google Calendar appointments with Ringee AI phone calls and rea
 - **Needs:** Ringee, Google Calendar, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Calendar OAuth2, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Accepted for publication with disclosed live-validation limits; final merge, deployment and submission authorization pending
+- **Publication:** Published on Ringee.io and GitHub; submitted to n8n on 2026-12-03, pending human review; live-validation limits disclosed
 
 **Prerequisites**
 

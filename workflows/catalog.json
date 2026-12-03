@@ -597,7 +597,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Accepted for publication with disclosed live-validation limits; final merge, deployment and submission authorization pending",
+      "publicationStatus": "Published on Ringee.io and GitHub; submitted to n8n on 2026-12-03, pending human review; live-validation limits disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "appointment",
@@ -621,7 +621,7 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "qaScope": "Owner-accepted local validation and production read-only result mapping. Live Calendar intake, contact write/new initiation/elapsed waits and optional output writes remain unverified and disclosed.",
         "coreIntegrations": [
           "Ringee",
           "Google Calendar"

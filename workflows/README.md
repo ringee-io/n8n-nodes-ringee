@@ -18,7 +18,7 @@ Importable n8n workflows that put Ringee AI phone calls to work. Each one is a c
 | 09 | [Post call summaries and transcripts to Slack automatically with Ringee](09-call-transcripts-to-slack.json) | Ringee, Slack | Sales and support teams that review calls. | Not published (draft) |
 | 10 | [AI agent that makes phone calls with Ringee tools in n8n](10-ai-agent-that-makes-phone-calls.json) | Ringee, An LLM provider (OpenAI in the template) | Teams building AI assistants and automation agencies. | Not published (draft) |
 | Alt | [AI appointment reminder with plain HTTP Request nodes (no community node needed)](alternatives/01-ai-appointment-reminder-http-request.json) | Ringee (HTTP API), Google Calendar | n8n Cloud users and anyone evaluating Ringee. | Not published (draft) |
-| Commercial 01 | [Automatically confirm Google Calendar appointments with Ringee AI phone calls](commercial/01-appointment-confirmation/workflow.json) | Ringee, Google Calendar, Google Sheets, Slack | Clinics, consultants, real estate teams, appointment businesses and automation agencies. | Accepted for publication with disclosed live-validation limits; final merge, deployment and submission authorization pending |
+| Commercial 01 | [Automatically confirm Google Calendar appointments with Ringee AI phone calls](commercial/01-appointment-confirmation/workflow.json) | Ringee, Google Calendar, Google Sheets, Slack | Clinics, consultants, real estate teams, appointment businesses and automation agencies. | Published on Ringee.io and GitHub; submitted to n8n on 2026-12-03, pending human review; live-validation limits disclosed |
 
 Full descriptions, prerequisites, configuration steps and expected results: [docs/workflow-templates.md](../docs/workflow-templates.md).
 
