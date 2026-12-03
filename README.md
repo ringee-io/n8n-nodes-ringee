@@ -187,6 +187,10 @@ See [docs/ai-agent-tools.md](docs/ai-agent-tools.md) and [template 10](workflows
 
 ## Workflow templates
 
+[Confirm Google Calendar appointments with Ringee AI phone calls](workflows/commercial/01-appointment-confirmation/README.md): an inactive commercial workflow using published Ringee **0.1.2**, stable event call keys, explicit permission checks and bounded result reads. Calendar color updates, Sheets logging and Slack alerts are optional; the guide explains how to configure or remove them.
+
+[Download JSON](workflows/commercial/01-appointment-confirmation/workflow.json) · [Exact diagram](workflows/commercial/01-appointment-confirmation/workflow.svg) · [Acceptance and publication status](docs/distribution/appointment-publication-request.md). Existing local validation and production read-only evidence were accepted for publication; untested live operations are disclosed. No new npm version is needed.
+
 Twelve importable workflows in [`workflows/`](workflows/), documented in [docs/workflow-templates.md](docs/workflow-templates.md):
 
 | #   | Template                                                                                                                  |

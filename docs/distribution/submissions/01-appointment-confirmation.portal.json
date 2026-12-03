@@ -1,0 +1,71 @@
+{
+	"preparedOn": "2026-12-03",
+	"draftReference": "24211",
+	"draftUrl": "https://creators.n8n.io/workflows/24211/edit",
+	"observedGeneratedTitle": "Confirm Google Calendar appointments with Ringee AI calls and Slack",
+	"workflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+	"humanReviewSubmitted": false,
+	"finalAuthorizationRequired": true,
+	"fields": [
+		{
+			"uid": "14_25",
+			"value": "Find eligible Google Calendar appointments, place an authorized Ringee AI confirmation call and read the actual outcome in Ringee. Optional outputs color Calendar events, log results to Sheets and post Slack references."
+		},
+		{
+			"uid": "14_30",
+			"value": "Every 15 minutes, load the reminder window, permitted calling days/hours, a stable client namespace and the per-run call limit. Calls are disabled by default; the default limit is one and the hard cap is five."
+		},
+		{
+			"uid": "14_32",
+			"value": "Read all pages of timed source Calendar appointments in the configured reminder window. Extract the phone, name, timezone, permission evidence and prior-attempt count from the documented event-description labels."
+		},
+		{
+			"uid": "14_34",
+			"value": "Validate source consent, authorization, a current suppression check, explicit do-not-call state, recipient-local hours and no prior attempt. Hold missing or ineligible records for manual review. No public DNC-query operation is assumed."
+		},
+		{
+			"uid": "14_36",
+			"value": "Process eligible records serially within the execution, recheck hours immediately before dialing, and upsert the Ringee contact. Use the persistent event identity and namespace for a stable call key."
+		},
+		{
+			"uid": "14_38",
+			"value": "Start the configured reminder-agent call with its idempotency key. Withdraw queued work and reconcile it; use two bounded result reads for delayed analysis. Never start a replacement call because the result is missing."
+		},
+		{
+			"uid": "14_40",
+			"value": "Classify the actual confirmed, cannot_attend or unresolved result. Optional connected outputs copy it to Sheets, color the existing event and post a Slack reference. Configure or remove those outputs; the core conversation and its outcome remain in Ringee."
+		},
+		{
+			"uid": "14_45",
+			"value": "Install verified n8n-nodes-ringee 0.1.2 through the Cloud editor or supported self-hosted Community nodes. Import the exact JSON as a new inactive workflow. Store the workspace Custom Integration key in a native Ringee API credential; keep callsEnabled=false during setup."
+		},
+		{
+			"uid": "14_47",
+			"value": "Connect Google Calendar OAuth and select the source calendar in Find upcoming appointments. Add Phone, Name, Email, Timezone, Consent, ConsentRecordedAt, Authorized, SuppressionChecked, DoNotCall and AttemptCount labels to event descriptions using genuine evidence."
+		},
+		{
+			"uid": "14_49",
+			"value": "Choose optional outputs. To omit all three, remove Save actual call result, Color the existing appointment and Notify the responsible team, then connect Business result directly to Pace the next record. Keep Calendar intake. Retain selected outputs in their original order with their error branches."
+		},
+		{
+			"uid": "14_51",
+			"value": "Configure only retained outputs: Calendar OAuth edit access and the same source calendar; Sheets OAuth, document/tab and recordId, callKey, call_id, status, outcome, summary, sentiment, route, attemptCount columns with recordId matching; Slack OAuth and a channel it may post to. An unconfigured connected node can stop the run."
+		},
+		{
+			"uid": "14_53",
+			"value": "Set a unique stable clientNamespace, reminderMinutes, permitted recipient-local hours/days and maxCallsPerRun. Select a reminders_notifications voice agent and refresh its actual first_name/notification fields. Configure the source and retained destinations before activating your own copy. Use genuine recipient permission; never clear call keys to force a retry."
+		},
+		{
+			"uid": "14_58",
+			"value": "Core: published Ringee 0.1.2, Google Calendar intake OAuth, configured Ringee reminder agent/caller, credits and recipient permission. Calendar edit permission, Sheets and Slack credentials are needed only for outputs retained in your copy."
+		},
+		{
+			"uid": "14_62",
+			"value": "Omit Calendar colors, Sheets logging and Slack notifications using the explicit remove-and-reconnect setup. Adjust the reminder interval, calling days/hours and per-run cap without changing stable source identities. There is no public hard spending-budget or DNC-query operation."
+		},
+		{
+			"uid": "14_65",
+			"value": "Validation: local n8n 2.49.7 / published Ringee 0.1.2 with mocks and fixtures; exact Cloud import and production read-only mapping passed on genuine confirmed/cannot_attend records. No live Calendar read/write, Sheets upsert, Slack post, new contact write or new telephone call was performed. New initiation and elapsed waits have local coverage only. The owner accepted this disclosed scope for publication.\n\n![Workflow diagram](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/01-appointment-confirmation/workflow.svg)"
+		}
+	]
+}

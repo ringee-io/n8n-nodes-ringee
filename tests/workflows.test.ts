@@ -58,11 +58,13 @@ const catalog = (
 		templates: CatalogEntry[];
 	}
 ).templates;
-const workflows = catalog.map((entry) => ({
-	entry,
-	workflow: JSON.parse(readFileSync(join(workflowDir, entry.file), 'utf8')) as Workflow,
-	raw: readFileSync(join(workflowDir, entry.file), 'utf8'),
-}));
+const workflows = catalog
+	.filter((entry) => !entry.file.startsWith('commercial/'))
+	.map((entry) => ({
+		entry,
+		workflow: JSON.parse(readFileSync(join(workflowDir, entry.file), 'utf8')) as Workflow,
+		raw: readFileSync(join(workflowDir, entry.file), 'utf8'),
+	}));
 
 /** The n8n nodes the templates use, with the versions they were checked against (n8n 2.x). */
 const KNOWN: Record<string, number[]> = {
@@ -227,6 +229,9 @@ describe('the catalog', () => {
 		const onDisk = [
 			...readdirSync(workflowDir).filter((f) => f.endsWith('.json') && f !== 'catalog.json'),
 			...readdirSync(join(workflowDir, 'alternatives')).map((f) => `alternatives/${f}`),
+			...readdirSync(join(workflowDir, 'commercial'), { withFileTypes: true })
+				.filter((entry) => entry.isDirectory())
+				.map((entry) => `commercial/${entry.name}/workflow.json`),
 		].sort();
 		expect(catalog.map((c) => c.file).sort()).toEqual(onDisk);
 		expect(new Set(catalog.map((c) => c.id)).size).toBe(catalog.length);
