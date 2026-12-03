@@ -24,7 +24,8 @@
     "pendingSubmissionLimit": 1,
     "profileComplete": null,
     "dashboardRecheckedOn": "2026-12-03",
-    "profileCheckNote": "Deferred when Chrome changed under manual use; no profile edits or submission."
+    "profileCheckNote": "Authenticated edisonjpp dashboard rechecked; no templates shared. First clean JSON uploaded in visible submission form; Terms unchecked and Submit for AI review not clicked.",
+    "guidelinesReviewedOn": "2026-12-03"
   },
   "templates": [
     {
@@ -36,9 +37,9 @@
       "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
-      "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
-      "n8nSubmissionStatus": "Planned",
+      "ringeeWebsiteStatus": "Implemented",
+      "githubStatus": "Published on GitHub",
+      "n8nSubmissionStatus": "Implemented",
       "submissionDate": null,
       "submissionReference": null,
       "reviewStatus": null,
@@ -46,7 +47,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/01-appointment-confirmation/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
       "plannedGithubPath": "workflows/commercial/01-appointment-confirmation/workflow.json",
       "metrics": {
@@ -56,20 +57,32 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Connect Google Calendar, Google Sheets and Slack demo resources; verify destination writes using the existing genuine reminder results. Then request website deployment and official submission authorization.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
-        "connectedServices": "Pending",
-        "cloudImport": "Passed",
-        "cloudExecution": "Pending",
-        "telephone": "Not run; no billable call authorized"
+        "productionApi": "Passed; existing reminder calls and results read using published 0.1.2; confirmed/cannot_attend accepted by original template result nodes",
+        "connectedServices": "Pending native Google Calendar, Google Sheets and Slack OAuth credentials and dedicated demo destinations",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
+        "cloudExecution": "Partial pass: native production reads and exact Read call result / Final status and analysis? / Business result nodes on two genuine historical calls; no complete connected-service run",
+        "telephone": "Historical genuine calls reused; zero new calls; new initiation and in-flight asynchronous lifecycle not tested in this session"
       },
       "releaseEligible": false,
       "releaseBlockers": [
-        "Connected-service acceptance incomplete",
-        "Business outcome acceptance incomplete"
-      ]
+        "Google Calendar/Sheets/Slack OAuth and demo destinations missing",
+        "Actual Calendar event color, results-sheet upsert and team notification not verified",
+        "Production deployment and official n8n submission need final owner authorization"
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true,
+      "submissionPreparation": {
+        "jsonUploadedToVisiblePortal": true,
+        "sourceSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+        "termsAccepted": false,
+        "submitted": false,
+        "pricing": "Free",
+        "preparedOn": "2026-12-03"
+      }
     },
     {
       "slug": "02-lead-qualification",
@@ -81,7 +94,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -90,7 +103,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/02-lead-qualification/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
       "plannedGithubPath": "workflows/commercial/02-lead-qualification/workflow.json",
       "metrics": {
@@ -100,12 +113,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -113,7 +126,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "03-instant-inbound-leads",
@@ -125,7 +141,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -134,7 +150,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/03-instant-inbound-leads/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
       "plannedGithubPath": "workflows/commercial/03-instant-inbound-leads/workflow.json",
       "metrics": {
@@ -144,12 +160,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -157,7 +173,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "04-missed-call-recovery",
@@ -169,7 +188,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -178,7 +197,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/04-missed-call-recovery/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
       "plannedGithubPath": "workflows/commercial/04-missed-call-recovery/workflow.json",
       "metrics": {
@@ -188,12 +207,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -201,7 +220,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "05-ai-agent-phone-tool",
@@ -213,7 +235,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -222,7 +244,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
       "plannedGithubPath": "workflows/commercial/05-ai-agent-phone-tool/workflow.json",
       "metrics": {
@@ -232,12 +254,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -245,7 +267,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "06-crm-sales-follow-up",
@@ -257,7 +282,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -266,7 +291,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/06-crm-sales-follow-up/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
       "plannedGithubPath": "workflows/commercial/06-crm-sales-follow-up/workflow.json",
       "metrics": {
@@ -276,12 +301,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -289,7 +314,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "07-call-summary-to-crm",
@@ -301,7 +329,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -310,7 +338,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/07-call-summary-to-crm/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
       "plannedGithubPath": "workflows/commercial/07-call-summary-to-crm/workflow.json",
       "metrics": {
@@ -320,12 +348,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -333,7 +361,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "08-ai-receptionist-handoff",
@@ -345,7 +376,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -354,7 +385,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
       "plannedGithubPath": "workflows/commercial/08-ai-receptionist-handoff/workflow.json",
       "metrics": {
@@ -364,12 +395,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -377,7 +408,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "09-ai-appointment-booking",
@@ -389,7 +423,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -398,7 +432,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/09-ai-appointment-booking/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
       "plannedGithubPath": "workflows/commercial/09-ai-appointment-booking/workflow.json",
       "metrics": {
@@ -408,12 +442,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -421,7 +455,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "10-authorized-payment-reminders",
@@ -433,7 +470,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -442,7 +479,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/10-authorized-payment-reminders/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
       "plannedGithubPath": "workflows/commercial/10-authorized-payment-reminders/workflow.json",
       "metrics": {
@@ -452,12 +489,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -465,7 +502,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "11-controlled-sheet-calling",
@@ -477,7 +517,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -486,7 +526,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/11-controlled-sheet-calling/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
       "plannedGithubPath": "workflows/commercial/11-controlled-sheet-calling/workflow.json",
       "metrics": {
@@ -496,12 +536,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -509,7 +549,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     },
     {
       "slug": "12-sales-call-performance-report",
@@ -521,7 +564,7 @@
       "liveServiceAcceptance": false,
       "cloudExecutionValidated": false,
       "ringeeWebsiteStatus": "Planned",
-      "githubStatus": "Planned",
+      "githubStatus": "Published on GitHub",
       "n8nSubmissionStatus": "Planned",
       "submissionDate": null,
       "submissionReference": null,
@@ -530,7 +573,7 @@
       "approvalDate": null,
       "officialPublicationUrl": null,
       "ringeePublishedUrl": null,
-      "githubPublishedUrl": null,
+      "githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/12-sales-call-performance-report/workflow.json",
       "plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
       "plannedGithubPath": "workflows/commercial/12-sales-call-performance-report/workflow.json",
       "metrics": {
@@ -540,12 +583,12 @@
         "firstSuccessfulCalls": null,
         "payingCustomers": null
       },
-      "nextAction": "Complete native Cloud reads and connected-service acceptance; retain inactive/calls-disabled state.",
+      "nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
       "acceptance": {
         "mocked": "Passed; see qa-evidence.json",
-        "productionApi": "Shared credential, agent selector and variable mapper passed; execution reads pending",
+        "productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
         "connectedServices": "Pending",
-        "cloudImport": "Pending",
+        "cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
         "cloudExecution": "Pending",
         "telephone": "Not run; no billable call authorized"
       },
@@ -553,7 +596,10 @@
       "releaseBlockers": [
         "Connected-service acceptance incomplete",
         "Business outcome acceptance incomplete"
-      ]
+      ],
+      "githubPublicationStage": "Public candidate branch; acceptance release pending",
+      "githubPublicationDate": "2026-12-03",
+      "cloudImportValidated": true
     }
   ],
   "acceptanceEnvironment": {
@@ -566,6 +612,19 @@
     "productionAgentSelector": "Passed: native list populated from the production workspace",
     "productionVariableMapper": "Passed after refreshing fields for the selected existing agent",
     "paidCallsPlaced": 0,
-    "serviceCredentialInventory": "Only Ringee credential configured; Google Calendar, Sheets, Slack, HubSpot and model acceptance pending."
+    "serviceCredentialInventory": "Only Ringee credential configured; appointment template requires Google Calendar, Google Sheets and Slack OAuth. Other services outside current scope.",
+    "productionReadOnlyExecution": "Passed: agents, caller resources, AI call list/result, call list/detail and contact search",
+    "allTwelveCloudImports": "Passed and read back; no activation or commercial executions"
+  },
+  "activeAcceptanceScope": {
+    "slug": "01-appointment-confirmation",
+    "ownerInstruction": "Complete pending read-only production checks; accept only first appointment template. Do not repeat completed checks or perform end-to-end tests for remaining eleven.",
+    "recordedOn": "2026-12-03"
+  },
+  "publicationAuthorization": {
+    "commitAndPush": "Authorized by owner; public candidate branch pushed",
+    "productionDeployment": false,
+    "officialN8nSubmission": false,
+    "billableCalls": false
   }
 }

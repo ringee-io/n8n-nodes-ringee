@@ -6,11 +6,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const base = new URL(process.argv[2] ?? 'http://127.0.0.1:4313');
+const production = process.argv.includes('--production');
 if (!['127.0.0.1', 'localhost'].includes(base.hostname)) throw new Error('Use a loopback preview');
 const site = 'https://www.ringee.io';
+const templateSlug = process.argv.find((arg) => arg.startsWith('--template='))?.slice(11);
 const templates = JSON.parse(readFileSync(join(root, 'workflows/catalog.json'))).templates.filter(
-	(t) => t.commercial,
+	(t) => t.commercial && (!templateSlug || t.commercial.slug === templateSlug),
 );
+if (!templates.length) throw new Error('No matching template selected');
 const seo = JSON.parse(readFileSync(join(root, 'docs/distribution/seo-metadata.json'))).pages;
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 async function get(path, expected = 200) {
@@ -53,9 +56,9 @@ for (const t of templates) {
 		if (!html.includes(key + '=' + value))
 			throw new Error('Missing campaign field: ' + slug + ' ' + key);
 	}
-	const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
-		(m) => JSON.parse(m[1]),
-	);
+	const ld = [
+		...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+	].map((m) => JSON.parse(m[1]));
 	const code = ld.find((x) => x['@type'] === 'SoftwareSourceCode');
 	if (code?.url !== site + path || code.downloadUrl !== site + download)
 		throw new Error('Structured data: ' + slug);
@@ -82,8 +85,9 @@ for (const page of pages) {
 await get('/integrations/n8n/templates/unknown-template', 404);
 const report = {
 	verifiedOn: '2026-12-03',
-	scope:
-		'Disposable local Next.js preview. Production auth middleware/fonts unchanged and not exercised.',
+	scope: production
+		? 'Isolated Next.js production build with unchanged production middleware and fonts. Read-only marketing routes, downloads and diagrams; no authenticated customer journeys.'
+		: 'Disposable local Next.js preview. Production auth middleware/fonts unchanged and not exercised.',
 	indexStatus: 200,
 	sitemapStatus: 200,
 	unknownSlugStatus: 404,
@@ -94,5 +98,7 @@ writeFileSync(
 	JSON.stringify(report, null, 2) + '\n',
 );
 console.log(
-	'Verified all 12 pages and download hashes, collection, sitemap and unknown-slug handling.',
+	'Verified ' +
+		pages.length +
+		' selected pages and download hashes, collection, sitemap and unknown-slug handling.',
 );

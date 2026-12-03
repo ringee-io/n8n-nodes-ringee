@@ -10,9 +10,35 @@ import { format } from 'prettier';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const source = resolve(process.argv[2] ?? join(root, '..', 'ringee'));
 const output = join(root, 'docs/distribution/website');
-const entries = JSON.parse(readFileSync(join(root, 'workflows/catalog.json'))).templates.filter(
+let entries = JSON.parse(readFileSync(join(root, 'workflows/catalog.json'))).templates.filter(
 	(t) => t.commercial,
 );
+const templateSlug = process.argv.find((arg) => arg.startsWith('--template='))?.slice(11);
+if (templateSlug) {
+	entries = entries.filter((t) => t.commercial.slug === templateSlug);
+	if (!entries.length) throw new Error('Unknown commercial template: ' + templateSlug);
+}
+const eligibleOnly = process.argv.includes('--eligible-only');
+if (eligibleOnly) {
+	const tracker = JSON.parse(
+		readFileSync(join(root, 'docs/distribution/publication-tracker.json')),
+	);
+	const eligible = new Set(
+		tracker.templates
+			.filter(
+				(t) =>
+					t.releaseEligible === true &&
+					t.liveServiceAcceptance === true &&
+					t.cloudExecutionValidated === true,
+			)
+			.map((t) => t.slug),
+	);
+	entries = entries.filter((t) => eligible.has(t.commercial.slug));
+	if (!entries.length)
+		throw new Error(
+			'No templates have completed connected-service and Cloud acceptance. No publication overlay was changed.',
+		);
+}
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 const manifest = [];
 const put = (path, text) => {
@@ -225,7 +251,8 @@ const faqs = {
 		],
 	],
 };
-const data = entries.map((t, i) => {
+const data = entries.map((t) => {
+	const i = Number(t.commercial.slug.slice(0, 2)) - 1;
 	const readme = readFileSync(join(root, 'workflows', dirname(t.file), 'README.md'), 'utf8');
 	const setup = readme.split('## Install and configure\n\n')[1].split('\n\n')[1];
 	const columns = [...readme.matchAll(/- \*\*([^*]+)\*\*: ([^\n]+)/g)].map((m) => ({
@@ -348,16 +375,40 @@ for (const entry of manifest.filter((file) => /\.tsx?$/.test(file.path))) {
 	const file = join(output, entry.artifactPath);
 	const formatted = await format(readFileSync(file, 'utf8'), {
 		...frontendFormat,
-		filepath: entry.path,
+		filepath: join(source, entry.path),
 	});
 	writeFileSync(file, formatted);
 	entry.sha256 = sha(formatted);
+}
+// The existing frontend imports this stylesheet directly. Reuse its locked version.
+const frontendPackagePath = 'apps/frontend/package.json';
+const frontendPackage = readFileSync(join(source, frontendPackagePath), 'utf8');
+if (!JSON.parse(frontendPackage).dependencies['react-resizable']) {
+	const updatedPackage = frontendPackage.replace(
+		'    "react-resizable-panels":',
+		'    "react-resizable": "3.1.3",\n    "react-resizable-panels":',
+	);
+	const lock = readFileSync(join(source, 'pnpm-lock.yaml'), 'utf8');
+	if (updatedPackage === frontendPackage || !lock.includes('  react-resizable@3.1.3:'))
+		throw new Error('Review the frontend dependency baseline before preparing publication.');
+	put(frontendPackagePath, updatedPackage);
+	put(
+		'pnpm-lock.yaml',
+		lock.replace(
+			'      react-resizable-panels:',
+			'      react-resizable:\n        specifier: 3.1.3\n        version: 3.1.3(react-dom@19.0.3(react@19.0.3))(react@19.0.3)\n      react-resizable-panels:',
+		),
+	);
 }
 writeFileSync(
 	join(output, 'manifest.json'),
 	JSON.stringify(
 		{
-			scope: 'Local overlay only. No deployment, commit, push or production API change.',
+			templateSlugs: entries.map((t) => t.commercial.slug),
+			acceptanceApproved: eligibleOnly,
+			scope: eligibleOnly
+				? 'Acceptance-approved publication overlay. Deployment still requires owner authorization.'
+				: 'All-candidate review overlay. Check acceptance eligibility before production deployment.',
 			files: manifest,
 		},
 		null,

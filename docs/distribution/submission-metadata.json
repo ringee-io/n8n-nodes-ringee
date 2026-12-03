@@ -29,21 +29,28 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
-      "estimatedSetup": "25–45 minutes",
+      "estimatedSetup": "25\u201345 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/01-appointment-confirmation/workflow.json",
       "description": "docs/distribution/submissions/01-appointment-confirmation.md",
       "image": "workflows/commercial/01-appointment-confirmation/workflow.svg",
-      "imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
+      "imageStatus": "Actual SVG graph is publicly available on the candidate commit; include it with the final description per community-node guideline.",
       "promotionStatus": "Review links and generated description under current portal guidelines before submission.",
       "workflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
-      "officialUrl": null
+      "officialUrl": null,
+      "acceptanceStatus": "Production reads and genuine outcome mapping passed; Calendar/Sheets/Slack acceptance pending",
+      "portalPreparation": {
+        "jsonUploaded": true,
+        "submitted": false,
+        "termsAccepted": false
+      },
+      "publicImageUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/01-appointment-confirmation/workflow.svg"
     },
     {
       "slug": "02-lead-qualification",
@@ -70,13 +77,13 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
-      "estimatedSetup": "25–45 minutes",
+      "estimatedSetup": "25\u201345 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/02-lead-qualification/workflow.json",
       "description": "docs/distribution/submissions/02-lead-qualification.md",
@@ -115,13 +122,13 @@
         "n8n HTTP Header Auth for the intake webhook"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
-      "estimatedSetup": "30–50 minutes",
+      "estimatedSetup": "30\u201350 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/03-instant-inbound-leads/workflow.json",
       "description": "docs/distribution/submissions/03-instant-inbound-leads.md",
@@ -157,14 +164,14 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
         "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
       ],
-      "estimatedSetup": "30–50 minutes",
+      "estimatedSetup": "30\u201350 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/04-missed-call-recovery/workflow.json",
       "description": "docs/distribution/submissions/04-missed-call-recovery.md",
@@ -204,13 +211,13 @@
         "Chat-model API credential"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
-      "estimatedSetup": "35–60 minutes",
+      "estimatedSetup": "35\u201360 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/05-ai-agent-phone-tool/workflow.json",
       "description": "docs/distribution/submissions/05-ai-agent-phone-tool.md",
@@ -249,13 +256,13 @@
         "n8n HTTP Header Auth for the intake webhook"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
-      "estimatedSetup": "30–50 minutes",
+      "estimatedSetup": "30\u201350 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/06-crm-sales-follow-up/workflow.json",
       "description": "docs/distribution/submissions/06-crm-sales-follow-up.md",
@@ -293,12 +300,12 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
       ],
-      "estimatedSetup": "25–45 minutes",
+      "estimatedSetup": "25\u201345 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/07-call-summary-to-crm/workflow.json",
       "description": "docs/distribution/submissions/07-call-summary-to-crm.md",
@@ -336,12 +343,12 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
       ],
-      "estimatedSetup": "25–45 minutes",
+      "estimatedSetup": "25\u201345 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/08-ai-receptionist-handoff/workflow.json",
       "description": "docs/distribution/submissions/08-ai-receptionist-handoff.md",
@@ -377,14 +384,14 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
         "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
       ],
-      "estimatedSetup": "30–50 minutes",
+      "estimatedSetup": "30\u201350 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/09-ai-appointment-booking/workflow.json",
       "description": "docs/distribution/submissions/09-ai-appointment-booking.md",
@@ -419,13 +426,13 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
-      "estimatedSetup": "25–45 minutes",
+      "estimatedSetup": "25\u201345 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/10-authorized-payment-reminders/workflow.json",
       "description": "docs/distribution/submissions/10-authorized-payment-reminders.md",
@@ -460,13 +467,13 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
-      "estimatedSetup": "25–45 minutes",
+      "estimatedSetup": "25\u201345 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/11-controlled-sheet-calling/workflow.json",
       "description": "docs/distribution/submissions/11-controlled-sheet-calling.md",
@@ -499,11 +506,11 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
         "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
         "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation."
       ],
-      "estimatedSetup": "15–25 minutes",
+      "estimatedSetup": "15\u201325 minutes",
       "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
       "workflow": "workflows/commercial/12-sales-call-performance-report/workflow.json",
       "description": "docs/distribution/submissions/12-sales-call-performance-report.md",

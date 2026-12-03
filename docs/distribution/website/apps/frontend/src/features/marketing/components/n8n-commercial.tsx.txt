@@ -24,7 +24,7 @@ export function CommercialN8nTemplateCollection() {
         <SectionHeading
           eyebrow='Workflow collection'
           title='A useful phone call, connected to the next step'
-          description='Twelve practical automations for appointments, sales and customer operations. Each includes an importable workflow and a complete setup guide.'
+          description='Practical automations for appointments, sales and customer operations. Each includes an importable workflow and a complete setup guide.'
           align='left'
         />
         <div className='mt-8 grid gap-4 sm:grid-cols-2'>
@@ -95,10 +95,10 @@ export function CommercialN8nTemplatePage({
           { name: template.title, href: path }
         ]}
       >
-        <Section className='pb-12 pt-8'>
+        <Section className='pt-8 pb-12'>
           <Container>
             <Eyebrow>Ringee × n8n workflow</Eyebrow>
-            <h1 className='mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl'>
+            <h1 className='mt-4 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl'>
               {template.title}
             </h1>
             <p className='text-muted-foreground mt-5 text-lg leading-relaxed'>
@@ -321,11 +321,12 @@ export function CommercialN8nTemplatePage({
               automation.
             </p>
             <p className='text-muted-foreground mt-4 text-base'>
-              The collection has passed local execution checks with the
-              published Ringee node and simulated services. Connected-service
+              Local execution checks use the published Ringee node and simulated
+              services. Production API reads and appointment outcome mapping
+              also passed in n8n Cloud using existing calls. Connected-service
               and telephone acceptance are tracked separately in the{' '}
               <N8nLink
-                href='https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/distribution/publication-tracker.md'
+                href='https://github.com/ringee-io/n8n-nodes-ringee/blob/release/commercial-workflows-20261203/docs/distribution/publication-tracker.md'
                 action='documentation'
                 placement='template_acceptance'
                 templateId={template.slug}
@@ -347,7 +348,7 @@ export function CommercialN8nTemplatePage({
           </Container>
         </Section>
 
-        <Section className='pb-12 pt-8'>
+        <Section className='pt-8 pb-12'>
           <Container>
             <div className='flex flex-wrap gap-5'>
               <N8nLink

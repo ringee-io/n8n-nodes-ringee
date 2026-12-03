@@ -1,6 +1,6 @@
 # Official n8n submission requirements
 
-Research and authenticated Chrome form observations: **2 December 2026**. The dashboard was rechecked on **3 December** and still showed no shared templates and three remaining to creator verification. Recheck account-specific limits and the final form when submitting. No hidden submission API was used.
+Research and authenticated Chrome form observations: **2–3 December 2026**. The current guideline page was read in full on 3 December. The dashboard was rechecked on **3 December** and still showed no shared templates and three remaining to creator verification. Recheck account-specific limits and the final form when submitting. No hidden submission API was used.
 
 ## Primary sources
 
@@ -12,18 +12,18 @@ Research and authenticated Chrome form observations: **2 December 2026**. The da
 
 ## Observed account and form
 
-| Item | Evidence and consequence |
-| --- | --- |
-| Account | Authenticated creator `edisonjpp`; no shared templates shown on its dashboard. |
-| Node verification | Ringee package **0.1.2** shown LIVE on Nodes. This does not make the creator verified. |
-| Creator status | Dashboard said to publish three more templates to become verified. Treat this as a new creator account. |
-| Current limit | One pending submission at a time. Do not bypass the queue or create another account. |
-| Verified tier | Portal explained verification after three approved templates, batches of up to four and paid-template access. This account has not reached that tier. |
-| Submission format | “Share new template” accepts a workflow JSON upload. The portal explains that it generates the title and description from the JSON. No public n8n workflow URL was required in the observed initial step. |
-| Pricing | Free selected in the observed form. These files are free workflow exports. Calling and model services have their own usage costs. |
-| Confirmation | Form includes agreement to Terms and acknowledgment of the submission guidelines. It was left unchecked. |
-| Final action | “Submit for AI review” was disabled before upload/agreement. It was never clicked. |
-| Profile requirements | Profile completeness and any later onboarding requirements have not been fully verified. Chrome changed under manual use during the profile check, so browser actions stopped. Inspect them before submission; do not assume node verification satisfies them. |
+| Item                 | Evidence and consequence                                                                                                                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Account              | Authenticated creator `edisonjpp`; no shared templates shown on its dashboard.                                                                                                                            |
+| Node verification    | Ringee package **0.1.2** shown LIVE on Nodes. This does not make the creator verified.                                                                                                                    |
+| Creator status       | Dashboard said to publish three more templates to become verified. Treat this as a new creator account.                                                                                                   |
+| Current limit        | One pending submission at a time. Do not bypass the queue or create another account.                                                                                                                      |
+| Verified tier        | Portal explained verification after three approved templates, batches of up to four and paid-template access. This account has not reached that tier.                                                     |
+| Submission format    | “Share new template” accepts a workflow JSON upload. The portal explains that it generates the title and description from the JSON. No public n8n workflow URL was required in the observed initial step. |
+| Pricing              | Free selected in the observed form. These files are free workflow exports. Calling and model services have their own usage costs.                                                                         |
+| Confirmation         | Form includes agreement to Terms and acknowledgment of the submission guidelines. It was left unchecked.                                                                                                  |
+| Final action         | “Submit for AI review” was disabled before upload/agreement. It was never clicked. The exact first-template JSON was uploaded on 3 December; Terms remained unchecked and submission stayed disabled.     |
+| Profile requirements | Profile completeness and any later onboarding requirements have not been fully verified. Inspect them before submission; do not assume node verification satisfies them.                                  |
 
 No submission ID, review date, approval date or official template URL exists for these twelve candidates.
 
@@ -54,3 +54,5 @@ The pages inspected did not establish a blanket permission for promotional copy 
 7. With the next available slot, continue P0 in order: qualification, instant inbound leads, missed calls, AI Agent tool. Continue P1 after those submissions, observing the account's current limit each time.
 
 Do not add official-library links to Ringee pages until those pages actually exist. Submission slots and review timing are controlled by n8n; no review or publication date has been promised.
+
+Current scope: only appointment confirmation is being accepted for the first submission. The other eleven descriptions remain prepared; no extra end-to-end tests or submissions are scheduled now.

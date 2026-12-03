@@ -1,85 +1,45 @@
 # Automatically confirm Google Calendar appointments with Ringee AI phone calls
 
-Replace manual appointment confirmations with consent-checked AI calls and a visible confirmation status on each Calendar event.
+Confirm upcoming appointments with an AI phone conversation, save the actual call outcome and show your team which appointments need attention.
 
-[Review workflow JSON](../../../workflows/commercial/01-appointment-confirmation/workflow.json) · [Example input](../../../workflows/commercial/01-appointment-confirmation/example-input.json) · [Workflow graph](../../../workflows/commercial/01-appointment-confirmation/workflow.svg) · [Distribution and QA](../../../docs/distribution/README.md)
+For clinics, consultants, real estate teams and agencies that already have permission to contact their appointment guests.
 
-## Business problem and audience
-
-Replace manual appointment confirmations with consent-checked AI calls and a visible confirmation status on each Calendar event.
-
-For Clinics, consultants, real estate teams, appointment businesses and automation agencies.
+![Appointment confirmation workflow](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/01-appointment-confirmation/workflow.svg)
 
 ## How it works
 
-A schedule reads timed Google Calendar events in a configurable reminder window. Eligible guests receive one reminder call; supported confirmed/cannot_attend outcomes color the existing event, and unresolved conversations go to the team.
+Every 15 minutes, Google Calendar reads timed appointments in the configured reminder window. The workflow checks phone, permission evidence, suppression state, previous attempts and recipient-local calling hours. Eligible records are processed serially, with one call per run by default.
 
-Expected outcome: A customer confirmation, a cancellation signal or a clear manual follow-up record.
+Ringee starts an authorized reminder call with a stable event-based idempotency key. A queued call is withdrawn before it drifts outside the allowed window. Two bounded result reads preserve delayed or missing analysis as a manual-review state. There is no automatic redial.
 
-## Requirements and credentials
+The actual confirmed outcome colors the existing event green. cannot_attend colors it red; unresolved outcomes use yellow. The workflow records the result in Google Sheets and sends the responsible Slack team a reference for follow-up. It does not delete or reschedule the appointment.
 
-- Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.
-- Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.
-- Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.
-- A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.
-- Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.
+## Requirements
 
-Credentials: Ringee API; Google Calendar OAuth2; Google Sheets OAuth2; Slack OAuth2. The export contains no credential references. Select credentials on every applicable node, including error/status readers and the separate trigger branches.
+- n8n **2.49.7** and verified **n8n-nodes-ringee 0.1.2**. Install Ringee through the Cloud editor or Community nodes on supported self-hosted instances. [Installation and setup](https://ringee.io/integrations/n8n).
+- A Ringee account with a workspace Custom Integration, credits, an eligible caller number and a configured reminder voice agent. Store its key only in a native Ringee API credential.
+- Google Calendar OAuth2, Google Sheets OAuth2 and Slack OAuth2 credentials, plus a dedicated calendar, results sheet and team channel.
+- Documented recipient permission, a current authoritative suppression check, explicit do-not-call state and an IANA recipient timezone.
 
-## Install and configure
+## Setup
 
-1. Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.
-2. Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.
-3. Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent’s actual variable fields.
-4. Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.
-5. Verify the destination record and every held/error branch using dedicated demonstration resources before activation.
+1. Import the clean JSON as a new inactive workflow. Keep **callsEnabled=false** during setup and select every credential and blank destination.
+2. In Configuration, set a unique stable clientNamespace, reminderMinutes, permitted calling days/hours and maxCallsPerRun. The default is one; the hard limit is five per execution. Choose the same Calendar for reads and color updates.
+3. Select a Ringee reminder agent in Start authorized call. Refresh its variable mapper and map its actual first_name and notification fields. Configure the voice agent in Ringee to confirm attendance and return supported confirmed/cannot_attend outcomes.
+4. Add the documented event description labels: Phone, Name, Email, Timezone, Consent, ConsentRecordedAt, Authorized, SuppressionChecked, DoNotCall and AttemptCount. Use actual evidence; missing or false eligibility is held. All-day and cancelled events are held. [Synthetic example and complete guide](https://github.com/ringee-io/n8n-nodes-ringee/tree/release/commercial-workflows-20261203/workflows/commercial/01-appointment-confirmation).
+5. Create results columns recordId, callKey, call_id, status, outcome, summary, sentiment, route and attemptCount. Select the results tab and private Slack channel.
+6. Check a dedicated demonstration appointment and the actual destination records before enabling calls. Use an expressly authorized number you control for any new telephone test.
 
-Set reminderMinutes (default 60). The poll runs every 15 minutes and reads all pages. Put the exact labels shown in example-input.json on each event. Timed events only; all-day and cancelled events are held. Choose the same calendar for reads and color updates. Green means confirmed, red means cannot_attend, yellow means manual follow-up; an event is never deleted or rescheduled. A changed appointment ID is a new call identity. Overflow records beyond maxCallsPerRun are held and require review; do not assume they will be retried before the appointment.
+## Limits and troubleshooting
 
-Configuration values: callsEnabled=false prevents every outbound call by default; clientNamespace must be unique per client and unchanged for retries; maxCallsPerRun defaults to 1 and has a hard cap of 5; startHour/endHour define a same-day local window; callingDays uses ISO weekday numbers 1–7. Every source row must explicitly supply authorized, consent, consentRecordedAt, suppressionChecked, doNotCall, attemptCount, timezone and recordId. Missing evidence fails closed. Use the IANA zone where the recipient is located; the workflow never infers it from a phone country code.
+A successful import or accepted call is not a completed appointment confirmation. If analysis or a destination write is missing, reconcile the existing call ID; do not initiate a replacement call. A changed event ID creates a new call identity, so keep source IDs and the client namespace stable across retries.
 
+The call count cap is per execution, not a global monetary budget. The public integration has no hard spending-budget or DNC-query operation. Use your authoritative suppression source, Ringee’s server protections, an appropriate credit balance and usage monitoring. Source authorization does not establish legal compliance.
 
+Inspect Held for manual review for missing permission, invalid numbers/timezones, calling hours or a previous attempt. If a dropdown is empty, test the credential and refresh the selected resource. Missing analysis stays visible after the bounded waits. A destination failure requires reconciliation; notifications can repeat after a crash.
 
-## Sheets and example data
+## Recorded validation
 
-- **Save actual call result**: `recordId`, `callKey`, `call_id`, `status`, `outcome`, `summary`, `sentiment`, `route`, `attemptCount`.
+The exact export passed local executions using published Ringee 0.1.2 with service fixtures and imported into fresh n8n Cloud 2.49.7. Native production reads and the original result-mapping nodes passed against genuine historical confirmed/cannot_attend calls. **Calendar, Sheets and Slack destination acceptance is still pending; this is not yet a complete live end-to-end acceptance.** [Acceptance tracker](https://github.com/ringee-io/n8n-nodes-ringee/blob/release/commercial-workflows-20261203/docs/distribution/publication-tracker.md).
 
-For any input or permission sheet, use the exact fields in example-input.json as column headers. Source record IDs must be unique. Select the result tab deliberately: qualification/booking/controlled-sheet workflows use their input queue for call results; callback permissions must be kept in a separate tab so result writes cannot erase permission evidence. Results and tasks tabs must not share a schema.
-
-The examples deliberately set consent and authorization to false. Their phone numbers are fictional; a successful import is not permission to call. Test representative inputs with a local mock first, then an expressly authorized number you control.
-
-## Expected output and routing
-
-Business result includes recordId, call_id, status, outcome, summary, sentiment, extracted_data, analysisReady, route and needsAttention. A missing result is not success. Supported final statuses include completed, no_answer, busy, voicemail, failed, cancelled and expired. Nonfinal or missing analysis produces a manual-review state.
-
-## Failure handling and operational limits
-
-Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.
-
-A serial loop limits work inside one execution; concurrent executions still rely on Ringee’s server gates. maxCallsPerRun is a count cap, not a currency budget. The API does not expose a hard spending-budget operation or public DNC lookup. Check authoritative source suppression state and Ringee DNC protection; set an appropriate workspace credit balance and monitor usage. Do not clear call keys or change record IDs to bypass a refusal.
-
-Ringee Trigger authenticates the exact raw body using HMAC and checks timestamp freshness. Its event cache and native Remove Duplicates history are bounded, best-effort deduplication, not an atomic exactly-once delivery guarantee. Sheets and CRM contact writes use stable upserts. Slack notifications can repeat after a crash or history eviction; do not trigger additional paid work from those notifications. An output failure stops remaining batch work and exposes a failed execution for reconciliation.
-
-## Troubleshooting
-
-- **No call:** inspect Held for manual review and holdReasons, then check configuration, permission timestamps, local hours, attemptCount, selected agent, credits and Ringee’s rejection.
-- **Unknown node:** install the verified Ringee package and use a supported n8n release. Self-hosted AI tools require community tool usage enabled.
-- **Blank dropdown:** test the matching credential, select the correct workspace and refresh the list. Never paste production IDs into a public export.
-- **Trigger rejected:** configure the Signing Secret in the Ringee credential, use the Production URL, enable the named events and check server clocks. Do not disable signature verification.
-- **No AI analysis/transcript:** inspect the call in Ringee; the workflow labels missing data after bounded waits. Reconcile that call, rather than starting a replacement.
-- **CRM/schema error:** create the documented properties/columns, refresh the resource mapper and select the correct tab. A failed destination does not undo an accepted call.
-- **Repeated notification:** reconcile by call ID; notification delivery is not exactly once.
-
-## Compatibility and QA
-
-Target: n8n 2.49.7, published n8n-nodes-ringee 0.1.2 and its generated native AI Tool variant. Built-in integrations only; no additional community packages. Verified Ringee is available on n8n Cloud; actual Cloud execution and connected-service acceptance remain separately tracked. Do not infer compatibility with every older or newer n8n release.
-
-Imported into real n8n: true; real definitions checked: true; published Ringee executed with mock API: true; live third-party end-to-end: false. See the current [QA report](../../../docs/distribution/qa-report.md) for evidence and limitations.
-
-Setup estimate: **25–45 minutes**. Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.
-
-## Documentation and next step
-
-[Ringee integration setup](https://ringee.io/integrations/n8n) · [Public API](https://docs.ringee.io/api/overview) · [Events and results](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/events-and-results.md) · [Idempotency](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/idempotency.md).
-
-[Create your Ringee account and configure a first authorized test](https://ringee.io/integrations/n8n?utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=01-appointment-confirmation).
+[Ringee setup and account registration](https://ringee.io/integrations/n8n) · [Public API](https://docs.ringee.io/api/overview)

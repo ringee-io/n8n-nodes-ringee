@@ -1,10 +1,14 @@
 {
   "preparedOn": "2026-12-03",
-  "scope": "Local release candidates. No commit, push, deployment, submission or live call.",
+  "scope": "Public workflow candidates plus sanitized Cloud evidence. Active acceptance and website patch are limited to the first appointment template. No production deployment, official submission or new telephone call.",
   "files": [
     {
       "path": "docs/distribution/README.md",
-      "sha256": "b531ed96d884bdb1383cbe105bb79f9ccaf31a8a3c1584581a3841504f483be2"
+      "sha256": "a50d9d7d964c9825ac3999c983ae5a7ea7166ad4af6bbd09d03641b803e480f4"
+    },
+    {
+      "path": "docs/distribution/appointment-publication-request.md",
+      "sha256": "c50e0e5a5464aa91acee334acd2b6c52023069bb0aa05604cb0306205a582fd4"
     },
     {
       "path": "docs/distribution/commercial-priority-matrix.md",
@@ -19,16 +23,20 @@
       "sha256": "44bec7246ee072930878eca5d6420289ceb5cafa2422bee92a16b75d6a012595"
     },
     {
+      "path": "docs/distribution/live-acceptance.json",
+      "sha256": "405ae4750b7e97451946be6423c26628b6a134b600e86b8fe0119805f09fea52"
+    },
+    {
       "path": "docs/distribution/official-n8n-submission-requirements.md",
-      "sha256": "8725bc94b9e49d9aabd5e930018eab433c3936cb78819e88797edf91a29a5416"
+      "sha256": "095b38c52efe7371196077b0a5bc3c4c2fb073ed44235c80981853f354059263"
     },
     {
       "path": "docs/distribution/publication-tracker.json",
-      "sha256": "68f023b9a459971274881b541b4142479cf75f7f53137c9ce7155ddb85e56341"
+      "sha256": "4abea853589bafe9a5403dc6314e79c3a7325606bc71b7fe5a389c8a6f7d7d3f"
     },
     {
       "path": "docs/distribution/publication-tracker.md",
-      "sha256": "103ae5c04502055efe3aef55b5f491c00a1559833abdb8725e5f518d51e2aec0"
+      "sha256": "5e501cca657cedeecc5bcfdf8695a5efadd40b20904e0fd4abebf873d70cf633"
     },
     {
       "path": "docs/distribution/qa-evidence.json",
@@ -36,11 +44,11 @@
     },
     {
       "path": "docs/distribution/qa-report.md",
-      "sha256": "2cd6ff2c80d87d8a158c0155b11a6d613decf0dc73317d0681ddb8ec387f6628"
+      "sha256": "eb10be2edd99160fcda4a9cc1277d161d48846703e1910f981c13aaab73bfdf5"
     },
     {
       "path": "docs/distribution/remaining-blockers.md",
-      "sha256": "88e261f1c37eb4920fd0f6bd14ffbe32d23250bfb3226c819aeb5db967aadf58"
+      "sha256": "33395af5360c1275ec2898b6fde77eb928f8da4a92125943d18c90060fe2473b"
     },
     {
       "path": "docs/distribution/seo-metadata.json",
@@ -48,11 +56,11 @@
     },
     {
       "path": "docs/distribution/submission-metadata.json",
-      "sha256": "4c473a60c9a2529b8a293dde183fe80ee046494765803910eb09de5f4ffa3ef2"
+      "sha256": "b880e7681d950a34332549b10cc06e09fb41bdc1547fed255991ac2d5f3bec45"
     },
     {
       "path": "docs/distribution/submissions/01-appointment-confirmation.md",
-      "sha256": "33fe3dde0e27ede0d8a69fa3bb3db28e1ec6d4a8eab968951c87b4193f3b9e58"
+      "sha256": "440a249d26c8669f9f01c3291277c397cef5ba0bcf5cdbfeab8fac0ce4f60efb"
     },
     {
       "path": "docs/distribution/submissions/02-lead-qualification.md",
@@ -104,7 +112,7 @@
     },
     {
       "path": "docs/distribution/technical-compatibility-matrix.md",
-      "sha256": "8398274fafa7a9c98818662ff7edd2fed90a9de97983fcd79424b0b815a4b6c2"
+      "sha256": "c76c7c1dae99400abc9639bd4b039e4f20fe66e2133d7029639e54535758db63"
     },
     {
       "path": "docs/distribution/template-inventory.md",
@@ -112,55 +120,107 @@
     },
     {
       "path": "docs/distribution/website/README.md",
-      "sha256": "788150b684ac394a1348ee9916420fb5131435263a98377f93947be2b14ea577"
+      "sha256": "6ee4154d452cb50373f2f2b887dce159b65132331bfffea13af5744c028fbe5f"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/package.json",
+      "sha256": "c26a6a08e4a677081647dfaf30756d143633b95a89527c8ae8193da2c7fcc4f4"
     },
     {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
       "sha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8"
     },
     {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.svg",
+      "sha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d"
+    },
+    {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
       "sha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.svg",
+      "sha256": "49debdd0d1ce7c0971134860c3f12ce3d5e7cb1f13f694363ec0d6ba9100a336"
     },
     {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
       "sha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274"
     },
     {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.svg",
+      "sha256": "a286f4a3047b22491d19b7adf1ff15b7282a53b76f848093274a1fd6137aa0f8"
+    },
+    {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.json",
       "sha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.svg",
+      "sha256": "226caae22de11567aec9475066333e12f52000b356dcae5c4aa85fff25826426"
     },
     {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
       "sha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d"
     },
     {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.svg",
+      "sha256": "c25bdf56b6af7fa179f27510e01e2455bbbb6a872247c9de5d58b72b0d1de446"
+    },
+    {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
       "sha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.svg",
+      "sha256": "2d5802c3bb630dfc4de59130c13cc9cdd76a733adb21c6ccdd263dba9b1b5d9f"
     },
     {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
       "sha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1"
     },
     {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.svg",
+      "sha256": "cdfd864883fdd8ede1f5006918cf5917d9241f20aeb0d15146ef1c3ff752b601"
+    },
+    {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
       "sha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.svg",
+      "sha256": "74a7dfb501e4944180e0bda46a600cff3bb6c143a72d27e659743d3d4c470e76"
     },
     {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
       "sha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034"
     },
     {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.svg",
+      "sha256": "0ea4f6a83bdb7b07ee94653a2a0c859ed3365c63607191f9cd8f68809a31c02c"
+    },
+    {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
       "sha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.svg",
+      "sha256": "42b271e788f69f07b9c88021374dd6f8f16a03ce621ba26e50c0dddb78a95685"
     },
     {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
       "sha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90"
     },
     {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.svg",
+      "sha256": "02e6fd58f5eb4025178eedf10a31f5de0080ca07fe7c948462feb21e7dbd4997"
+    },
+    {
       "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.json",
       "sha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.svg",
+      "sha256": "4f28db4daa3b74dd67f6939201dd672bb74ad4a5054e62302c5fbe3ae1656a3d"
     },
     {
       "path": "docs/distribution/website/apps/frontend/src/app/(marketing)/integrations/n8n/templates/[slug]/page.tsx.txt",
@@ -172,35 +232,39 @@
     },
     {
       "path": "docs/distribution/website/apps/frontend/src/features/marketing/components/n8n-commercial.tsx.txt",
-      "sha256": "eb79ce93b44b158215860e369eb7fee32e3d4e0baa29b56d500ded01cc7e4a0f"
+      "sha256": "fae9be3108e20c5d9564a45d7a425425b5204060c6509d6052cd403cdfc9f497"
     },
     {
       "path": "docs/distribution/website/apps/frontend/src/features/marketing/components/n8n-link.tsx.txt",
-      "sha256": "58a81f481368903c4fd4fa96af92f7d6cb912760fc4ec31eb018bdb0a858bd5c"
+      "sha256": "8d05949abe0cfeb2bbcea61514226b197836cb7a37ff77bf80a61f58dcc8e9f8"
     },
     {
       "path": "docs/distribution/website/apps/frontend/src/features/marketing/components/n8n-page.tsx.txt",
-      "sha256": "5196360ca01c12ae2dabaaecea7d73f04cb79b0ee32107cbce0d32b216b47a19"
+      "sha256": "90d8e6766d4cc5d92e730f3bc6efe1f3090f221f52c7c218f1ecee238d9c1822"
     },
     {
       "path": "docs/distribution/website/apps/frontend/src/features/marketing/content/n8n-commercial.ts.txt",
-      "sha256": "0c894ce785b907ee4dfc46a649538889ebf0a1de4861209f6d1a85aa48fcbd4c"
+      "sha256": "d63b50fdee5537f3a0f31ecc757ba78c130308cb89b96f7a4324833b24a48099"
     },
     {
       "path": "docs/distribution/website/manifest.json",
-      "sha256": "d9fe7fd5cbe1f2cafa79ad8cb5bba1d042250ee563469f8854671a691a6a2093"
+      "sha256": "c2f8b9ee743fef0068d72eb8d67ecb676f003026eafd2f0df00c5127f6f5435e"
+    },
+    {
+      "path": "docs/distribution/website/pnpm-lock.yaml",
+      "sha256": "57aa89f7b39163d3ad9cb6ba0b4df6db7cb579d1ec56e1b5839ceb6ba09169b0"
     },
     {
       "path": "docs/distribution/website/qa-evidence.json",
-      "sha256": "ea7891a52a5364aca03466e95e0be8c1343082cbd30822dce3c7effccfb0c642"
+      "sha256": "52d41c1054ca49daec84cd8e2a1177eaaa08f0766004cf2e805a8b290407ed0e"
     },
     {
       "path": "docs/distribution/website/ringee-website.patch",
-      "sha256": "5b212321f437ff7a613da229d1cf01e0c2463ef0a747be48ae9cf230f52a0499"
+      "sha256": "c5f0eb2d28d58c0d6ddeb5849cf05b42963115a6741f027253fd0465e2ca990d"
     },
     {
       "path": "workflows/commercial/01-appointment-confirmation/README.md",
-      "sha256": "173329c3c091aad0762b88858a66cb5190303cd9da473cf54c60fc76dbe842ef"
+      "sha256": "454c88c0d25c9c86a5ada5fd683000976cf5f6fd0a1e6b7c6dc193b3585d3609"
     },
     {
       "path": "workflows/commercial/01-appointment-confirmation/example-input.json",

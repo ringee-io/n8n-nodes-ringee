@@ -1,6 +1,6 @@
 # Technical compatibility matrix
 
-Validated locally on **n8n 2.49.7**, Node.js **24.21.0**, with the actual published **n8n-nodes-ringee 0.1.2**. This is a tested baseline, not a claim about every n8n version or the current Cloud runtime. Ringee is verified and installable on Cloud; actual Cloud execution is pending.
+Validated locally on **n8n 2.49.7**, Node.js **24.21.0**, with the actual published **n8n-nodes-ringee 0.1.2**. This is a tested baseline, not a claim about every n8n version or the current Cloud runtime. Ringee is verified and installable on Cloud; all twelve Cloud imports passed, and the first template’s production read/result-mapping execution passed; full connected-service acceptance remains pending.
 
 Published package evidence: [npm](https://www.npmjs.com/package/n8n-nodes-ringee), [registry tarball](https://registry.npmjs.org/n8n-nodes-ringee/-/n8n-nodes-ringee-0.1.2.tgz), gitHead `8df3f2e61c917d528ea5f17019574d34f00101da`. Registry integrity: `sha512-asQMWfvEXpU98HidngbG4uXX6CjlG6hFRmaBZnVjP4PPevFOVWuUx65dm3HGNFXmbCX2WDv7K+sPx90TJ8H+0A==`. No new package release is required.
 
@@ -26,7 +26,7 @@ Published package evidence: [npm](https://www.npmjs.com/package/n8n-nodes-ringee
 | Area | Implementation / limit |
 | --- | --- |
 | Public contract | Operations in [API capability matrix](../api-capability-matrix.md). No Ringee source imports or private endpoints in exported workflows. |
-| Production verification | Unauthenticated current capabilities read returned 401. Current authenticated production capability/resource checks remain pending a demo credential. Source inspection and historical checks are not substituted for a fresh production execution. |
+| Production verification | Native production credential/capabilities, resource selectors and seven read operations passed in n8n Cloud on 3 December. Appointment result mapping passed on two genuine historical reminder calls. Calendar/Sheets/Slack destination writes and new telephone initiation remain unverified. |
 | Package versus local source | Local checkout includes unpublished qualification-management changes. Templates use only published 0.1.2 operations and events. |
 | Call result | status, outcome, summary, sentiment and extracted_data; call detail also exposes available transcription/recording and timestamps. Analysis can lag completion. |
 | Qualification | Canonical booking outcomes route to sales_ready, callback outcomes to follow_up; unknown or missing analysis requires review. No invented score or unsupported agent-management operation. |

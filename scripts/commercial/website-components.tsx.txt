@@ -12,7 +12,7 @@ export function CommercialN8nTemplateCollection() {
   return (
     <Section id='templates' className='py-12 sm:py-16'>
       <Container>
-        <SectionHeading eyebrow='Workflow collection' title='A useful phone call, connected to the next step' description='Twelve practical automations for appointments, sales and customer operations. Each includes an importable workflow and a complete setup guide.' align='left' />
+        <SectionHeading eyebrow='Workflow collection' title='A useful phone call, connected to the next step' description='Practical automations for appointments, sales and customer operations. Each includes an importable workflow and a complete setup guide.' align='left' />
         <div className='mt-8 grid gap-4 sm:grid-cols-2'>
           {COMMERCIAL_N8N_TEMPLATES.map((template) => (
             <Card key={template.slug} className='flex h-full flex-col p-6'>
@@ -118,7 +118,7 @@ export function CommercialN8nTemplatePage({ template }: { template: CommercialN8
               <li>Check credentials, refresh resource selections and create the exact sheet columns or CRM properties. Missing data is never treated as a successful outcome.</li>
             </ul>
             <p className='text-muted-foreground mt-5 text-base'>Targeted with n8n 2.49.7 and published n8n-nodes-ringee 0.1.2. Verified Ringee is available on n8n Cloud. Validate your own connected services and destination mappings before relying on the automation.</p>
-            <p className='text-muted-foreground mt-4 text-base'>The collection has passed local execution checks with the published Ringee node and simulated services. Connected-service and telephone acceptance are tracked separately in the <N8nLink href='https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/distribution/publication-tracker.md' action='documentation' placement='template_acceptance' templateId={template.slug} external>acceptance tracker</N8nLink>.</p>
+            <p className='text-muted-foreground mt-4 text-base'>Local execution checks use the published Ringee node and simulated services. Production API reads and appointment outcome mapping also passed in n8n Cloud using existing calls. Connected-service and telephone acceptance are tracked separately in the <N8nLink href='https://github.com/ringee-io/n8n-nodes-ringee/blob/release/commercial-workflows-20261203/docs/distribution/publication-tracker.md' action='documentation' placement='template_acceptance' templateId={template.slug} external>acceptance tracker</N8nLink>.</p>
             {template.calling && <p className='text-muted-foreground mt-4 text-base'>The public node has no DNC-query operation or hard monetary-budget operation. Check your authoritative suppression source and monitor workspace credit. The one-to-five call limit applies per execution and does not enforce a global spending budget.</p>}
           </Container>
         </Section>
