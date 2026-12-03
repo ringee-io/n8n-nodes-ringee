@@ -21,3 +21,11 @@ The workflow is already downloadable as a [public immutable candidate](https://r
 [Evidence](live-acceptance.json) · [QA scope](qa-report.md) · [Tracker](publication-tracker.json) · [Prepared official description](submissions/01-appointment-confirmation.md) · [Visible portal](https://creators.n8n.io/workflows/24211/edit).
 
 No more phone calls, account connections, npm releases or tests of the remaining eleven are part of this authorization request. Merge, production deployment and human-review submission remain pending final owner approval. Commit and push permission is already recorded.
+
+## Exact actions awaiting approval
+
+- [Node repository PR #9](https://github.com/ringee-io/n8n-nodes-ringee/pull/9): first commercial template only.
+- [Website PR #188](https://github.com/ringee-io/ringee-app/pull/188): ten files for the first page and its downloads. Deploy the merged revision through the existing ringee-frontend production project in publica-2fdcd970, serving www.ringee.io and ringee.io.
+- [Creator Portal draft 24211](https://creators.n8n.io/workflows/24211/edit): Submit for human review, preserving the disclosed validation limits.
+
+Authorize these three actions together. No phone call, workflow activation, other template release or npm package version is included.

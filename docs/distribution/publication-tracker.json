@@ -98,6 +98,15 @@
 				"unverifiedOperationsDisclosed": true,
 				"fullLiveEndToEndClaimed": false,
 				"optionalWritesAreReleaseBlockers": false
+			},
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/9",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/188",
+				"creatorDraft": "https://creators.n8n.io/workflows/24211/edit",
+				"deploymentProject": "ringee-frontend",
+				"deploymentScope": "publica-2fdcd970",
+				"productionAliases": ["https://www.ringee.io", "https://ringee.io"],
+				"authorizationState": "Final owner approval pending; commit/push already authorized"
 			}
 		},
 		{
