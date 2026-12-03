@@ -1,0 +1,8 @@
+{
+  "event": "call.completed",
+  "eventId": "demo-completed-event",
+  "occurredAt": "2026-12-02T15:00:00Z",
+  "data": {
+    "callId": "55555555-5555-4555-8555-555555555555"
+  }
+}

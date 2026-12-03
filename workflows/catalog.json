@@ -20,8 +20,8 @@
         "Ringee API"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "A phone number you control, for the test call."
       ],
       "configuration": [
@@ -65,10 +65,10 @@
         "Google Calendar OAuth2"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
-        "A Google Calendar whose events carry the guest’s phone number in the description (Phone: +14155550123).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
+        "A Google Calendar whose events carry the guest\u2019s phone number in the description (Phone: +14155550123).",
         "An AI voice agent of type Reminders & Notifications."
       ],
       "configuration": [
@@ -113,20 +113,20 @@
         "Google Sheets OAuth2"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "A sheet with columns Name, Phone, Company, Status, Outcome, Summary, Sentiment.",
         "An AI voice agent of type Appointment Booking configured with your qualifying questions."
       ],
       "configuration": [
         "Select your Ringee credential and agent.",
         "Choose the same spreadsheet and sheet on the three Google Sheets nodes.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL.",
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL.",
         "Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results."
       ],
       "sampleData": "Pinned sample call.completed event with external ID lead-2 (row 2 of the sheet).",
-      "errorHandling": "Rows without a phone number, or that already have a Status, are skipped. A row is marked “Calling” right after the call starts so it is not called twice. The Idempotency Key is the row number plus the phone number, so a reused row is not mistaken for an earlier lead. A number Ringee rejects goes to its own output and the other rows are still called. If the AI analysis is not ready after seven minutes the row says \"Analysis pending\" instead of claiming a result. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. A failed row update goes to its own output and never stops that status check.",
+      "errorHandling": "Rows without a phone number, or that already have a Status, are skipped. A row is marked \u201cCalling\u201d right after the call starts so it is not called twice. The Idempotency Key is the row number plus the phone number, so a reused row is not mistaken for an earlier lead. A number Ringee rejects goes to its own output and the other rows are still called. If the AI analysis is not ready after seven minutes the row says \"Analysis pending\" instead of claiming a result. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. A failed row update goes to its own output and never stops that status check.",
       "expectedResults": "New rows are called; when the call ends, Outcome, Summary and Sentiment are filled in.",
       "ringeeLink": "https://ringee.io",
       "status": {
@@ -161,17 +161,17 @@
         "Header Auth (protects the webhook)"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "An AI voice agent of type Appointment Booking with your calendar connected in Ringee.",
         "Something that tells n8n about a no-show (Calendly, Cal.com, Zoom, your CRM)."
       ],
       "configuration": [
         "In n8n create a Header Auth credential (a header name such as X-Webhook-Secret and a long random value) and select it on the webhook node; make your scheduling tool send the same header. Without it the workflow will not activate.",
-        "Point your scheduling tool’s no-show webhook at this workflow’s Meeting was missed URL, sending name, phone, email, meeting and meetingId.",
+        "Point your scheduling tool\u2019s no-show webhook at this workflow\u2019s Meeting was missed URL, sending name, phone, email, meeting and meetingId.",
         "Select your Ringee credential and agent, and connect HubSpot.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL and tick Meeting Created.",
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL and tick Meeting Created.",
         "Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results."
       ],
       "sampleData": "Webhook body {\"name\":\"Ada Lovelace\",\"phone\":\"+14155550123\",\"email\":\"ada@example.com\",\"meeting\":\"Product demo\",\"meetingId\":\"mtg_123\"}; pinned sample meeting.created event.",
@@ -211,15 +211,15 @@
         "HubSpot OAuth2"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "A lead form that asks for a phone number and for consent to be called."
       ],
       "configuration": [
         "Choose your Facebook page and form on the trigger.",
         "Select the Ringee credential and agent; connect HubSpot.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL.",
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL.",
         "Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results."
       ],
       "sampleData": "Pinned sample call.completed event with external ID fb-sample-lead-1.",
@@ -239,7 +239,7 @@
       "id": "05-hubspot-lead-calling",
       "file": "05-hubspot-lead-calling.json",
       "title": "Call every new HubSpot contact with a Ringee AI voice agent and log the call",
-      "description": "A contact created in HubSpot is called by an AI voice agent and the call is logged on the contact with the AI’s summary.",
+      "description": "A contact created in HubSpot is called by an AI voice agent and the call is logged on the contact with the AI\u2019s summary.",
       "businessUseCase": "Warm every new contact immediately and keep the CRM timeline complete without manual logging.",
       "audience": "Teams whose lead intake lands in HubSpot (forms, imports, integrations).",
       "requiredIntegrations": [
@@ -258,15 +258,15 @@
         "HubSpot Developer API (for the trigger)"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "Contacts with a phone number, who agreed to be called."
       ],
       "configuration": [
         "Connect HubSpot on the trigger and the HubSpot nodes.",
         "Select the Ringee credential and agent.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL.",
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL.",
         "Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results."
       ],
       "sampleData": "Pinned sample call.completed event with external ID hs-501 (HubSpot contact 501).",
@@ -303,19 +303,19 @@
         "Google Sheets OAuth2"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
-        "A sheet “Callback log” with columns Time, Caller, Our number, Callback call, Reason."
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
+        "A sheet \u201cCallback log\u201d with columns Time, Caller, Our number, Callback call, Reason."
       ],
       "configuration": [
         "Select the Ringee credential and agent.",
         "Choose your spreadsheet and sheet on the Google Sheets node.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL and tick Call Missed.",
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL and tick Call Missed.",
         "Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results."
       ],
       "sampleData": "Pinned sample call.missed event from +14155550123.",
-      "errorHandling": "A caller is called back at most once every four hours (Idempotency Key = the caller’s number and the four-hour window), so repeated calls are not answered with repeated calls and two Ringee numbers running this workflow cannot call each other forever. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. A failed log write goes to its own output and never stops that status check.",
+      "errorHandling": "A caller is called back at most once every four hours (Idempotency Key = the caller\u2019s number and the four-hour window), so repeated calls are not answered with repeated calls and two Ringee numbers running this workflow cannot call each other forever. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. A failed log write goes to its own output and never stops that status check.",
       "expectedResults": "Five minutes after a missed call the caller receives a call from your AI agent and a row is added to the log.",
       "ringeeLink": "https://ringee.io",
       "status": {
@@ -347,14 +347,14 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "An AI receptionist agent assigned to a number in Ringee."
       ],
       "configuration": [
         "Select the Ringee credential and connect Slack; choose the channel.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL and tick Call Completed.",
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL and tick Call Completed.",
         "Tell your receptionist what to collect (name, reason, urgency, callback number)."
       ],
       "sampleData": "Pinned sample inbound call.completed event from +14155550123.",
@@ -393,16 +393,16 @@
         "Header Auth (protects the webhook)"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "A GoHighLevel workflow with a Webhook action that posts the lead to n8n."
       ],
       "configuration": [
         "In n8n create a Header Auth credential (a header name such as X-Webhook-Secret and a long random value) and select it on the webhook node; make the GoHighLevel webhook action send the same header. Without it the workflow will not activate.",
         "Add the webhook action in GoHighLevel with name, phone, email and opportunityId.",
         "Select the Ringee credential and agent; connect HighLevel and choose a stage.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL.",
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL.",
         "Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results."
       ],
       "sampleData": "Webhook body {\"name\":\"Ada Lovelace\",\"phone\":\"+14155550123\",\"email\":\"ada@example.com\",\"opportunityId\":\"opp_123\"}.",
@@ -439,19 +439,19 @@
         "Slack OAuth2"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "Call recording enabled in Ringee. Post only to a private channel and follow your recording-consent rules."
       ],
       "configuration": [
         "Select the Ringee credential and connect Slack; choose a private channel.",
-        "Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL and tick Recording Ready."
+        "Activate, then set the Ringee Trigger Production URL as the integration\u2019s Outbound URL and tick Recording Ready."
       ],
       "sampleData": "Pinned sample recording.ready event that already contains a transcript.",
       "errorHandling": "If the transcript is not in the event, the workflow waits three minutes and fetches it. Only the first 700 characters are posted.",
       "expectedResults": "A Slack message with the summary and transcript excerpt for every recorded call.",
-      "dependsOnUnavailable": "Ringee has no separate “transcript ready” event; the transcript arrives with Recording Ready.",
+      "dependsOnUnavailable": "Ringee has no separate \u201ctranscript ready\u201d event; the transcript arrives with Recording Ready.",
       "ringeeLink": "https://ringee.io",
       "status": {
         "importedInN8n": true,
@@ -466,7 +466,7 @@
       "file": "10-ai-agent-that-makes-phone-calls.json",
       "title": "AI agent that makes phone calls with Ringee tools in n8n",
       "description": "A chat-driven n8n AI Agent that can find contacts, start AI voice calls, read call results and fetch transcripts through Ringee tools, and asks for confirmation before every call.",
-      "businessUseCase": "Let a teammate say “call Ada about tomorrow’s demo” in chat and have it done, safely.",
+      "businessUseCase": "Let a teammate say \u201ccall Ada about tomorrow\u2019s demo\u201d in chat and have it done, safely.",
       "audience": "Teams building AI assistants and automation agencies.",
       "requiredIntegrations": [
         "Ringee",
@@ -483,19 +483,19 @@
         "OpenAI API"
       ],
       "prerequisites": [
-        "A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).",
-        "A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.",
-        "The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).",
+        "A Ringee account with credits and at least one AI voice agent (Ringee \u2192 AI Voice Agents).",
+        "A Ringee Custom Integration (Integrations \u2192 Custom Integrations) for the API key and Signing Secret.",
+        "The Ringee community node installed in n8n (Settings \u2192 Community nodes \u2192 n8n-nodes-ringee).",
         "Self-hosted n8n: N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true.",
         "An OpenAI (or other chat model) credential."
       ],
       "configuration": [
         "Select the Ringee credential on all four tools and pick the agent in Start call.",
         "Select your chat model credential.",
-        "Open the chat and try “Call Ada Lovelace to confirm tomorrow’s demo”."
+        "Open the chat and try \u201cCall Ada Lovelace to confirm tomorrow\u2019s demo\u201d."
       ],
-      "sampleData": "Chat message: “Call +14155550123 and ask Alex if the delivery arrived.” (fictional number)",
-      "errorHandling": "The agent must get an explicit “yes” before calling. Delete operations are not offered to AI agents. Refusals (credits, Do-Not-Call) are explained, not retried.",
+      "sampleData": "Chat message: \u201cCall +14155550123 and ask Alex if the delivery arrived.\u201d (fictional number)",
+      "errorHandling": "The agent must get an explicit \u201cyes\u201d before calling. Delete operations are not offered to AI agents. Refusals (credits, Do-Not-Call) are explained, not retried.",
       "expectedResults": "The assistant confirms, starts the call, returns the call ID and later reports the outcome.",
       "ringeeLink": "https://ringee.io",
       "status": {
@@ -511,7 +511,7 @@
       "id": "alt-01-ai-appointment-reminder-http-request",
       "file": "alternatives/01-ai-appointment-reminder-http-request.json",
       "title": "AI appointment reminder with plain HTTP Request nodes (no community node needed)",
-      "description": "The appointment reminder built only from n8n’s built-in HTTP Request nodes, for n8n Cloud and for trying Ringee before installing the community node.",
+      "description": "The appointment reminder built only from n8n\u2019s built-in HTTP Request nodes, for n8n Cloud and for trying Ringee before installing the community node.",
       "businessUseCase": "Use Ringee from n8n Cloud today, or experiment without installing anything.",
       "audience": "n8n Cloud users and anyone evaluating Ringee.",
       "requiredIntegrations": [
@@ -535,7 +535,7 @@
         "Replace YOUR_AGENT_ID in the URL of the first HTTP Request node.",
         "Select your calendar on the Google Calendar nodes."
       ],
-      "sampleData": "Calendar event description: “Phone: +14155550123 / Name: Ada Lovelace”.",
+      "sampleData": "Calendar event description: \u201cPhone: +14155550123 / Name: Ada Lovelace\u201d.",
       "errorHandling": "Same protection against double calls as the Ringee-node version. It reads the result by waiting five minutes instead of using a trigger, so it needs no public webhook.",
       "expectedResults": "Same as template 01, without the Ringee community node.",
       "ringeeLink": "https://ringee.io",
@@ -547,6 +547,909 @@
       },
       "publicationStatus": "Not published (draft)",
       "dependsOnUnavailable": null
+    },
+    {
+      "id": "commercial-01-appointment-confirmation",
+      "file": "commercial/01-appointment-confirmation/workflow.json",
+      "title": "Automatically confirm Google Calendar appointments with Ringee AI phone calls",
+      "description": "Replace manual appointment confirmations with consent-checked AI calls and a visible confirmation status on each Calendar event.",
+      "businessUseCase": "Replace manual appointment confirmations with consent-checked AI calls and a visible confirmation status on each Calendar event.",
+      "audience": "Clinics, consultants, real estate teams, appointment businesses and automation agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Google Calendar",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Calendar OAuth2",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A customer confirmation, a cancellation signal or a clear manual follow-up record.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "appointment",
+        "priority": "P0",
+        "slug": "01-appointment-confirmation",
+        "reusedFrom": "01-ai-appointment-reminder",
+        "howItWorks": "A schedule reads timed Google Calendar events in a configurable reminder window. Eligible guests receive one reminder call; supported confirmed/cannot_attend outcomes color the existing event, and unresolved conversations go to the team.",
+        "agentType": "reminders_notifications",
+        "categories": [
+          "Lead Nurturing",
+          "Sales"
+        ],
+        "keywords": [
+          "n8n appointment reminders",
+          "n8n Google Calendar AI phone calls",
+          "n8n appointment confirmation"
+        ],
+        "estimatedSetup": "25\u201345 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-02-lead-qualification",
+      "file": "commercial/02-lead-qualification/workflow.json",
+      "title": "Qualify new leads with Ringee AI voice calls and Google Sheets",
+      "description": "Contact opted-in leads from a shared queue, retain the actual AI result and send sales-ready conversations to Slack.",
+      "businessUseCase": "Contact opted-in leads from a shared queue, retain the actual AI result and send sales-ready conversations to Slack.",
+      "audience": "Lead generation, B2B sales, real estate and marketing agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A lead record with the conversation outcome and a sales handoff where supported.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "qualification",
+        "priority": "P0",
+        "slug": "02-lead-qualification",
+        "reusedFrom": "02-automatic-lead-qualification",
+        "howItWorks": "New sheet rows are normalized and checked for permission, suppression status and local calling hours. A configured Ringee agent asks the qualifying questions. Actual booking and callback outcomes determine routing; unrecognized or missing analysis requires review.",
+        "agentType": "appointment_booking",
+        "categories": [
+          "Lead Generation",
+          "Lead Nurturing"
+        ],
+        "keywords": [
+          "n8n lead qualification",
+          "n8n AI voice agents",
+          "n8n sales qualification"
+        ],
+        "estimatedSetup": "25\u201345 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-03-instant-inbound-leads",
+      "file": "commercial/03-instant-inbound-leads/workflow.json",
+      "title": "Call new inbound leads instantly with Ringee AI and HubSpot",
+      "description": "Respond to authorized form or CRM leads during their local calling hours and retain the result for sales follow-up.",
+      "businessUseCase": "Respond to authorized form or CRM leads during their local calling hours and retain the result for sales follow-up.",
+      "audience": "Inbound sales, home services, real estate and marketing agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Authenticated webhook",
+        "HubSpot",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "HubSpot OAuth2",
+        "Google Sheets OAuth2",
+        "Slack OAuth2",
+        "n8n HTTP Header Auth for the intake webhook"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A first-contact call result, a CRM note and an explicit handoff for unresolved leads.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "speed",
+        "priority": "P0",
+        "slug": "03-instant-inbound-leads",
+        "reusedFrom": "04-facebook-lead-ads-ai-call",
+        "howItWorks": "A server-side form or CRM sends an authenticated normalized lead. The workflow checks consent and calling hours, upserts the Ringee contact, starts one call, waits for analysis and updates HubSpot by email when one is available.",
+        "agentType": "appointment_booking",
+        "categories": [
+          "Lead Generation",
+          "CRM"
+        ],
+        "keywords": [
+          "n8n speed-to-lead automation",
+          "n8n inbound lead phone call",
+          "n8n CRM phone call integration"
+        ],
+        "estimatedSetup": "30\u201350 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-04-missed-call-recovery",
+      "file": "commercial/04-missed-call-recovery/workflow.json",
+      "title": "Recover missed inbound calls with authorized Ringee AI callbacks",
+      "description": "Recover eligible missed inquiries with one controlled callback per caller and local day, and record the final result.",
+      "businessUseCase": "Recover eligible missed inquiries with one controlled callback per caller and local day, and record the final result.",
+      "audience": "Local businesses, clinics, professional services and support teams.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Ringee Trigger",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Ringee Trigger: call.missed",
+        "Call: Get",
+        "Contact: Get Many",
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
+        "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A recorded callback outcome and a team notification without recursive callback loops.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "callback",
+        "priority": "P0",
+        "slug": "04-missed-call-recovery",
+        "reusedFrom": "06-automated-missed-call-callback",
+        "howItWorks": "A signed call.missed event leads to a call-detail read to confirm inbound direction. An existing contact and permission row are retrieved. Only recent human inbound misses with documented callback authorization pass. AI and callback-generated events are rejected.",
+        "agentType": "reminders_notifications",
+        "categories": [
+          "Lead Nurturing",
+          "Ticket Management"
+        ],
+        "keywords": [
+          "n8n missed call automation",
+          "n8n automatic callback",
+          "n8n recover missed calls"
+        ],
+        "estimatedSetup": "30\u201350 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-05-ai-agent-phone-tool",
+      "file": "commercial/05-ai-agent-phone-tool/workflow.json",
+      "title": "Give your n8n AI Agent an approved Ringee phone call tool",
+      "description": "Let an internal AI assistant use native Ringee tools for a single pre-approved phone call and retrieve its result.",
+      "businessUseCase": "Let an internal AI assistant use native Ringee tools for a single pre-approved phone call and retrieve its result.",
+      "audience": "AI automation agencies, agent developers and internal operations teams.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Authenticated webhook",
+        "n8n AI Agent",
+        "OpenAI-compatible chat model",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call (native AI Tool)",
+        "Contact: Get Many (native AI Tool)",
+        "AI Voice Agent: Get Many (native AI Tool)",
+        "Phone Number: Get Many (native AI Tool)",
+        "AI Voice Agent: Get Call Result (native AI Tool)",
+        "AI Voice Agent: Get Many Calls",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Sheets OAuth2",
+        "Slack OAuth2",
+        "n8n HTTP Header Auth for the intake webhook",
+        "Chat-model API credential"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "An assistant that can make the approved call, explain its call ID and look up supported conversation results.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "agent",
+        "priority": "P0",
+        "slug": "05-ai-agent-phone-tool",
+        "reusedFrom": "10-ai-agent-that-makes-phone-calls",
+        "howItWorks": "An authenticated staff request carries a persistent authorization ID and an approved target. Deterministic gates run before the native AI Agent. Its Ringee Start Call tool has a fixed phone, selected voice agent and stable key. A subsequent public agent-call list read matches that exact external key, withdraws queued work and waits for the actual result.",
+        "agentType": "reminders_notifications",
+        "categories": [
+          "AI Chatbot",
+          "Sales"
+        ],
+        "keywords": [
+          "n8n AI Agent phone call tools",
+          "n8n AI phone calls",
+          "n8n agent Ringee tool"
+        ],
+        "estimatedSetup": "35\u201360 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-06-crm-sales-follow-up",
+      "file": "commercial/06-crm-sales-follow-up/workflow.json",
+      "title": "Automate authorized HubSpot sales follow-up calls with Ringee",
+      "description": "Turn due CRM follow-ups into controlled calls and write actual conversation outcomes back to HubSpot.",
+      "businessUseCase": "Turn due CRM follow-ups into controlled calls and write actual conversation outcomes back to HubSpot.",
+      "audience": "Sales teams and agencies operating repeatable client pipelines.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Authenticated webhook",
+        "HubSpot",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "HubSpot OAuth2",
+        "Google Sheets OAuth2",
+        "Slack OAuth2",
+        "n8n HTTP Header Auth for the intake webhook"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "An auditable follow-up activity with a next action for the sales owner.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "followup",
+        "priority": "P1",
+        "slug": "06-crm-sales-follow-up",
+        "reusedFrom": "05-hubspot-lead-calling",
+        "howItWorks": "A CRM automation sends a due follow-up with a stable activity ID and permission evidence. The workflow retrieves the HubSpot contact, checks the intended stage and due time, then records the call result and creates a follow-up task when needed.",
+        "agentType": "appointment_booking",
+        "categories": [
+          "CRM",
+          "Lead Nurturing"
+        ],
+        "keywords": [
+          "n8n sales automation",
+          "n8n CRM follow-up calls",
+          "n8n HubSpot Ringee"
+        ],
+        "estimatedSetup": "30\u201350 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-07-call-summary-to-crm",
+      "file": "commercial/07-call-summary-to-crm/workflow.json",
+      "title": "Summarize Ringee phone calls and update HubSpot automatically",
+      "description": "Keep call summaries and available transcripts with the CRM contact and create a follow-up task when the supported outcome calls for one.",
+      "businessUseCase": "Keep call summaries and available transcripts with the CRM contact and create a follow-up task when the supported outcome calls for one.",
+      "audience": "Sales operations, account managers and CRM automation agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Ringee Trigger",
+        "HubSpot",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Ringee Trigger: call.completed, recording.ready",
+        "Call: Get"
+      ],
+      "credentials": [
+        "Ringee API",
+        "HubSpot OAuth2",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Signed Ringee events are verified by the published trigger where used. Two bounded reads label analysis and transcript availability. Destination failures retain a visible execution error; no call is placed.",
+      "expectedResults": "Call context in the CRM and a visible queue for conversations that still need review.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "summary",
+        "priority": "P1",
+        "slug": "07-call-summary-to-crm",
+        "reusedFrom": "09-call-transcripts-to-slack",
+        "howItWorks": "Signed completion or recording events initiate bounded call-detail reads. The workflow waits for AI analysis, labels missing transcripts, writes a record keyed by call ID and updates HubSpot only for an existing caller email. Callback outcomes create a task.",
+        "agentType": "none",
+        "categories": [
+          "CRM",
+          "AI Summarization"
+        ],
+        "keywords": [
+          "n8n call transcript CRM",
+          "n8n phone call summaries",
+          "n8n Ringee HubSpot"
+        ],
+        "estimatedSetup": "25\u201345 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-08-ai-receptionist-handoff",
+      "file": "commercial/08-ai-receptionist-handoff/workflow.json",
+      "title": "Connect your Ringee AI receptionist to Slack and HubSpot",
+      "description": "Bring completed inbound receptionist conversations into the team inbox and CRM without rebuilding the voice receptionist in n8n.",
+      "businessUseCase": "Bring completed inbound receptionist conversations into the team inbox and CRM without rebuilding the voice receptionist in n8n.",
+      "audience": "Reception teams, local services, clinics and client-facing agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Ringee Trigger",
+        "HubSpot",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Ringee Trigger: call.completed",
+        "Call: Get"
+      ],
+      "credentials": [
+        "Ringee API",
+        "HubSpot OAuth2",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Signed Ringee events are verified by the published trigger where used. Two bounded reads label analysis and transcript availability. Destination failures retain a visible execution error; no call is placed.",
+      "expectedResults": "A team handoff backed by the actual receptionist conversation.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "receptionist",
+        "priority": "P1",
+        "slug": "08-ai-receptionist-handoff",
+        "reusedFrom": "07-ai-receptionist",
+        "howItWorks": "The receptionist already running in Ringee answers the phone. n8n verifies a signed completion event, confirms inbound AI direction, retrieves delayed analysis and upserts the CRM contact when an email exists. Slack receives the call reference and outcome, with review required for incomplete analysis.",
+        "agentType": "receptionist",
+        "categories": [
+          "Ticket Management",
+          "CRM"
+        ],
+        "keywords": [
+          "n8n AI receptionist",
+          "n8n receptionist Slack CRM",
+          "n8n inbound voice AI workflows"
+        ],
+        "estimatedSetup": "25\u201345 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-09-ai-appointment-booking",
+      "file": "commercial/09-ai-appointment-booking/workflow.json",
+      "title": "Book appointments through Ringee AI calls and sync the booking log",
+      "description": "Contact eligible prospects with a Ringee booking agent and synchronize genuine meeting events into Google Sheets.",
+      "businessUseCase": "Contact eligible prospects with a Ringee booking agent and synchronize genuine meeting events into Google Sheets.",
+      "audience": "Consultants, sales teams, real estate businesses and scheduling agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Google Sheets",
+        "Ringee Trigger",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result",
+        "Ringee Trigger: meeting.created"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
+        "A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A genuine Ringee booking and a deduplicated external booking log.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "booking",
+        "priority": "P1",
+        "slug": "09-ai-appointment-booking",
+        "reusedFrom": "03-missed-meeting-follow-up",
+        "howItWorks": "A ready prospect row starts an authorized call with a booking agent configured inside Ringee. The agent uses its connected calendar. A separate signed meeting.created branch upserts the actual meeting ID, scheduled time and duration into a bookings sheet. It never creates a second calendar booking.",
+        "agentType": "appointment_booking",
+        "categories": [
+          "Sales",
+          "Lead Nurturing"
+        ],
+        "keywords": [
+          "n8n AI appointment scheduling",
+          "n8n AI phone appointment booking",
+          "n8n voice AI workflows"
+        ],
+        "estimatedSetup": "30\u201350 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-10-authorized-payment-reminders",
+      "file": "commercial/10-authorized-payment-reminders/workflow.json",
+      "title": "Send authorized invoice reminder calls with Ringee AI and Google Sheets",
+      "description": "Replace manual customer invoice reminder calls with a restrained, permission-checked workflow and staff review.",
+      "businessUseCase": "Replace manual customer invoice reminder calls with a restrained, permission-checked workflow and staff review.",
+      "audience": "Finance operations, small service businesses and automation agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A recorded reminder conversation and a staff follow-up signal, without claiming an invoice was paid.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "invoice",
+        "priority": "P1",
+        "slug": "10-authorized-payment-reminders",
+        "reusedFrom": null,
+        "howItWorks": "A schedule reads open invoices due within three days or overdue by at most thirty days. Disputed, paid, unauthorized and previously attempted records are held. A reminders agent offers a staff callback; it never requests card details or sensitive financial information.",
+        "agentType": "reminders_notifications",
+        "categories": [
+          "Finance",
+          "Sales"
+        ],
+        "keywords": [
+          "n8n invoice payment reminders",
+          "n8n authorized customer reminder calls",
+          "n8n voice payment reminder"
+        ],
+        "estimatedSetup": "25\u201345 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-11-controlled-sheet-calling",
+      "file": "commercial/11-controlled-sheet-calling/workflow.json",
+      "title": "Turn Google Sheets contacts into controlled Ringee AI call batches",
+      "description": "Process a small approved contact queue with serial calls, deduplication, local calling hours and explicit attempt limits.",
+      "businessUseCase": "Process a small approved contact queue with serial calls, deduplication, local calling hours and explicit attempt limits.",
+      "audience": "Operations teams and agencies managing consented customer call queues.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A small calling queue with traceable results and explicit hold reasons.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "sheet",
+        "priority": "P1",
+        "slug": "11-controlled-sheet-calling",
+        "reusedFrom": null,
+        "howItWorks": "A manual run reads ready sheet rows, normalizes international phone numbers and separates held records. At most the configured one-to-five eligible records proceed serially. Each call uses the persistent row identity and writes its actual result back to the same row. There is no automatic redial.",
+        "agentType": "reminders_notifications",
+        "categories": [
+          "Sales",
+          "Lead Nurturing"
+        ],
+        "keywords": [
+          "n8n Google Sheets AI calling",
+          "n8n controlled calling workflow",
+          "n8n spreadsheet voice automation"
+        ],
+        "estimatedSetup": "25\u201345 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
+    },
+    {
+      "id": "commercial-12-sales-call-performance-report",
+      "file": "commercial/12-sales-call-performance-report/workflow.json",
+      "title": "Send daily or weekly Ringee sales call reports to Slack",
+      "description": "Give sales managers a consistent call activity report using actual public call records and canonical outcomes.",
+      "businessUseCase": "Give sales managers a consistent call activity report using actual public call records and canonical outcomes.",
+      "audience": "Sales managers, agency account owners and operations teams.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Call: Get Many"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation."
+      ],
+      "configuration": [
+        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Signed Ringee events are verified by the published trigger where used. Two bounded reads label analysis and transcript availability. Destination failures retain a visible execution error; no call is placed.",
+      "expectedResults": "A repeatable activity report without invented revenue, cost or qualification metrics.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "report",
+        "priority": "P1",
+        "slug": "12-sales-call-performance-report",
+        "reusedFrom": null,
+        "howItWorks": "A schedule retrieves every page of calls for a bounded previous-day or previous-week window. The workflow deduplicates by call ID and aggregates total calls, calls with answeredAt, recorded duration and canonical outcome counts. It sends a concise report to Slack.",
+        "agentType": "none",
+        "categories": [
+          "Sales",
+          "CRM"
+        ],
+        "keywords": [
+          "n8n sales call reporting",
+          "n8n call performance summary",
+          "n8n Ringee reports"
+        ],
+        "estimatedSetup": "15\u201325 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+      }
     }
   ]
 }

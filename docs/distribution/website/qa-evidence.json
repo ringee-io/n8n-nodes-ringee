@@ -1,0 +1,117 @@
+{
+  "verifiedOn": "2026-12-03",
+  "scope": "Disposable local Next.js preview. Production auth middleware/fonts unchanged and not exercised.",
+  "indexStatus": 200,
+  "sitemapStatus": 200,
+  "unknownSlugStatus": 404,
+  "pages": [
+    {
+      "slug": "01-appointment-confirmation",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n AI appointment confirmation with Calendar | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+      "downloadSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "02-lead-qualification",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n AI lead qualification calls | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
+      "downloadSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "03-instant-inbound-leads",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n speed-to-lead calls with HubSpot | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
+      "downloadSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "04-missed-call-recovery",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n missed call recovery with AI callbacks | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
+      "downloadSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "05-ai-agent-phone-tool",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n AI Agent phone call tool | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
+      "downloadSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "06-crm-sales-follow-up",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n HubSpot sales follow-up calls | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
+      "downloadSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "07-call-summary-to-crm",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n call summaries and transcripts to HubSpot | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
+      "downloadSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "08-ai-receptionist-handoff",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n AI receptionist handoffs to Slack and HubSpot | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
+      "downloadSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "09-ai-appointment-booking",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n AI appointment booking and call outcomes | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
+      "downloadSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "10-authorized-payment-reminders",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n authorized invoice reminder phone calls | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
+      "downloadSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "11-controlled-sheet-calling",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n Google Sheets AI call batches | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
+      "downloadSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+      "structuredData": true,
+      "accountCampaign": true
+    },
+    {
+      "slug": "12-sales-call-performance-report",
+      "httpStatus": 200,
+      "uniqueTitle": "n8n daily and weekly sales call reports | Ringee",
+      "canonical": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
+      "downloadSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+      "structuredData": true,
+      "accountCampaign": true
+    }
+  ]
+}

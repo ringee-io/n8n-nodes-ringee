@@ -1,0 +1,26 @@
+{
+  "event": {
+    "event": "call.missed",
+    "eventId": "demo-missed-event",
+    "occurredAt": "2026-12-02T15:00:00Z",
+    "data": {
+      "callId": "55555555-5555-4555-8555-555555555555",
+      "fromNumber": "+14155550123",
+      "toNumber": "+14155550100"
+    }
+  },
+  "permissionRow": {
+    "recordId": "demo-request-001",
+    "name": "Alex Example",
+    "phone": "+14155550123",
+    "email": "alex@example.com",
+    "timezone": "America/New_York",
+    "consent": false,
+    "consentRecordedAt": "2026-12-02T12:00:00Z",
+    "authorized": false,
+    "suppressionChecked": false,
+    "doNotCall": false,
+    "attemptCount": 0,
+    "status": "ready"
+  }
+}

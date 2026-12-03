@@ -1,0 +1,9 @@
+{
+  "id": "55555555-5555-4555-8555-555555555555",
+  "direction": "outbound",
+  "status": "completed",
+  "createdAt": "2026-12-01T15:00:00Z",
+  "answeredAt": "2026-12-01T15:00:10Z",
+  "durationSeconds": 60,
+  "outcome": "meeting_booked"
+}

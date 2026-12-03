@@ -1,0 +1,398 @@
+{
+  "preparedOn": "2026-12-03",
+  "scope": "Local release candidates. No commit, push, deployment, submission or live call.",
+  "files": [
+    {
+      "path": "docs/distribution/README.md",
+      "sha256": "b531ed96d884bdb1383cbe105bb79f9ccaf31a8a3c1584581a3841504f483be2"
+    },
+    {
+      "path": "docs/distribution/commercial-priority-matrix.md",
+      "sha256": "51f2caab7b5320f58966415c9c639734ec32c0eb6c305da2d462573315d1d842"
+    },
+    {
+      "path": "docs/distribution/distribution-and-attribution-report.md",
+      "sha256": "0f37344d137173542c87fcc79c402ad68c0531f937a599d8e92b0c794c9a94e4"
+    },
+    {
+      "path": "docs/distribution/export-security-review.json",
+      "sha256": "44bec7246ee072930878eca5d6420289ceb5cafa2422bee92a16b75d6a012595"
+    },
+    {
+      "path": "docs/distribution/official-n8n-submission-requirements.md",
+      "sha256": "8725bc94b9e49d9aabd5e930018eab433c3936cb78819e88797edf91a29a5416"
+    },
+    {
+      "path": "docs/distribution/publication-tracker.json",
+      "sha256": "68f023b9a459971274881b541b4142479cf75f7f53137c9ce7155ddb85e56341"
+    },
+    {
+      "path": "docs/distribution/publication-tracker.md",
+      "sha256": "103ae5c04502055efe3aef55b5f491c00a1559833abdb8725e5f518d51e2aec0"
+    },
+    {
+      "path": "docs/distribution/qa-evidence.json",
+      "sha256": "2b6fda18a01dae00becf271f312cf23c46d06444fbd4896f5238b74dde8060c6"
+    },
+    {
+      "path": "docs/distribution/qa-report.md",
+      "sha256": "2cd6ff2c80d87d8a158c0155b11a6d613decf0dc73317d0681ddb8ec387f6628"
+    },
+    {
+      "path": "docs/distribution/remaining-blockers.md",
+      "sha256": "88e261f1c37eb4920fd0f6bd14ffbe32d23250bfb3226c819aeb5db967aadf58"
+    },
+    {
+      "path": "docs/distribution/seo-metadata.json",
+      "sha256": "aec42ea1e7f0243fbdea9a1d4313dbd6dce411e17d48a509eaf415adeded8f89"
+    },
+    {
+      "path": "docs/distribution/submission-metadata.json",
+      "sha256": "4c473a60c9a2529b8a293dde183fe80ee046494765803910eb09de5f4ffa3ef2"
+    },
+    {
+      "path": "docs/distribution/submissions/01-appointment-confirmation.md",
+      "sha256": "33fe3dde0e27ede0d8a69fa3bb3db28e1ec6d4a8eab968951c87b4193f3b9e58"
+    },
+    {
+      "path": "docs/distribution/submissions/02-lead-qualification.md",
+      "sha256": "3889f612b96896183ce2253cacd30c266d0e9dd07df018b343b6e12e70c633b8"
+    },
+    {
+      "path": "docs/distribution/submissions/03-instant-inbound-leads.md",
+      "sha256": "689485ba254217b03c85ea87711a4903ae5b005171fb4347f44af02c12a59429"
+    },
+    {
+      "path": "docs/distribution/submissions/04-missed-call-recovery.md",
+      "sha256": "0865d2d796f9d885533bbbbf657d0b9759c58d65cd31dd20eeb8c6821c4a6a74"
+    },
+    {
+      "path": "docs/distribution/submissions/05-ai-agent-phone-tool.md",
+      "sha256": "6b2a4aea3b0ba79400b99cfd92a6660408d395a499d23393bd92bf34d3bf47ea"
+    },
+    {
+      "path": "docs/distribution/submissions/06-crm-sales-follow-up.md",
+      "sha256": "a0739ec8ee41edb6dcb90f6b981dd2e9550f02ca64bafd5e2c9e3e296765ba3d"
+    },
+    {
+      "path": "docs/distribution/submissions/07-call-summary-to-crm.md",
+      "sha256": "f439d7325471b92636eb4041bd76c65bd068d379562c0a05f8c16b394bab29a9"
+    },
+    {
+      "path": "docs/distribution/submissions/08-ai-receptionist-handoff.md",
+      "sha256": "3a2030eb0ecd1a333de02a42dfdf9a8a64ce364408b9a12bb4eaa324e54498ff"
+    },
+    {
+      "path": "docs/distribution/submissions/09-ai-appointment-booking.md",
+      "sha256": "3dd89886ea8571138a10a9ae95c66314354167ff6e5c23239f65da56c79630e3"
+    },
+    {
+      "path": "docs/distribution/submissions/10-authorized-payment-reminders.md",
+      "sha256": "fe9d17f55cadb31d1c3695b0761918159b796c9eefc83e590128b06f057da336"
+    },
+    {
+      "path": "docs/distribution/submissions/11-controlled-sheet-calling.md",
+      "sha256": "e1825144111148f912d82bd5ff677d94f4efd900749d275c26b8aceb3c24eee6"
+    },
+    {
+      "path": "docs/distribution/submissions/12-sales-call-performance-report.md",
+      "sha256": "ac341fb60d538f27d44a6a6baf0bd70a40457165aa2e052082bbe27845571161"
+    },
+    {
+      "path": "docs/distribution/submissions/README.md",
+      "sha256": "99fd45f20845ebe26d5657ced86cdaf0e01a12c9fecab2d9f9a518293100fa51"
+    },
+    {
+      "path": "docs/distribution/technical-compatibility-matrix.md",
+      "sha256": "8398274fafa7a9c98818662ff7edd2fed90a9de97983fcd79424b0b815a4b6c2"
+    },
+    {
+      "path": "docs/distribution/template-inventory.md",
+      "sha256": "fdee00491df4c98392c1fd9e49917605104c14bb473f5336c0271bfd01581cb3"
+    },
+    {
+      "path": "docs/distribution/website/README.md",
+      "sha256": "788150b684ac394a1348ee9916420fb5131435263a98377f93947be2b14ea577"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
+      "sha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+      "sha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+      "sha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.json",
+      "sha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+      "sha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+      "sha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+      "sha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+      "sha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
+      "sha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+      "sha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+      "sha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.json",
+      "sha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/src/app/(marketing)/integrations/n8n/templates/[slug]/page.tsx.txt",
+      "sha256": "e3061bc3c87df5e0a3808a4ff81f24ef0ce2523eb894ada31e630626d58088a2"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/src/app/sitemap.ts.txt",
+      "sha256": "dc8da9461e9794ff62c18829fd9a1e7f9f0aec45273fa4cfe3c66c422a2db75b"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/src/features/marketing/components/n8n-commercial.tsx.txt",
+      "sha256": "eb79ce93b44b158215860e369eb7fee32e3d4e0baa29b56d500ded01cc7e4a0f"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/src/features/marketing/components/n8n-link.tsx.txt",
+      "sha256": "58a81f481368903c4fd4fa96af92f7d6cb912760fc4ec31eb018bdb0a858bd5c"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/src/features/marketing/components/n8n-page.tsx.txt",
+      "sha256": "5196360ca01c12ae2dabaaecea7d73f04cb79b0ee32107cbce0d32b216b47a19"
+    },
+    {
+      "path": "docs/distribution/website/apps/frontend/src/features/marketing/content/n8n-commercial.ts.txt",
+      "sha256": "0c894ce785b907ee4dfc46a649538889ebf0a1de4861209f6d1a85aa48fcbd4c"
+    },
+    {
+      "path": "docs/distribution/website/manifest.json",
+      "sha256": "d9fe7fd5cbe1f2cafa79ad8cb5bba1d042250ee563469f8854671a691a6a2093"
+    },
+    {
+      "path": "docs/distribution/website/qa-evidence.json",
+      "sha256": "ea7891a52a5364aca03466e95e0be8c1343082cbd30822dce3c7effccfb0c642"
+    },
+    {
+      "path": "docs/distribution/website/ringee-website.patch",
+      "sha256": "5b212321f437ff7a613da229d1cf01e0c2463ef0a747be48ae9cf230f52a0499"
+    },
+    {
+      "path": "workflows/commercial/01-appointment-confirmation/README.md",
+      "sha256": "173329c3c091aad0762b88858a66cb5190303cd9da473cf54c60fc76dbe842ef"
+    },
+    {
+      "path": "workflows/commercial/01-appointment-confirmation/example-input.json",
+      "sha256": "8beea995d4492f75a36a8474904341157f2701d769d2c411ab8ac101f09d5b8d"
+    },
+    {
+      "path": "workflows/commercial/01-appointment-confirmation/workflow.json",
+      "sha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8"
+    },
+    {
+      "path": "workflows/commercial/01-appointment-confirmation/workflow.svg",
+      "sha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d"
+    },
+    {
+      "path": "workflows/commercial/02-lead-qualification/README.md",
+      "sha256": "a9d182ea140fbb663249fe4aeef459da8b26a5c1c179489579b2f0fc807ac8e5"
+    },
+    {
+      "path": "workflows/commercial/02-lead-qualification/example-input.json",
+      "sha256": "4ef034cc3709cb3f7f3abb7366feebe16c35080491058d53236b929e9321bf62"
+    },
+    {
+      "path": "workflows/commercial/02-lead-qualification/workflow.json",
+      "sha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b"
+    },
+    {
+      "path": "workflows/commercial/02-lead-qualification/workflow.svg",
+      "sha256": "49debdd0d1ce7c0971134860c3f12ce3d5e7cb1f13f694363ec0d6ba9100a336"
+    },
+    {
+      "path": "workflows/commercial/03-instant-inbound-leads/README.md",
+      "sha256": "580475a309941d9cfe3215d11581697b3c16dfee45aa32ec08f5d5f109782f2c"
+    },
+    {
+      "path": "workflows/commercial/03-instant-inbound-leads/example-input.json",
+      "sha256": "4ef034cc3709cb3f7f3abb7366feebe16c35080491058d53236b929e9321bf62"
+    },
+    {
+      "path": "workflows/commercial/03-instant-inbound-leads/workflow.json",
+      "sha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274"
+    },
+    {
+      "path": "workflows/commercial/03-instant-inbound-leads/workflow.svg",
+      "sha256": "a286f4a3047b22491d19b7adf1ff15b7282a53b76f848093274a1fd6137aa0f8"
+    },
+    {
+      "path": "workflows/commercial/04-missed-call-recovery/README.md",
+      "sha256": "67faf3b83d781c5aeda5665f0f98fb4b304f3cd638fdec95972e850102a65d45"
+    },
+    {
+      "path": "workflows/commercial/04-missed-call-recovery/example-input.json",
+      "sha256": "874881db868416bf5a3aaa1133e31707b362b02a64d691e2deadcb8fd6a4dd6b"
+    },
+    {
+      "path": "workflows/commercial/04-missed-call-recovery/workflow.json",
+      "sha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732"
+    },
+    {
+      "path": "workflows/commercial/04-missed-call-recovery/workflow.svg",
+      "sha256": "226caae22de11567aec9475066333e12f52000b356dcae5c4aa85fff25826426"
+    },
+    {
+      "path": "workflows/commercial/05-ai-agent-phone-tool/README.md",
+      "sha256": "25f44ab301ed4eb56274b9060ca2c26dc991692db6be11b7a2d9b2e1acfcdc8d"
+    },
+    {
+      "path": "workflows/commercial/05-ai-agent-phone-tool/example-input.json",
+      "sha256": "bbbe3ba89c4ff71995c77d377e55a600aace85b2a14c4a88615498fa98ae619b"
+    },
+    {
+      "path": "workflows/commercial/05-ai-agent-phone-tool/workflow.json",
+      "sha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d"
+    },
+    {
+      "path": "workflows/commercial/05-ai-agent-phone-tool/workflow.svg",
+      "sha256": "c25bdf56b6af7fa179f27510e01e2455bbbb6a872247c9de5d58b72b0d1de446"
+    },
+    {
+      "path": "workflows/commercial/06-crm-sales-follow-up/README.md",
+      "sha256": "b62065046317254250e96f020cb09859e3f6dde34e75c033de3d0c2f0613d449"
+    },
+    {
+      "path": "workflows/commercial/06-crm-sales-follow-up/example-input.json",
+      "sha256": "4538deb239730e066733e0b8c0d5bafca481a92416046ee7c6c409742b75d600"
+    },
+    {
+      "path": "workflows/commercial/06-crm-sales-follow-up/workflow.json",
+      "sha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3"
+    },
+    {
+      "path": "workflows/commercial/06-crm-sales-follow-up/workflow.svg",
+      "sha256": "2d5802c3bb630dfc4de59130c13cc9cdd76a733adb21c6ccdd263dba9b1b5d9f"
+    },
+    {
+      "path": "workflows/commercial/07-call-summary-to-crm/README.md",
+      "sha256": "6b671d9c61ff1d0b17b9c69960a0f95555e532a33241f16ca88ddbea92dcc54a"
+    },
+    {
+      "path": "workflows/commercial/07-call-summary-to-crm/example-input.json",
+      "sha256": "255974f5d3a48ddc98f1a6732be8677b3e11b408e96de825b7021f37d35aefe4"
+    },
+    {
+      "path": "workflows/commercial/07-call-summary-to-crm/workflow.json",
+      "sha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1"
+    },
+    {
+      "path": "workflows/commercial/07-call-summary-to-crm/workflow.svg",
+      "sha256": "cdfd864883fdd8ede1f5006918cf5917d9241f20aeb0d15146ef1c3ff752b601"
+    },
+    {
+      "path": "workflows/commercial/08-ai-receptionist-handoff/README.md",
+      "sha256": "bc74599345258b3857bc81efa148f6cee0b613b371bb61559af1d92f8d8eb85e"
+    },
+    {
+      "path": "workflows/commercial/08-ai-receptionist-handoff/example-input.json",
+      "sha256": "255974f5d3a48ddc98f1a6732be8677b3e11b408e96de825b7021f37d35aefe4"
+    },
+    {
+      "path": "workflows/commercial/08-ai-receptionist-handoff/workflow.json",
+      "sha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d"
+    },
+    {
+      "path": "workflows/commercial/08-ai-receptionist-handoff/workflow.svg",
+      "sha256": "74a7dfb501e4944180e0bda46a600cff3bb6c143a72d27e659743d3d4c470e76"
+    },
+    {
+      "path": "workflows/commercial/09-ai-appointment-booking/README.md",
+      "sha256": "201733c4c99e7ad31dfc6f8d6dc3a630d79fa8e426a8d055937458515321fd17"
+    },
+    {
+      "path": "workflows/commercial/09-ai-appointment-booking/example-input.json",
+      "sha256": "4ef034cc3709cb3f7f3abb7366feebe16c35080491058d53236b929e9321bf62"
+    },
+    {
+      "path": "workflows/commercial/09-ai-appointment-booking/workflow.json",
+      "sha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034"
+    },
+    {
+      "path": "workflows/commercial/09-ai-appointment-booking/workflow.svg",
+      "sha256": "0ea4f6a83bdb7b07ee94653a2a0c859ed3365c63607191f9cd8f68809a31c02c"
+    },
+    {
+      "path": "workflows/commercial/10-authorized-payment-reminders/README.md",
+      "sha256": "e86e124ad48b69e585141fb8a865994edac8af1156b144897885ba8777b2fe53"
+    },
+    {
+      "path": "workflows/commercial/10-authorized-payment-reminders/example-input.json",
+      "sha256": "4a1d9fd996d0ff6debbfb54fdc8feda37514a1a0d4c4d49a849669a78b329fb1"
+    },
+    {
+      "path": "workflows/commercial/10-authorized-payment-reminders/workflow.json",
+      "sha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a"
+    },
+    {
+      "path": "workflows/commercial/10-authorized-payment-reminders/workflow.svg",
+      "sha256": "42b271e788f69f07b9c88021374dd6f8f16a03ce621ba26e50c0dddb78a95685"
+    },
+    {
+      "path": "workflows/commercial/11-controlled-sheet-calling/README.md",
+      "sha256": "27a96ff579dfe235f12c0d73a34f3a019abbf564924e232201a654600c3d40df"
+    },
+    {
+      "path": "workflows/commercial/11-controlled-sheet-calling/example-input.json",
+      "sha256": "4ef034cc3709cb3f7f3abb7366feebe16c35080491058d53236b929e9321bf62"
+    },
+    {
+      "path": "workflows/commercial/11-controlled-sheet-calling/workflow.json",
+      "sha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90"
+    },
+    {
+      "path": "workflows/commercial/11-controlled-sheet-calling/workflow.svg",
+      "sha256": "02e6fd58f5eb4025178eedf10a31f5de0080ca07fe7c948462feb21e7dbd4997"
+    },
+    {
+      "path": "workflows/commercial/12-sales-call-performance-report/README.md",
+      "sha256": "688283f0bf0631297b661e78544f2a29b403e968ffbd75ecb4a89c13927ad21c"
+    },
+    {
+      "path": "workflows/commercial/12-sales-call-performance-report/example-input.json",
+      "sha256": "c836d3c35bbe3f4bf417e921623a1be91dd0095c89142c13488cfa578041d101"
+    },
+    {
+      "path": "workflows/commercial/12-sales-call-performance-report/workflow.json",
+      "sha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1"
+    },
+    {
+      "path": "workflows/commercial/12-sales-call-performance-report/workflow.svg",
+      "sha256": "4f28db4daa3b74dd67f6939201dd672bb74ad4a5054e62302c5fbe3ae1656a3d"
+    },
+    {
+      "path": "workflows/commercial/README.md",
+      "sha256": "dfa5eab6fdbc940294ef688e1c5d6d172973169dca18601a4f6ab655b4fcdce6"
+    }
+  ]
+}

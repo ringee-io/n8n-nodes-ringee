@@ -187,6 +187,20 @@ See [docs/ai-agent-tools.md](docs/ai-agent-tools.md) and [template 10](workflows
 
 ## Workflow templates
 
+The [commercial collection](workflows/commercial/README.md) contains 12 business workflows with setup guides, fictional input, explicit consent and calling-hour gates, persistent call keys, serial batches and bounded result reads. Calls are disabled by default. These use the published **v0.1.2** node; no npm release is required.
+
+Start with the five priority workflows:
+
+| Business outcome                        | Import and setup                                                                       |
+| --------------------------------------- | -------------------------------------------------------------------------------------- |
+| Confirm Google Calendar appointments    | [Appointment confirmation](workflows/commercial/01-appointment-confirmation/README.md) |
+| Qualify opted-in leads                  | [Lead qualification](workflows/commercial/02-lead-qualification/README.md)             |
+| Contact inbound leads promptly          | [Instant inbound leads](workflows/commercial/03-instant-inbound-leads/README.md)       |
+| Recover authorized missed calls         | [Missed-call recovery](workflows/commercial/04-missed-call-recovery/README.md)         |
+| Give an AI Agent an approved phone tool | [AI Agent phone tool](workflows/commercial/05-ai-agent-phone-tool/README.md)           |
+
+The [distribution tracker](docs/distribution/publication-tracker.json) distinguishes local implementation, QA, publication, submission and approval. [QA evidence and remaining acceptance work](docs/distribution/qa-report.md) accompany the release candidates.
+
 Twelve importable workflows in [`workflows/`](workflows/), documented in [docs/workflow-templates.md](docs/workflow-templates.md):
 
 | #   | Template                                                                                                                  |

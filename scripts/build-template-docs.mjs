@@ -25,7 +25,7 @@ function catalogReadme() {
 	const rows = templates
 		.map(
 			(t) =>
-				`| ${t.id.startsWith('alt-') ? 'Alt' : t.id.slice(0, 2)} | [${t.title}](${t.file}) | ${t.requiredIntegrations.join(', ')} | ${t.audience} | ${t.publicationStatus} |`,
+				`| ${t.commercial ? 'Commercial ' + t.commercial.slug.slice(0, 2) : t.id.startsWith('alt-') ? 'Alt' : t.id.slice(0, 2)} | [${t.title}](${t.file}) | ${t.requiredIntegrations.join(', ')} | ${t.audience} | ${t.publicationStatus} |`,
 		)
 		.join('\n');
 	return `<!-- Generated from catalog.json by scripts/build-template-docs.mjs. Do not edit by hand. -->
@@ -47,7 +47,7 @@ Full descriptions, prerequisites, configuration steps and expected results: [doc
 3. Follow the **Setup** sticky note in the template.
 4. Use a test number you control for the first run. Every number in these templates is fictional.
 
-The templates need the Ringee community node. On n8n Cloud, where unverified community nodes cannot be installed, start with the [HTTP Request alternative](alternatives/01-ai-appointment-reminder-http-request.json).
+The native templates use the officially verified Ringee community node, available on n8n Cloud and compatible self-hosted installations. On Cloud, search for Ringee in the workflow editor and install it there; an instance owner or admin may need to enable Verified Community Nodes in the Cloud Admin Panel. No manual npm installation is needed. The [HTTP Request alternative](alternatives/01-ai-appointment-reminder-http-request.json) remains optional.
 
 ## Read this before calling real people
 
@@ -55,7 +55,7 @@ These workflows place real phone calls and spend real credits. Call only people 
 
 ## Verification status
 
-Every template is imported into a real n8n, its nodes are checked against n8n's own node definitions (\`npm run validate:templates\`), and the Ringee nodes in it are run against a mock of the Ringee API. None has been run end to end against live third-party accounts (Google, HubSpot, Slack, Facebook, GoHighLevel), so check each connected step before relying on it.
+Verification is reported per template in the catalog and [QA report](../docs/distribution/qa-report.md). Definition checks, import checks, mock API execution, live service acceptance and authorized telephone calls are different evidence levels. Live third-party end-to-end acceptance is pending for the commercial set.
 `;
 }
 
@@ -65,7 +65,7 @@ function templatesDoc() {
 			const dependsOn = t.dependsOnUnavailable
 				? `\n> **Depends on something Ringee does not provide:** ${t.dependsOnUnavailable}\n`
 				: '';
-			return `## ${t.id.startsWith('alt-') ? 'Alternative' : `Template ${t.id.slice(0, 2)}`}: ${t.title}
+			return `## ${t.commercial ? 'Commercial template ' + t.commercial.slug.slice(0, 2) : t.id.startsWith('alt-') ? 'Alternative' : `Template ${t.id.slice(0, 2)}`}: ${t.title}
 
 ${t.description}
 ${dependsOn}

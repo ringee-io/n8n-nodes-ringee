@@ -1,0 +1,83 @@
+# Summarize Ringee phone calls and update HubSpot automatically
+
+Keep call summaries and available transcripts with the CRM contact and create a follow-up task when the supported outcome calls for one.
+
+[Review workflow JSON](../../../workflows/commercial/07-call-summary-to-crm/workflow.json) · [Example input](../../../workflows/commercial/07-call-summary-to-crm/example-input.json) · [Workflow graph](../../../workflows/commercial/07-call-summary-to-crm/workflow.svg) · [Distribution and QA](../../../docs/distribution/README.md)
+
+## Business problem and audience
+
+Keep call summaries and available transcripts with the CRM contact and create a follow-up task when the supported outcome calls for one.
+
+For Sales operations, account managers and CRM automation agencies.
+
+## How it works
+
+Signed completion or recording events initiate bounded call-detail reads. The workflow waits for AI analysis, labels missing transcripts, writes a record keyed by call ID and updates HubSpot only for an existing caller email. Callback outcomes create a task.
+
+Expected outcome: Call context in the CRM and a visible queue for conversations that still need review.
+
+## Requirements and credentials
+
+- Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.
+- Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.
+- Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.
+- A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas.
+
+Credentials: Ringee API; HubSpot OAuth2; Google Sheets OAuth2; Slack OAuth2. The export contains no credential references. Select credentials on every applicable node, including error/status readers and the separate trigger branches.
+
+## Install and configure
+
+1. Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.
+2. Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.
+3. Verify the destination record and every held/error branch using dedicated demonstration resources before activation.
+
+Subscribe to Call Completed and Recording Ready. Events may arrive before analysis or without a transcript. Two reads wait up to seven minutes; ready=false remains visible. The full detail is read using Call → Get with Simplify off. Transcript text is available in Conversation record but is not sent to Slack or copied to the CRM by default. Keep recording/transcription consent and retention policies in your own systems. Tasks are upserted into a Tasks sheet, not created as duplicate-prone CRM engagements.
+
+
+
+Create HubSpot contact properties ringee_last_call_id, ringee_last_outcome, ringee_last_summary and ringee_last_route as text fields. The native HubSpot node updates by real contact email. Without an email it skips that write; no synthetic address is substituted.
+
+## Sheets and example data
+
+- **Save actual call result**: `recordId`, `callKey`, `call_id`, `status`, `outcome`, `summary`, `sentiment`, `route`, `attemptCount`.
+- **Upsert follow-up task**: `taskId`, `recordId`, `status`, `dueAt`, `reason`, `call_id`.
+
+For any input or permission sheet, use the exact fields in example-input.json as column headers. Source record IDs must be unique. Select the result tab deliberately: qualification/booking/controlled-sheet workflows use their input queue for call results; callback permissions must be kept in a separate tab so result writes cannot erase permission evidence. Results and tasks tabs must not share a schema.
+
+The examples deliberately set consent and authorization to false. Their phone numbers are fictional; a successful import is not permission to call. Test representative inputs with a local mock first, then an expressly authorized number you control.
+
+## Expected output and routing
+
+Conversation/report records use only fields returned by Ringee’s public call detail/list operations. Analysis and transcript readiness are separate.
+
+## Failure handling and operational limits
+
+Signed Ringee events are verified by the published trigger where used. Two bounded reads label analysis and transcript availability. Destination failures retain a visible execution error; no call is placed.
+
+
+
+Ringee Trigger authenticates the exact raw body using HMAC and checks timestamp freshness. Its event cache and native Remove Duplicates history are bounded, best-effort deduplication, not an atomic exactly-once delivery guarantee. Sheets and CRM contact writes use stable upserts. Slack notifications can repeat after a crash or history eviction; do not trigger additional paid work from those notifications. An output failure stops remaining batch work and exposes a failed execution for reconciliation.
+
+## Troubleshooting
+
+- **No call:** inspect Held for manual review and holdReasons, then check configuration, permission timestamps, local hours, attemptCount, selected agent, credits and Ringee’s rejection.
+- **Unknown node:** install the verified Ringee package and use a supported n8n release. Self-hosted AI tools require community tool usage enabled.
+- **Blank dropdown:** test the matching credential, select the correct workspace and refresh the list. Never paste production IDs into a public export.
+- **Trigger rejected:** configure the Signing Secret in the Ringee credential, use the Production URL, enable the named events and check server clocks. Do not disable signature verification.
+- **No AI analysis/transcript:** inspect the call in Ringee; the workflow labels missing data after bounded waits. Reconcile that call, rather than starting a replacement.
+- **CRM/schema error:** create the documented properties/columns, refresh the resource mapper and select the correct tab. A failed destination does not undo an accepted call.
+- **Repeated notification:** reconcile by call ID; notification delivery is not exactly once.
+
+## Compatibility and QA
+
+Target: n8n 2.49.7, published n8n-nodes-ringee 0.1.2 and its generated native AI Tool variant. Built-in integrations only; no additional community packages. Verified Ringee is available on n8n Cloud; actual Cloud execution and connected-service acceptance remain separately tracked. Do not infer compatibility with every older or newer n8n release.
+
+Imported into real n8n: true; real definitions checked: true; published Ringee executed with mock API: true; live third-party end-to-end: false. See the current [QA report](../../../docs/distribution/qa-report.md) for evidence and limitations.
+
+Setup estimate: **25–45 minutes**. Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.
+
+## Documentation and next step
+
+[Ringee integration setup](https://ringee.io/integrations/n8n) · [Public API](https://docs.ringee.io/api/overview) · [Events and results](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/events-and-results.md) · [Idempotency](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/idempotency.md).
+
+[Create your Ringee account and configure a first authorized test](https://ringee.io/integrations/n8n?utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=07-call-summary-to-crm).
