@@ -1,0 +1,8 @@
+{
+  "id": "demo-calendar-event",
+  "summary": "Consultation",
+  "start": {
+    "dateTime": "2026-12-03T15:00:00-05:00"
+  },
+  "description": "Phone: +14155550123\nName: Alex Example\nEmail: alex@example.com\nTimezone: America/New_York\nConsent: false\nConsentRecordedAt: 2026-12-02T12:00:00Z\nAuthorized: false\nSuppressionChecked: false\nDoNotCall: false\nAttemptCount: 0"
+}

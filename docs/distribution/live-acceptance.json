@@ -1,0 +1,140 @@
+{
+	"verifiedOn": "2026-12-03",
+	"activeTemplate": "01-appointment-confirmation",
+	"n8nCloudVersion": "2.49.7",
+	"publishedRingeePackage": "0.1.2",
+	"nativeCredentialTest": "Passed against production GET /api/v1/capabilities",
+	"nativeCredentialStore": true,
+	"cloudImports": [
+		{
+			"slug": "01-appointment-confirmation",
+			"workflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+			"nodes": 31,
+			"inactive": true,
+			"importReadBackVerified": true
+		}
+	],
+	"sharedReadOnlyExecution": {
+		"status": "success",
+		"callInitiationNodes": 0,
+		"operations": [
+			{
+				"resource": "aiAgent",
+				"operation": "getMany",
+				"items": 3
+			},
+			{
+				"resource": "phoneNumber",
+				"operation": "getMany",
+				"items": 1
+			},
+			{
+				"resource": "call",
+				"operation": "getMany",
+				"items": 5
+			},
+			{
+				"resource": "call",
+				"operation": "get",
+				"items": 1
+			},
+			{
+				"resource": "contact",
+				"operation": "getMany",
+				"items": 1
+			},
+			{
+				"resource": "aiAgent",
+				"operation": "getManyCalls",
+				"items": 3
+			},
+			{
+				"resource": "aiAgent",
+				"operation": "getCallResult",
+				"items": 1
+			}
+		]
+	},
+	"appointmentAcceptance": {
+		"reminderAgentType": "reminders_notifications",
+		"nativeVariableFields": [
+			"first_name",
+			"last_name",
+			"notification",
+			"appointment_date",
+			"appointment_time",
+			"additional_context"
+		],
+		"existingReminderCallsRead": 16,
+		"genuineHistoricalResultsReused": 2,
+		"resultExecutionStatus": "success",
+		"originalTemplateNodes": ["Read call result", "Final status and analysis?", "Business result"],
+		"results": [
+			{
+				"status": "completed",
+				"outcome": "confirmed",
+				"route": "confirmed",
+				"analysisReady": true,
+				"intendedCalendarColor": "10"
+			},
+			{
+				"status": "completed",
+				"outcome": "cannot_attend",
+				"route": "cancelled_by_customer",
+				"analysisReady": true,
+				"intendedCalendarColor": "11"
+			}
+		],
+		"context": "Synthetic event identities in a separate read-only helper; no claim that existing calls belong to new demo Calendar events. Original result nodes preserved.",
+		"connectedServicesVerified": [],
+		"connectedServicesPending": ["Google Calendar", "Google Sheets", "Slack"],
+		"externalWrites": 0,
+		"newTelephoneCalls": 0,
+		"completeEndToEnd": false,
+		"inFlightLifecycleVerified": false,
+		"privateCloudConfiguration": {
+			"nativeReminderAgentSelected": true,
+			"mappedVariables": ["first_name", "notification"],
+			"inactive": true,
+			"callsEnabled": false,
+			"publicExportUnchanged": true
+		},
+		"publicationAcceptance": {
+			"acceptedByOwner": true,
+			"acceptedOn": "2026-12-03",
+			"basis": "Owner accepted existing local validation and production read-only evidence as sufficient for first-template commercial distribution. No additional account connections, calls or tests of the remaining eleven are required.",
+			"unverifiedOperationsDisclosed": true,
+			"fullLiveEndToEndClaimed": false,
+			"optionalWritesAreReleaseBlockers": false
+		},
+		"essentialLiveEvidenceGaps": [
+			"Calendar source read: native definition/local fixture verified; Google OAuth source not read in production. Customer must configure the source Calendar.",
+			"Ringee contact upsert and new call initiation: local/mock verified; no live write or new call performed. Published native production reads and genuine prior terminal outcomes verified.",
+			"New-call elapsed waits/asynchronous transition: local/mock verified; only historical terminal results read from production."
+		],
+		"optionalWriteOperations": [
+			{
+				"node": "Color the existing appointment",
+				"service": "Google Calendar",
+				"operation": "Update event color",
+				"configuration": "Calendar OAuth with permission to edit the chosen calendar; same calendar as intake; existing eventId; green 10 / red 11 / yellow 5.",
+				"validation": "Local fixture and color-expression checks passed. No live Calendar write performed."
+			},
+			{
+				"node": "Save actual call result",
+				"service": "Google Sheets",
+				"operation": "Append or update result by recordId",
+				"configuration": "Sheets OAuth with access to the chosen spreadsheet/tab; recordId, callKey, call_id, status, outcome, summary, sentiment, route and attemptCount columns; match recordId.",
+				"validation": "Local fixture and mapping checks passed. No live Sheets write performed."
+			},
+			{
+				"node": "Notify the responsible team",
+				"service": "Slack",
+				"operation": "Post a result reference",
+				"configuration": "Slack OAuth able to post in the selected channel; select channelId and invite the integration where required.",
+				"validation": "Local fixture and mapping checks passed. No live Slack message posted."
+			}
+		]
+	},
+	"privacy": "No credentials, contact details, phone numbers, customer summaries/transcripts, private resource identifiers or execution dumps are included."
+}

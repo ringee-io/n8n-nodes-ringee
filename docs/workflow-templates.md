@@ -464,3 +464,43 @@ The appointment reminder built only from n8n’s built-in HTTP Request nodes, fo
 **Verification:** imported into n8n yes; nodes validated against n8n definitions yes; Ringee nodes run against a mock API yes; tested with live third-party accounts no.
 
 [Ringee](https://ringee.io) · [Documentation](https://docs.ringee.io)
+
+---
+
+## Commercial template 01: Automatically confirm Google Calendar appointments with Ringee AI phone calls
+
+Confirm eligible Google Calendar appointments with Ringee AI phone calls and read the actual confirmation outcome. Calendar colors, Sheets logging and Slack alerts are optional.
+
+- **File:** [`workflows/commercial/01-appointment-confirmation/workflow.json`](../workflows/commercial/01-appointment-confirmation/workflow.json) ([raw](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/01-appointment-confirmation/workflow.json))
+- **Business use case:** Confirm eligible Google Calendar appointments with Ringee AI phone calls and read the actual confirmation outcome. Calendar colors, Sheets logging and Slack alerts are optional.
+- **Who it is for:** Clinics, consultants, real estate teams, appointment businesses and automation agencies.
+- **Needs:** Ringee, Google Calendar, Google Sheets, Slack
+- **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
+- **Credentials:** Ringee API, Google Calendar OAuth2, Google Sheets OAuth2, Slack OAuth2
+- **Publication:** Accepted for publication with disclosed live-validation limits; final merge, deployment and submission authorization pending
+
+**Prerequisites**
+
+- Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.
+- Create a Ringee account and workspace Custom Integration; store its API key in a native n8n Ringee API credential.
+- Select the source calendar with Calendar OAuth. Optional Calendar updates, Sheets logging and Slack notifications each require their documented credential/resource if retained.
+- A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.
+- Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.
+
+**Configuration**
+
+1. Import workflow.json as a new inactive workflow. Connect Ringee and the Calendar intake. Configure each optional output you keep, or remove it and reconnect the result path as documented.
+2. Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.
+3. Set a unique stable clientNamespace, select a reminders_notifications voice agent in Start authorized call and map its actual first_name and notification fields.
+4. Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.
+5. Verify the destination record and every held/error branch using dedicated demonstration resources before activation.
+
+**Sample data:** Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.
+
+**Error handling:** Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.
+
+**Expected result:** A customer confirmation, a cancellation signal or a clear manual follow-up record.
+
+**Verification:** imported into n8n yes; nodes validated against n8n definitions yes; Ringee nodes run against a mock API yes; tested with live third-party accounts no.
+
+[Ringee](https://ringee.io) · [Documentation](https://docs.ringee.io)

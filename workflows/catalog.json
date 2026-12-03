@@ -547,6 +547,111 @@
       },
       "publicationStatus": "Not published (draft)",
       "dependsOnUnavailable": null
+    },
+    {
+      "id": "commercial-01-appointment-confirmation",
+      "file": "commercial/01-appointment-confirmation/workflow.json",
+      "title": "Automatically confirm Google Calendar appointments with Ringee AI phone calls",
+      "description": "Confirm eligible Google Calendar appointments with Ringee AI phone calls and read the actual confirmation outcome. Calendar colors, Sheets logging and Slack alerts are optional.",
+      "businessUseCase": "Confirm eligible Google Calendar appointments with Ringee AI phone calls and read the actual confirmation outcome. Calendar colors, Sheets logging and Slack alerts are optional.",
+      "audience": "Clinics, consultants, real estate teams, appointment businesses and automation agencies.",
+      "requiredIntegrations": [
+        "Ringee",
+        "Google Calendar",
+        "Google Sheets",
+        "Slack"
+      ],
+      "ringeeFeatures": [
+        "Contact: Create or Update",
+        "AI Voice Agent: Start Call",
+        "AI Voice Agent: Cancel Call (queued only)",
+        "AI Voice Agent: Get Call Result"
+      ],
+      "credentials": [
+        "Ringee API",
+        "Google Calendar OAuth2",
+        "Google Sheets OAuth2",
+        "Slack OAuth2"
+      ],
+      "prerequisites": [
+        "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+        "Create a Ringee account and workspace Custom Integration; store its API key in a native n8n Ringee API credential.",
+        "Select the source calendar with Calendar OAuth. Optional Calendar updates, Sheets logging and Slack notifications each require their documented credential/resource if retained.",
+        "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+        "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+      ],
+      "configuration": [
+        "Import workflow.json as a new inactive workflow. Connect Ringee and the Calendar intake. Configure each optional output you keep, or remove it and reconnect the result path as documented.",
+        "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
+        "Set a unique stable clientNamespace, select a reminders_notifications voice agent in Start authorized call and map its actual first_name and notification fields.",
+        "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
+        "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
+      ],
+      "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
+      "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
+      "expectedResults": "A customer confirmation, a cancellation signal or a clear manual follow-up record.",
+      "ringeeLink": "https://ringee.io",
+      "status": {
+        "importedInN8n": true,
+        "nodesValidatedAgainstN8nDefinitions": true,
+        "ringeeNodesExecutedAgainstMockApi": true,
+        "testedWithLiveThirdPartyAccounts": false
+      },
+      "publicationStatus": "Accepted for publication with disclosed live-validation limits; final merge, deployment and submission authorization pending",
+      "dependsOnUnavailable": null,
+      "commercial": {
+        "kind": "appointment",
+        "priority": "P0",
+        "slug": "01-appointment-confirmation",
+        "reusedFrom": "01-ai-appointment-reminder",
+        "howItWorks": "A schedule reads timed Google Calendar events in a configurable reminder window. Eligible guests receive one reminder call; supported confirmed/cannot_attend outcomes color the existing event, and unresolved conversations go to the team.",
+        "agentType": "reminders_notifications",
+        "categories": [
+          "Lead Nurturing",
+          "Sales"
+        ],
+        "keywords": [
+          "n8n appointment reminders",
+          "n8n Google Calendar AI phone calls",
+          "n8n appointment confirmation"
+        ],
+        "estimatedSetup": "25–45 minutes",
+        "estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+        "officialUrl": null,
+        "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+        "qaStatus": "Validated",
+        "implementationStatus": "Implemented",
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "coreIntegrations": [
+          "Ringee",
+          "Google Calendar"
+        ],
+        "coreBusinessOutcome": "An authorized AI reminder conversation and an actual confirmation, cannot-attend or unresolved outcome retained in Ringee.",
+        "optionalWrites": [
+          {
+            "node": "Color the existing appointment",
+            "service": "Google Calendar",
+            "operation": "Update event color",
+            "configuration": "Calendar OAuth with permission to edit the chosen calendar; same calendar as intake; existing eventId; green 10 / red 11 / yellow 5.",
+            "validation": "Local fixture and color-expression checks passed. No live Calendar write performed."
+          },
+          {
+            "node": "Save actual call result",
+            "service": "Google Sheets",
+            "operation": "Append or update result by recordId",
+            "configuration": "Sheets OAuth with access to the chosen spreadsheet/tab; recordId, callKey, call_id, status, outcome, summary, sentiment, route and attemptCount columns; match recordId.",
+            "validation": "Local fixture and mapping checks passed. No live Sheets write performed."
+          },
+          {
+            "node": "Notify the responsible team",
+            "service": "Slack",
+            "operation": "Post a result reference",
+            "configuration": "Slack OAuth able to post in the selected channel; select channelId and invite the integration where required.",
+            "validation": "Local fixture and mapping checks passed. No live Slack message posted."
+          }
+        ],
+        "setupDetail": "Set reminderMinutes (default 60). Every 15 minutes, intake reads all timed Calendar events in the next reminder window. Configure the source Calendar and genuine permission labels. Keep callsEnabled false until your own setup is ready. Optional output nodes must be configured or removed and the result path reconnected as described below."
+      }
     }
   ]
 }
