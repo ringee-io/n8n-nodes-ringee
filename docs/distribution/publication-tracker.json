@@ -11,7 +11,8 @@
 		"Submitted to n8n",
 		"Changes requested",
 		"Approved",
-		"Published in the official library"
+		"Published in the official library",
+		"Blocked by external n8n catalog issue"
 	],
 	"definitions": {
 		"Validated": "Only the explicitly stated QA scope; live acceptance is tracked separately.",
@@ -24,7 +25,7 @@
 		"pendingSubmissionLimit": 1,
 		"profileComplete": null,
 		"dashboardRecheckedOn": "2026-12-03",
-		"profileCheckNote": "Existing authenticated draft 24211 is at Finalize submission after automated review. Prepare its supported fields; final human-review submission remains unauthorized.",
+		"profileCheckNote": "n8n support confirmed verified node v0.1.2 and internally escalated #24211 catalog rejection; no change requested. Official submissions held.",
 		"guidelinesReviewedOn": "2026-12-03"
 	},
 	"templates": [
@@ -39,10 +40,10 @@
 			"cloudExecutionValidated": false,
 			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Submitted to n8n",
+			"n8nSubmissionStatus": "Blocked by external n8n catalog issue",
 			"submissionDate": "2026-12-03",
 			"submissionReference": "24211",
-			"reviewStatus": "Pending human review \u2014 UNDER REVIEW in Creator Portal Pending section",
+			"reviewStatus": "Catalog rejection internally escalated by n8n support; investigation pending",
 			"requestedChanges": [
 				{
 					"source": "Automated review",
@@ -63,7 +64,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Await n8n human review and respond to actual reviewer requests. Add an official library URL only after approval/publication. No further action on the other eleven is authorized in this release.",
+			"nextAction": "Leave #24211 unchanged and await n8n support follow-up. Continue independent Ringee.io/GitHub distribution for the remaining eleven.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Passed; existing reminder calls and results read using published 0.1.2; confirmed/cannot_attend accepted by original template result nodes",
@@ -90,7 +91,9 @@
 				"metadataPreparedInVisibleForm": true,
 				"automatedGeneratedTitle": "Confirm Google Calendar appointments with Ringee AI calls and Slack",
 				"preparedMetadataFile": "docs/distribution/submissions/01-appointment-confirmation.portal.json",
-				"humanReviewPending": true
+				"humanReviewPending": null,
+				"catalogInvestigationPending": true,
+				"resubmissionAuthorized": false
 			},
 			"publicationAcceptance": {
 				"acceptedByOwner": true,
@@ -121,7 +124,23 @@
 			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/01-appointment-confirmation",
 			"githubMergeCommit": "69db30fd5506a1e6eef0e9775fbcc242c1bd723d",
 			"submissionConfirmationObservedAt": "2026-12-03T21:10:37.700699+00:00",
-			"publicationEvidence": "docs/distribution/publication-evidence.json"
+			"publicationEvidence": "docs/distribution/publication-evidence.json",
+			"officialLibraryBlocker": {
+				"provider": "n8n",
+				"issue": "Submission catalog rejected the native Ringee node although v0.1.2 is correctly verified/listed",
+				"state": "Internally escalated by n8n support; investigation pending",
+				"supportStatement": "There's nothing you need to change for now, and we'll follow up here.",
+				"source": "Owner-provided n8n support response",
+				"reportedToAgentAtUtc": "2026-12-04T03:32:03.835590+00:00",
+				"verifiedNodeVersion": "0.1.2",
+				"nodeListingConfirmedBySupport": true,
+				"affectedSubmission": "24211",
+				"ringeeChangesRequested": false,
+				"resubmissionAuthorized": false,
+				"officialSubmissionsOnHold": true,
+				"websiteAndGithubPublicationBlocked": false,
+				"nextAction": "Await n8n follow-up. Do not modify or resubmit #24211; keep all official submissions on hold."
+			}
 		},
 		{
 			"slug": "02-lead-qualification",
@@ -674,5 +693,21 @@
 		"newCalls": 0,
 		"newNpmVersion": false,
 		"otherElevenModified": false
+	},
+	"n8nCatalogIncident": {
+		"provider": "n8n",
+		"issue": "Submission catalog rejected the native Ringee node although v0.1.2 is correctly verified/listed",
+		"state": "Internally escalated by n8n support; investigation pending",
+		"supportStatement": "There's nothing you need to change for now, and we'll follow up here.",
+		"source": "Owner-provided n8n support response",
+		"reportedToAgentAtUtc": "2026-12-04T03:32:03.835590+00:00",
+		"verifiedNodeVersion": "0.1.2",
+		"nodeListingConfirmedBySupport": true,
+		"affectedSubmission": "24211",
+		"ringeeChangesRequested": false,
+		"resubmissionAuthorized": false,
+		"officialSubmissionsOnHold": true,
+		"websiteAndGithubPublicationBlocked": false,
+		"nextAction": "Await n8n follow-up. Do not modify or resubmit #24211; keep all official submissions on hold."
 	}
 }

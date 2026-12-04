@@ -1,18 +1,15 @@
 # Publication tracker
 
-Updated **3 December 2026**. The first appointment-confirmation template is publicly available on Ringee.io and GitHub. Its official n8n submission is **pending human review**.
+The first appointment-confirmation template remains public on [Ringee.io](https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation) and [GitHub](https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/01-appointment-confirmation).
 
-| Channel         | Verified status                                                      | URL                                                                                                                                                                                                                                                                            |
-| --------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ringee.io       | Production deployed; page, exact JSON and SVG return HTTP 200        | [Public template](https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation)                                                                                                                                                                                |
-| Ringee download | Matches validated SHA-256; inactive, no credentials or pinned data   | [Workflow JSON](https://www.ringee.io/integrations/n8n/workflows/commercial/01-appointment-confirmation.json)                                                                                                                                                                  |
-| GitHub          | PR #9 merged to main after required CI passed                        | [Setup and source](https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/01-appointment-confirmation) · [Stable JSON](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/01-appointment-confirmation/workflow.json) |
-| Official n8n    | Submission **24211** confirmed; dashboard Pending → **UNDER REVIEW** | [Creator Portal record](https://creators.n8n.io/workflows/24211/edit)                                                                                                                                                                                                          |
+## Official n8n status: external catalog investigation
 
-Website PR [#188](https://github.com/ringee-io/ringee-app/pull/188) merged after green CI. Production commit: `b746fef5f05dfcc7fc0cc38ee347fe23a232f492`. [Production deployment](https://ringee-frontend-mdnuasgis-publica-2fdcd970.vercel.app). Node publication commit: `69db30fd5506a1e6eef0e9775fbcc242c1bd723d`.
+Template **#24211 is blocked by an external n8n submission-catalog issue under investigation**. The owner reports that n8n support confirmed **n8n-nodes-ringee v0.1.2 is correctly listed as verified** and internally escalated why the submission catalog rejected it. Support's exact response:
 
-Submitted for human review on **3 December 2026**. The visible portal confirmed “Template submitted” and then displayed UNDER REVIEW in Pending. This is not n8n approval or an official-library publication. Approval date and official publication URL remain null.
+> There's nothing you need to change for now, and we'll follow up here.
 
-The owner accepted documented local/production-read-only evidence and unverified live-operation limits. Calendar intake is a customer setup requirement; optional Calendar colors, Sheets copies and Slack alerts must be configured or removed/reconnected as documented. No additional call, credential connection or npm package version was initiated. The other eleven templates were not modified.
+No Ringee node change, HTTP Request replacement or resubmission is planned. #24211 stays untouched. The earlier UNDER REVIEW confirmation is retained as submission history, not presented as the current investigation state. No approval or official-library URL is claimed.
 
-[Machine-readable tracker](publication-tracker.json) · [Publication evidence](publication-evidence.json) · [Accepted scope](appointment-publication-request.md).
+The remaining eleven commercial templates are being prepared for Ringee.io and GitHub publication using existing validation. Their official n8n submissions remain on hold until n8n resolves this catalog issue. Website/GitHub distribution does not wait for n8n.
+
+[Machine-readable tracker](publication-tracker.json) · [Existing first-template publication evidence](publication-evidence.json).
