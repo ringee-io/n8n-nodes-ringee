@@ -39,3 +39,7 @@ Leave #24211 unchanged. All official n8n submissions remain held; the remaining 
 ## Operational review remains separate
 
 CodeRabbit completed its website PR review and reported 62 findings. No remediation commit was included in the merged revisions. This publication check establishes public distribution and byte integrity; it does not establish live connected-service acceptance or resolution of those findings. Keep the documented activation review and [untested integrations](template-risks.md) visible. The node runtime and published package remain **0.1.2**.
+
+## Synchronization review — 4 December 2026
+
+All twelve existing Ringee.io/GitHub publication dates, URLs and validated hashes remain historical facts. Safety corrections to eleven exports are an unmerged, undeployed candidate; #24211 and its exact export remain unchanged. See [current hashes](synchronization-evidence.json), [CodeRabbit follow-up](coderabbit-follow-up.json), and the [platform audit](../release-audit-2026-12-04.md). No official template approval is inferred from node verification.

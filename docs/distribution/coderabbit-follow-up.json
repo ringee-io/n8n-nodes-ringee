@@ -1,0 +1,505 @@
+{
+	"review": "https://github.com/ringee-io/ringee-app/pull/189#pullrequestreview-6183343247",
+	"reviewedHead": "968f552ea4b088380e0f4bb42bdca8b2199bae1d",
+	"scope": "62 original findings independently inspected against the published exports. Candidate fixes are not deployed or official n8n approval.",
+	"correctedInCandidate": 56,
+	"open": 6,
+	"findings": [
+		{
+			"number": 1,
+			"title": "Prevent concurrent new results from overwriting the same sheet row.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"detail": "If two webhook executions read the sheet before either writes, two different new recordId values can both select the same next row. In n8n 2.49.7, Sheets 4.7 defaults to a fixed-row write for a missing match. Both writes can succeed, but only the second result remains. Use server-side append for new rows on the documented contiguous results tab, or serialize the sheet writes across executions. The per-execution loop does not serialize separate webhook requests. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 2,
+			"title": "Keep failed withdrawal separate from successful cancellation.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"detail": "If the cancellation request fails before Ringee applies it, a successful result read can still return queued. The workflow records a pending result and finishes without surfacing the cancellation failure. The call can still dispatch. Check the original call ID on the error branch. If it is still queued or the state cannot be confirmed, raise a reconciliation error. Preserve normal result handling when dispatch already started or the call is terminal. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 3,
+			"title": "Do not withdraw an eligible inbound call solely because it is queued.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"detail": "Even an idle queue-enabled Ringee server can queue a new call. If Withdraw queued call wins before dispatch, the inbound lead receives no call. The workflow records an attempt, and delivery of the same submission cannot place it again. Use a queue deadline that enforces the recipient's window. If that is not available, reject queue-enabled operation before submission and disclose the limitation. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 4,
+			"title": "Escalate an unconfirmed queued-call withdrawal.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"detail": "If Cancel Call fails before Ringee applies it, both result reads can succeed and still report queued. The workflow writes pending_manual_review and continues, although the call remains eligible to dispatch. On the error branch, check the original call ID. Continue normal result handling if dispatch already started or the call is terminal. If it is still queued or its state is unknown, surface the failed withdrawal for immediate reconciliation. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 5,
+			"title": "Continue processing after a lead fails the hours recheck.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"detail": "If a New York lead reaches the recheck just after 17:00, the false branch ends at Held for manual review. The loop does not release the next admitted lead, even if that lead is in Chicago and still inside its calling window. Route the recheck's hold branch back to Process one record after recording the hold. Keep the initial rejection branch out of the loop. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 6,
+			"title": "Keep capped leads in a queue that operators can act on.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"detail": "If two approved rows arrive between polls with maxCallsPerRun=1, the trigger advances past both rows. The workflow routes the second row to a no-op. It stays ready in Sheets, but the next rowAdded poll does not pick it up. Persist the hold reason and provide a way to reprocess that row under its original call key. Keep the per-run cap. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 7,
+			"title": "Do not cancel eligible calls just because Ringee queues them.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"detail": "With queueing enabled, even an idle Ringee server can return queued=true for an eligible lead. If cancellation wins before dispatch, the workflow records never_dialed and attemptCount=1. The same call key cannot place the cancelled call again. Use a dispatch deadline that respects the recipient's calling window. If the integration cannot enforce that deadline, stop before submission on queue-enabled servers and document the limitation. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 8,
+			"title": "Require an explicit zero attempt count.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+			"detail": "An otherwise valid staff request with attemptCount: null passes both eligibility checks because Number(null) is 0. The tool can then start a call even though the request did not establish that it was unattempted. Accept only numeric 0 or a string that explicitly represents zero. Apply the same rule in the recheck. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 9,
+			"title": "Bind result reads to the approved call.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+			"detail": "The $fromAI description does not restrict call_id to the ID returned by the approved tool. If the model supplies the ID of another call in the same workspace, the native result operation can return that call's summary and extracted data to the chat model. Remove the model-controlled result tool and use the existing deterministic result branch, or bind the tool to a trusted call ID from the current approval. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 10,
+			"title": "Reconcile accepted calls when the model fails.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+			"detail": "If Ringee returns queued and the next model completion fails, the error edge stops the workflow before the exact-key lookup. The accepted call remains queued and can dial without the workflow attempting withdrawal or recording its result. Route model failures through read-only reconciliation using the existing approval key. If it finds a queued call, attempt withdrawal. If it finds no unique match, keep the manual stop. Do not invoke Start Call again. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 11,
+			"title": "Keep the callback key stable across midnight.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.json",
+			"detail": "If Ringee accepts a Tuesday 23:58 callback but n8n loses the response, a retry at Wednesday 00:01 can still pass the 30-minute limit when both days allow calls at those hours. The recheck builds the key from Wednesday's date. Ringee treats that key as a new operation, so the retry can place a second paid call. Derive the caller/day key from the missed event's timestamp in the recipient's timezone, and carry that key through the recheck. This also keeps distinct misses from the same caller on the same local day grouped under one key. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 12,
+			"title": "Make the call key unambiguous across client namespaces.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "Namespace acme:west with activity 42 and namespace acme with activity west:42 produce the same key. If both workflows share an integration credential and use the same agent and number, Ringee replays the first call for the second activity. If the number differs, Ringee refuses the request. Use an unambiguous encoding of the namespace and activity ID that stays stable on retries and fits the API limit. Based on learnings, \u201cRetries must never produce a duplicate call, charge, balance mutation, or event.\u201d The key must distinguish a retry from a new activity. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 13,
+			"title": "Do not withdraw eligible calls solely because Ringee queued them.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "With queueing enabled, Ringee can return queued even when capacity is free. At 10:00, if this cancellation reaches Ringee before dispatch, it withdraws an otherwise eligible follow-up. Retrying the same activity does not place a replacement call. Require a dispatch cutoff that matches the recipient\u2019s window before allowing queued work. If the published node cannot supply that cutoff, document queue-enabled deployments as unsupported for this template rather than relying on the race between dispatch and cancellation. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 14,
+			"title": "Prevent concurrent Sheets inserts from replacing each other.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "If two webhook executions save different calls at the same time, both Sheets nodes can read the same last row and select the same next row. With the exported options, n8n 2.49.7 writes to that fixed row. Both writes can succeed, but only the later result or task remains. The per-execution loop does not serialize these writers. Serialize the lookup and write per destination, or use a destination with atomic keyed upserts. A provider-side append alone would not deduplicate simultaneous retries of the same key. (raw.githubusercontent.com)",
+			"status": "open",
+			"resolution": "Server-side append prevents distinct-record overwrite, but native Sheets still cannot enforce atomic task uniqueness across concurrent executions. Requires an authoritative serialized/atomic destination writer."
+		},
+		{
+			"number": 15,
+			"title": "Write the call result to the original HubSpot contact ID.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "If contact 123 changes its email during the result wait, the upsert still uses the old address. HubSpot\u2019s create-or-update operation can create a contact under that address, leaving the result off contact 123. Update the contact by its original hubspotContactId. If the contact no longer exists, route the result to reconciliation instead of creating a replacement. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 16,
+			"title": "Prevent an older call from replacing the latest HubSpot result.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "If call A waits for analysis while a later call B for the same contact finishes and writes its result, A can resume and overwrite ringee_last_call_id and the related properties. Updating by contact ID alone would not fix this. Apply the last-call update in a guarded or serialized writer that compares a stable call timestamp, so the same call can receive late analysis without replacing a newer call.",
+			"status": "open",
+			"resolution": "The public HubSpot contact update offers no compare-and-set for ringee_last_* timestamps. A trustworthy serialized writer is needed; a read-before-write check would leave the race."
+		},
+		{
+			"number": 17,
+			"title": "A queued call can dial after the calling window closes.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "The start path checks the calling window only before Start Call (line 370). When the call returns queued, the workflow withdraws it once, and a failed withdrawal leaves through the error output to \"Wait for call completion\" with no further attempt. The start request sends no recipient-window deadline, and expires_at is Ringee's queue expiry, not the calling window. If the withdrawal fails and capacity frees after the window closes but before expires_at, the call can dial outside the approved hours. The workflow's own note at line 833 says withdrawal must stop queued calls from drifting outside the window.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 18,
+			"title": "Keep rejected receptionist handoffs retryable.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"detail": "If Slack rejects a post after CRM and Sheets succeed, n8n 2.49.7 has already saved the notification key. A full replay that reaches this gate after the operator fixes Slack access discards the key without posting. Record delivery after Slack accepts the post, or provide a retry path that bypasses this gate for a confirmed rejection. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 19,
+			"title": "Prevent older receptionist calls from overwriting HubSpot's latest call.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"detail": "If the same caller calls back one minute later, the second call can reach HubSpot first while the first waits for analysis. The email-keyed upsert then lets the first call replace the second call's ringee_last_* fields. Store the Ringee call completion time and skip older updates. Make the comparison and write safe against concurrent runs for the same contact. (raw.githubusercontent.com)",
+			"status": "open",
+			"resolution": "The same contact snapshot ordering race requires a serialized/conditional writer; do not claim last-call properties are chronologically authoritative."
+		},
+		{
+			"number": 20,
+			"title": "Prevent older calls from overwriting HubSpot's latest call.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"detail": "If call A ends at 10:00 and needs the second analysis read, it can write after call B, which ends at 10:01 and is ready on its first read. Both calls have the same contact email. HubSpot's upsert matches on email, so A replaces B in ringee_last_*. Store the Ringee call completion time and skip older updates. Make the comparison and write safe against concurrent runs for the same contact. (raw.githubusercontent.com)",
+			"status": "open",
+			"resolution": "The same contact snapshot ordering race requires a serialized/conditional writer."
+		},
+		{
+			"number": 21,
+			"title": "Preserve staff changes to existing follow-up tasks.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"detail": "If staff closes a callback task after call.completed, a later recording.ready for the same call can reopen it and move its due date. Both executions match the same taskId, and Sheets applies the new status and due date to the matched row. Set status and dueAt only when creating the task. Preserve both fields on subsequent updates. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 22,
+			"title": "Keep rejected Slack notifications retryable.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"detail": "If Slack rejects a post because the bot is not in the channel, the execution stops after Sheets and CRM have already written. In n8n 2.49.7, Remove Duplicates saves the key before Slack runs. After the operator fixes channel access, a full replay that reaches this gate discards the same callId:ready key without posting. Record delivery only after Slack accepts the post, or provide a retry path that bypasses this gate for a confirmed rejection. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 23,
+			"title": "Partial analysis can be marked ready with an empty summary.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"detail": "The workflow treats an outcome alone as analysis-ready. The \"Analysis available?\" check (line 212) and the readiness calculation in shapeCallDetail (line 269) both accept it. The call-detail builder copies outcome and summary from the agent-call row without requiring both.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 24,
+			"title": "Continue the batch after holding an ineligible record.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
+			"detail": "With maxCallsPerRun=3, record A can finish after record B's calling window closes while record C remains eligible in another timezone. B reaches this sink, but nothing returns control to Process one record. C is never evaluated, and rowAdded does not retrieve it on later polls.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 25,
+			"title": "Route failed withdrawals to reconciliation.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
+			"detail": "If cancelCall times out before withdrawing a queued call, this error edge enters the normal wait/read path. Successful downstream steps can then finish the execution without surfacing the failed withdrawal. The accepted call can remain queued beyond the approved calling window.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 26,
+			"title": "Escalate a failed withdrawal while the call can still dispatch.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"detail": "If withdrawal fails before reaching Ringee near the end of the approved window, the accepted operation can remain queued past the cutoff. The error path does not preserve the failed withdrawal, and neither result read can cancel the operation. Keep the error and call ID. If the operation is still queued, attempt bounded withdrawal of that same ID or escalate it immediately as a live operation. (raw.githubusercontent.com)",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 27,
+			"title": "Refresh the approved row before starting each call.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"detail": "If an operator revokes consent for the second row while the first call is in progress, the recheck still sees the original approval. The dial-time expression only checks that saved eligibility and the current time. It can start the second call after consent was withdrawn. Re-read the row by `recordId` and hold it if current permission or readiness checks fail. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/8232b69/workflows/commercial/11-controlled-sheet-calling/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 28,
+			"title": "Store call-result text without evaluating it.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"detail": "If a generated summary begins with a Sheets formula, the queue tab evaluates it instead of storing the returned text. Google Sheets 4.7 uses `USER_ENTERED` by default in the target n8n release. Set `options.cellFormat` to `RAW`. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/Google/Sheet/v2/actions/sheet/appendOrUpdate.operation.ts))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 29,
+			"title": "Do not withdraw ready calls just because Ringee queued them.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"detail": "On a queue-enabled deployment, even a call with available capacity can return `queued: true`. If withdrawal beats dispatch, the workflow writes `cancelled` and `attemptCount: 1` to the input row. That eligible contact leaves the queue without a conversation. Use a dispatch path that enforces the recipient cutoff. If the cutoff cannot be enforced, hold the row before submitting the call rather than relying on a race. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/8232b69/docs/queue-and-capacity.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 30,
+			"title": "Do not cancel every queued reminder.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "On a queue-enabled Ringee deployment, Start Call can return `queued: true` even when capacity is free. If cancellation wins the race with dispatch, the workflow saves `cancelled` and `attemptCount: 1` without placing a reminder. The normal calling path should not depend on dispatch beating cancellation. Let eligible queued calls dispatch only if Ringee can enforce the recipient cutoff. If it cannot, hold the record before submitting it. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/8232b69/docs/queue-and-capacity.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 31,
+			"title": "Escalate a failed withdrawal while the call can still dispatch.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "If a cancellation request fails before reaching Ringee shortly before 17:00, the accepted call can remain queued past 17:00. This edge treats the cancellation error like a successful withdrawal. Two result reads can leave the call queued, save `pending_manual_review`, and move on. Preserve the withdrawal error and call ID. If the call is still queued, attempt bounded withdrawal of that same ID or escalate it immediately as a live operation. A result read alone does not withdraw the call. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/8232b69/docs/queue-and-capacity.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 32,
+			"title": "Configure the trigger to run inside recipient calling hours.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "On a UTC n8n instance, the 09:00 cron runs at 04:00 or 05:00 in New York. Every scheduled run holds otherwise eligible New York invoices under the default 09:00\u201317:00 recipient window. The setup guide configures recipient hours but does not align the trigger with them. Require operators to set the workflow timezone and verify that the trigger overlaps every intended calling window. ([docs.n8n.io](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 33,
+			"title": "Read the current invoice before dialing.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "With a batch of two, billing can mark the second invoice paid while the first call is being reconciled. The recheck uses the original row, so it still sees `invoiceStatus: open`. If the calling window remains open, the workflow can call about a paid invoice. Re-read the authoritative row by `recordId` before starting the call. Hold the record if it is missing, paid, disputed, or no longer approved. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/8232b69/workflows/commercial/10-authorized-payment-reminders/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 34,
+			"title": "Write call-result text as literal values.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "If a generated summary begins with a Sheets formula, the result sheet evaluates it instead of storing the summary as text. In the target n8n release, Google Sheets 4.7 defaults to `USER_ENTERED` for this write. Set `options.cellFormat` to `RAW` so call-result text remains data. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/Google/Sheet/v2/actions/sheet/appendOrUpdate.operation.ts))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 35,
+			"title": "Persist the attempt where the next scheduled run can see it.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "If the operator uses a separate results tab, saving invoice A leaves `attemptCount: 0` in the billing source. On the next run, A takes the default one-call slot again. Ringee can replay or refuse A's key, but invoice B never reaches Start Call while A remains first and eligible. Update the authoritative attempt marker, or check the results ledger by `recordId` before applying the cap. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/8232b69/workflows/commercial/10-authorized-payment-reminders/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 36,
+			"title": "Run the default daily report on weekends too.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.json",
+			"detail": "With `reportDays=1`, Friday's execution reports Thursday and Monday's execution reports Sunday. No execution reports Friday or Saturday. Those calls remain absent from every default report.\n\nChange the daily schedule to `0 9 * * *`. This preserves the previous-day window and includes the missing days.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 37,
+			"title": "Write the summary without Sheets formula interpretation.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"detail": "The results node uses the Sheets 4.7 default, `USER_ENTERED`. If a returned summary begins with formula syntax, Sheets can interpret it instead of storing the text shown in Ringee. Set `options.cellFormat` to `RAW`. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/Google/Sheet/v2/actions/sheet/appendOrUpdate.operation.ts))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 38,
+			"title": "Reject missing attempt counts before starting a call.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"detail": "If a trusted form or CRM sends an otherwise eligible lead with `attemptCount: null`, both checks accept it because `Number(null)` is `0`. `Start authorized call` then trusts `eligible`. The setup guide says missing attempt evidence fails closed. Accept explicit numeric `0`, and exact string `\"0\"` if the input contract supports it. Reject null in both checks. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/03-instant-inbound-leads/README.md))\n\n\n\n\n\n\nAlso applies to: 245-245",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 39,
+			"title": "Describe HubSpot contact properties, not a CRM note.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"detail": "After a successful run with a valid email, users will not find a note in the HubSpot timeline. The workflow writes the four `ringee_last_*` contact properties. Update the overview to match the setup guide. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/03-instant-inbound-leads/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 40,
+			"title": "Store conversation summaries as literal text.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"detail": "If a returned summary begins with formula syntax, the Sheets 4.7 default, `USER_ENTERED`, lets Sheets interpret it instead of preserving the summary. Set `options.cellFormat` to `RAW`. This preserves summary text without converting the numeric `attemptCount` to a string. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/Google/Sheet/v2/actions/sheet/appendOrUpdate.operation.ts))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 41,
+			"title": "Give the staff caller a way to retrieve the call ID.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+			"detail": "The setup guide's example asks for the call ID, but the webhook responds before approval checks or tool execution. A held request and a successful call start both return an acknowledgement with no call ID. Keep completion asynchronous and document a lookup by `authorizationId` or deliver an explicit accepted or held result to the staff system. If the acknowledgement is the intended interface, update the setup example to identify where the operator retrieves the ID. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/05-ai-agent-phone-tool/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 42,
+			"title": "Recheck missed-event age after the contact upsert.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.json",
+			"detail": "If an event is 29 minutes 59 seconds old at the eligibility recheck and the contact upsert takes two seconds, the Start Call expression still accepts the earlier `eligible` flag. The workflow can start a callback for an event older than the documented 30-minute limit. Carry `occurredAt` into the dial context and recompute the age with the same `$now` used for the calling-hours check. Keep the existing inclusive boundary and reject future timestamps. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/04-missed-call-recovery/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 43,
+			"title": "Preserve task status and due date on replay.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "If the task write succeeds but Slack fails, the sales owner can close the task before the workflow is retried. A retry that reaches the same call ID upserts the existing row, sets it back to `open` and moves its due date. Set the initial status and due date only on insert. On a match, update result fields without changing task ownership state or the due date.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 44,
+			"title": "Reject missing attempt counts before dialing.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "An otherwise eligible webhook record with `attemptCount: null` passes both checks because `Number(null)` is zero. The setup guide says missing evidence fails closed. Accept an explicit numeric zero, and accept a string zero only if the source mapping requires it. Reject null, booleans and blank input before converting the value. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/06-crm-sales-follow-up/README.md))\n\n\n\n\n\n\n\nAlso applies to: 295-295",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 45,
+			"title": "Write result IDs and summaries as literal values.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "On a normally formatted results sheet, n8n 2.49.7 uses `USER_ENTERED` by default. A permitted activity ID such as `\"00123\"` can become `123`. A replay searches for `\"00123\"`, misses the stored row and inserts another. The same mode can interpret formula-like summary text instead of preserving it. Set `options.cellFormat` to `RAW` so IDs and summaries retain their original values. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/Google/Sheet/v2/actions/sheet/commonDescription.ts))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 46,
+			"title": "Route a closed calling window to the eligibility hold.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"detail": "If the contact upsert starts at 16:59 and finishes after 17:00, the final guard rejects the record before Start Call sends a request. The contact write remains, but this edge reports a service failure and tells the operator to reconcile a call that was never submitted. Route the local pre-start refusal to `Held for manual review` with a hold reason. Keep API errors on the reconciliation path.",
+			"status": "open",
+			"resolution": "A calling window that closes during the final native parameter evaluation still fails safely before dialing; routing that late refusal back into the batch needs observed n8n error-envelope acceptance."
+		},
+		{
+			"number": 47,
+			"title": "Remove the task setup claim from the receptionist canvas.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"detail": "The destination note describes a task upsert key, but a callback outcome goes to the results sheet and Slack without creating a task. Remove the task clause so operators do not configure or wait for a task output this template does not provide.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 48,
+			"title": "Use the call ID in reconciliation instructions.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"detail": "If Sheets, HubSpot, or Slack fails, the error refers to an accepted call and a call key. This workflow neither places calls nor assigns call keys. Tell the operator to use the Ringee call ID and check which destination writes succeeded before retrying.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 49,
+			"title": "Make the published example pass the receptionist trigger.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"detail": "The companion example supplies only `data.callId`. If an operator submits it as a signed mock completion event, `onlyAiAgentCalls` filters it out before the first detail read. Add `data.agent` to the companion fixture and use matching inbound call detail in its mock setup. Keep the production filter. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/08-ai-receptionist-handoff/example-input.json))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 50,
+			"title": "Receptionist calls can skip the handoff when the agent reference is missing.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"detail": "The `onlyAiAgentCalls` gate on line 122 tests only the top-level `data.agent` field. The Ringee backend sets `data.agent` through a best-effort lookup. If that lookup fails or returns nothing, the field is omitted while `data.call.voiceAgentCall` is still sent. The trigger then rejects the completed inbound receptionist call before the workflow's nested fallback can read `voiceAgentCall`. The handoff does not run, and no error is raised.\n\nThe fix is a policy choice, so this comment does not prescribe one. Either the backend must always set `data.agent` when the agent call has an `agentId`, or the gate must accept `data.call.voiceAgentCall` as evidence. In either case, a valid receptionist call with AI evidence must reach the handoff.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 51,
+			"title": "Remove the unused call key and populate the result status.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"detail": "The results mapping sends empty `callKey` and `status` cells because `Business result` never sets either field. Map `status` from the call detail. Remove `callKey` from the mapping and setup guide; use the existing `recordId` for reconciliation. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/08-ai-receptionist-handoff/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 52,
+			"title": "Remove the unused call key and populate the result status.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"detail": "For a completed call, neither `callKey` nor `status` exists in `Business result`. Sheets writes empty cells for both, even when the operator creates the columns listed in the guide. Map `status` from the call detail. Remove `callKey` from the mapping and guide; `recordId` is already the upsert key. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/release/commercial-workflows-20261203/workflows/commercial/07-call-summary-to-crm/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 53,
+			"title": "Use the call ID in reconciliation instructions.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"detail": "If a destination write fails, the error tells the operator not to change the call key. This workflow does not place calls or assign call keys. Tell the operator to use the Ringee call ID to find the results and task rows, then check which destination writes succeeded before retrying.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 54,
+			"title": "Pending snapshots can replace a ready row for the same call.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"detail": "The results upsert keys rows by `recordId`, which is the call ID. It writes `route`, `outcome`, and `summary` from the snapshot that its own execution read. Two events for one call run this path: `call.completed` and `recording.ready`. Each event has its own event ID, so the trigger does not deduplicate them.\n\nFailure sequence:\n\n1. The `call.completed` execution takes its final read before analysis exists. Its snapshot has `route: analysis_pending` and an empty `summary`.\n2. Analysis becomes available. The `recording.ready` execution reads the ready data and writes the `conversation_ready` row.\n3. The `call.completed` execution then writes its older snapshot. The row ends as `analysis_pending`, and the summary is blank.\n\nThe overwrite needs the second execution to finish its write inside the gap between the first execution's final read and its write. The race is narrow, but the upsert has no check that prevents it.\n\nA write from a snapshot without analysis must not replace a row that already has `conversation_ready` for the same `recordId`. The comparison belongs at the write in lines 348\u2013379, which currently matches on `recordId` only. A lookup before the write leaves a short window between the check and the write, so the design must close that window.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 55,
+			"title": "Remove the CRM and task guarantees from this note.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
+			"detail": "This workflow writes to Google Sheets and Slack. It does not update CRM properties or upsert tasks. The current text tells users to expect outputs that never occur.\n\nDescribe the actual sheet upsert keys, `recordId` and `meetingId`, instead.",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 56,
+			"title": "Continue the batch when the recheck holds a row.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"detail": "With a three-row batch, the second recipient's window can close while the first call finishes, even though the third recipient's window is still open. The second row reaches the terminal hold node, so the third row is never processed. Preserve the hold reason and connect that branch back to `Process one record`. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/SplitInBatches/v3/SplitInBatchesV3.node.ts))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 57,
+			"title": "Reject boolean attempt counts.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"detail": "An unchecked `attemptCount` checkbox supplies `false`. Both eligibility checks coerce it to zero, so an otherwise eligible row can dial without an explicit attempt count. Accept numeric `0` and explicit text `0`, and reject boolean and blank values. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/Google/Sheet/v2/actions/utils/readOperation.ts))\n\n\n\n\n\n\nAlso applies to: 265-265",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 58,
+			"title": "Describe the same-tab writeback in the setup note.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"detail": "The note tells operators to configure a results sheet and describes CRM and task writes that do not exist. If an operator selects a separate results tab, the source row stays `ready` with `attemptCount: 0` and can take the next run's call slot again. Match the companion guide: use the input queue tab for the result write and configure Slack for notifications. ([raw.githubusercontent.com](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/8232b69/workflows/commercial/11-controlled-sheet-calling/README.md))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 59,
+			"title": "Require an explicit zero attempt count.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "An otherwise eligible row with an unchecked checkbox in `attemptCount` supplies boolean `false`. Both checks accept it because `Number(false)` is zero. The guide requires an explicit attempt count and says missing evidence fails closed. Accept numeric `0` and an explicit text `0`; hold boolean and blank values. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/Google/Sheet/v2/actions/utils/readOperation.ts))\n\n\n\n\n\n\nAlso applies to: 274-274",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 60,
+			"title": "Continue the batch after a row is held.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"detail": "With `maxCallsPerRun: 3`, the first call can finish after the second recipient's window closes while the third recipient's window remains open. The second row reaches `Held for manual review`, but that edge never requests the next batch item. The third row is not processed. Keep the second row's hold reason and return that branch to `Process one record`. ([raw.githubusercontent.com](https://raw.githubusercontent.com/n8n-io/n8n/n8n@2.49.7/packages/nodes-base/nodes/SplitInBatches/v3/SplitInBatchesV3.node.ts))",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 61,
+			"title": "Exclude voicemail and no-answer outcomes from `answeredCalls`.",
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.json",
+			"detail": "If a call has `answeredAt` and outcome `voicemail` or `no_answer`, this increments `answeredCalls`. The resulting answered-call metric violates CALL-012.\n\nIncrement `answered` only when `answeredAt` exists and neither outcome applies. Keep both outcomes in the outcome totals.\n\nAs per path instructions, \u201can answered call is counted by `answeredAt`, except outcomes `voicemail` and `no_answer` override it.\u201d",
+			"status": "corrected_in_candidate",
+			"resolution": "Focused export correction with pure-rule and graph regression coverage; live connected-service acceptance remains separate."
+		},
+		{
+			"number": 62,
+			"title": "Localize the new catalog and page copy.",
+			"path": "apps/frontend/src/features/marketing/content/n8n-commercial.ts",
+			"detail": "The new catalog entries contain English-only display strings. The page renders these strings directly and adds English-only labels such as \u201cService-specific setup limits\u201d and \u201cView setup on GitHub.\u201d These additions remain English when a visitor selects another supported locale.\n\nUse `next-intl` for the new display copy and add messages to `en`, `es`, `fr`, `pt`, `de`, `it` and `nl`. Keep slugs, URLs, API identifiers and synthetic payload fields unchanged.\n\nAs per coding guidelines, \u201cCopy goes through `next-intl` (`useTranslations`), not string literals\u201d and \u201cAdd new messages to every base locale.\u201d",
+			"status": "open",
+			"resolution": "Seven-locale website copy is outside these JSON/documentation corrections. No new English UI strings are introduced by the download-sync PR; existing localization debt remains."
+		}
+	]
+}

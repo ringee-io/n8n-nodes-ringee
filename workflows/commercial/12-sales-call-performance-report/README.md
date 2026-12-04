@@ -1,5 +1,7 @@
 # Send daily or weekly Ringee sales call reports to Slack
 
+> Unmerged correction candidate; production and prior validation remain at their recorded hashes. Calling candidates refuse queue-enabled Ringee Cloud before submission. Review the correction notes and activation blockers below.
+
 Give sales managers a consistent call activity report using actual public call records and canonical outcomes.
 
 [Download workflow JSON](workflow.json) · [Example input](example-input.json) · [Workflow graph](workflow.svg) · [Distribution and QA](../../../docs/distribution/README.md)
@@ -90,3 +92,11 @@ The workflow JSON is unchanged from its recorded local validation and successful
 - Configure the reporting period, schedule/timezone, Ringee credential and Slack channel. Empty periods still produce a report; local pagination coverage included 205 records. This workflow initiates no calls.
 
 This is not a complete live end-to-end test claim. Configure required services and retained outputs using native credentials; no additional demonstration connection or call was performed for this release. Official n8n submission is prepared but held until n8n resolves its catalog issue. [Full risk review](../../../docs/distribution/template-risks.md#12-sales-call-performance-report).
+
+## Unmerged safety correction candidate — 4 December 2026
+
+The export in this PR is a reviewed correction candidate. Production publication and prior mock/Cloud-import evidence refer to the hashes recorded before this revision. This revision has not been deployed, submitted or approved by n8n; complete connected-service acceptance before activation. See the [current audit](../../../docs/release-audit-2026-12-04.md).
+
+The daily schedule includes weekends. answeredCalls excludes no-answer, busy and voicemail outcomes even when the carrier supplied answeredAt. These are activity metrics, not sales or billing totals.
+
+All Sheets writes use literal RAW cell values. Server-side append avoids competing new records selecting the same row, but does not establish exactly-once task insertion. Preserve separate schemas for source queues, result observations and Tasks.

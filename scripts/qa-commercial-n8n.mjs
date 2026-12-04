@@ -346,6 +346,11 @@ function executionCopy(t, original, mode) {
 	for (const n of w.nodes) {
 		if (n.name === main.name)
 			codeNode(n, [['speed', 'agent', 'followup'].includes(kind) ? { body: input } : input]);
+		else if (n.name === 'Read Ringee queue policy')
+			codeNode(n, [{ apiVersion: 1, capabilities: { idempotentCalls: true, queuedCalls: false } }]);
+		else if (n.type === 'n8n-nodes-base.httpRequest') setNode(n, { fixtureOnly: true });
+		else if (n.type === 'n8n-nodes-base.respondToWebhook')
+			setNode(n, { fixtureAcknowledgement: true });
 		else if (n.name === 'Find upcoming appointments') codeNode(n, [input]);
 		else if (n.type === 'n8n-nodes-base.googleSheets' && n.parameters.operation === 'read')
 			codeNode(n, [base]);
