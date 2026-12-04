@@ -11,9 +11,46 @@ mkdirSync(out, { recursive: true });
 const catalog = JSON.parse(readFileSync(join(root, 'workflows/catalog.json'), 'utf8')).templates;
 const templates = catalog.filter((t) => t.commercial);
 const starters = catalog.filter((t) => !t.commercial);
+const existingTrackerPath = join(out, 'publication-tracker.json');
+const recordedTracker = existsSync(existingTrackerPath)
+	? JSON.parse(readFileSync(existingTrackerPath, 'utf8'))
+	: null;
+const allPublished =
+	recordedTracker?.templates?.length === 12 &&
+	recordedTracker.templates.every(
+		(t) =>
+			t.ringeeWebsiteStatus === 'Published on Ringee' && t.githubStatus === 'Published on GitHub',
+	);
+const publicationSummary = allPublished
+	? 'All twelve commercial templates are published on Ringee.io and GitHub. Official n8n submissions remain held for the external catalog investigation; #24211 is unchanged.'
+	: 'Use the channel-specific publication states in the tracker; do not infer approval from local implementation.';
 const sha = (text) => createHash('sha256').update(text).digest('hex');
 const write = (file, text) => writeFileSync(join(out, file), text);
-const json = (file, data) => write(file, JSON.stringify(data, null, 2) + '\n');
+const mergeRecorded = (recorded, generated) => {
+	if (generated === null && recorded !== undefined) return recorded;
+	if (Array.isArray(generated) && Array.isArray(recorded)) {
+		if (generated.every((entry) => entry && typeof entry === 'object' && entry.slug))
+			return generated.map((entry) =>
+				mergeRecorded(
+					recorded.find((old) => old.slug === entry.slug),
+					entry,
+				),
+			);
+		return generated;
+	}
+	if (generated && typeof generated === 'object' && !Array.isArray(generated)) {
+		const result = { ...(recorded && typeof recorded === 'object' ? recorded : {}) };
+		for (const [key, value] of Object.entries(generated))
+			result[key] = mergeRecorded(result[key], value);
+		return result;
+	}
+	return generated;
+};
+const json = (file, data) => {
+	const path = join(out, file);
+	const recorded = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
+	write(file, JSON.stringify(mergeRecorded(recorded, data), null, 2) + '\n');
+};
 const link = (t) => `[${t.title}](../../workflows/${dirname(t.file)}/README.md)`;
 const table = (header, rows) =>
 	'| ' +
@@ -154,7 +191,7 @@ json('submission-metadata.json', {
 });
 write(
 	'submissions/README.md',
-	`# Submission descriptions\n\nOriginal review copy for all twelve candidates. The observed portal generates title/description from uploaded JSON; use these documents to review and correct that metadata through any supported visible fields. No submission has been made. Descriptions include installation, prerequisites, configuration, fictional input, output, limitations, troubleshooting and a restrained setup CTA.\n\n${table(
+	`# Submission descriptions\n\nOriginal review copy for all twelve candidates. The observed portal generates title/description from uploaded JSON; use these documents to review and correct that metadata through any supported visible fields. Submission #24211 remains unchanged and held by the external catalog issue; remaining descriptions are preparation material, not official approval. Descriptions include installation, prerequisites, configuration, fictional input, output, limitations, troubleshooting and a restrained setup CTA.\n\n${table(
 		['Priority', 'Description', 'Importable export'],
 		templates.map((t) => [
 			t.commercial.priority,
@@ -175,7 +212,9 @@ if (seoTitles.length !== 12 || seoDescriptions.length !== 12)
 	throw new Error('Website SEO parsing mismatch');
 json('seo-metadata.json', {
 	preparedOn: '2026-12-03',
-	publicationStatus: 'Planned',
+	publicationStatus: allPublished
+		? 'Published on Ringee.io and GitHub; official n8n submissions held'
+		: 'Planned',
 	pages: templates.map((t, i) => ({
 		slug: t.commercial.slug,
 		title: seoTitles[i],
@@ -264,7 +303,7 @@ if (!existsSync(trackerPath))
 const tracker = JSON.parse(readFileSync(trackerPath, 'utf8'));
 write(
 	'publication-tracker.md',
-	`# Publication tracker\n\nUpdated ${tracker.updatedOn}. Validated = local/mock scope only. All unknown dates, official URLs and conversion measurements are null in the [JSON tracker](publication-tracker.json). Nothing has been externally submitted or published by this work.\n\n${table(
+	`# Publication tracker\n\nUpdated ${tracker.updatedOn}. Validated = local/mock scope only. All unknown dates, official URLs and conversion measurements are null in the [JSON tracker](publication-tracker.json). ${publicationSummary}\n\n${table(
 		['Priority', 'Template', 'Implementation', 'QA', 'Ringee', 'GitHub', 'n8n'],
 		tracker.templates.map((t) => [
 			t.commercialPriority,
@@ -275,18 +314,18 @@ write(
 			t.githubStatus,
 			t.n8nSubmissionStatus,
 		]),
-	)}\n## State transitions\n\nUse the exact statuses recorded in the JSON schema. Implementation and QA are separate from each publication channel. After connected acceptance, use Ready to publish for the web/repository release and Ready to submit for an owner-approved portal candidate. Record Submitted to n8n from a real submission response, Approved from an actual approval and Published in the official library only with a working official page. Keep dates, reviewer requests and URLs independently.\n\nThe current account has one pending slot. Next: appointment confirmation; after that slot clears, lead qualification, instant inbound leads, missed-call recovery and the AI Agent tool, then P1. Review [blockers](remaining-blockers.md) and [submission requirements](official-n8n-submission-requirements.md).\n`,
+	)}\n## State transitions\n\nUse the exact statuses recorded in the JSON schema. Implementation and QA are separate from each publication channel. After connected acceptance, use Ready to publish for the web/repository release and Ready to submit for an owner-approved portal candidate. Record Submitted to n8n from a real submission response, Approved from an actual approval and Published in the official library only with a working official page. Keep dates, reviewer requests and URLs independently.\n\nDo not modify or resubmit #24211 while n8n investigates its external catalog issue. Review [blockers](remaining-blockers.md) and [submission requirements](official-n8n-submission-requirements.md).\n`,
 );
 
 writeFileSync(
 	join(root, 'workflows/commercial/README.md'),
-	`# Ringee commercial n8n workflows\n\nTwelve business workflows using the verified Ringee community node and native n8n services. Each directory contains an inactive importable JSON, a complete guide, fictional example data and an exact SVG node graph. Calls are disabled by default.\n\nThese are local release candidates. Real n8n 2.49.7 imports and published Ringee 0.1.2 executions against a loopback mock passed; live service acceptance and n8n Cloud execution remain pending. No real calls were placed.\n\n${table(
+	`# Ringee commercial n8n workflows\n\nTwelve business workflows using the verified Ringee community node and native n8n services. Each directory contains an inactive importable JSON, a complete guide, fictional example data and an exact SVG node graph. Calls are disabled by default.\n\n${publicationSummary} Historical native/mock/Cloud evidence remains tied to its recorded hashes. Unmerged safety corrections need fresh acceptance and do not replace production publication history. No real calls were placed by this generation step.\n\n${table(
 		['Priority', 'Workflow', 'Download'],
 		templates.map((t) => [
 			t.commercial.priority,
 			`[${t.title}](${t.commercial.slug}/README.md)`,
 			`[JSON](${t.commercial.slug}/workflow.json)`,
 		]),
-	)}\nStart with appointment confirmation or read the [distribution bundle](../../docs/distribution/README.md), [QA report](../../docs/distribution/qa-report.md) and [compatibility matrix](../../docs/distribution/technical-compatibility-matrix.md). Install Ringee from the verified Cloud editor integration, or Settings → Community nodes on self-hosted n8n. Keep client credentials isolated and configure every resource before activation.\n\nDo not enable a billable workflow until the destination, permission evidence, calling hours and controlled test have been approved. A template is not a guarantee of legal compliance. No official-library link exists yet.\n`,
+	)}\nStart with appointment confirmation or read the [distribution bundle](../../docs/distribution/README.md), [QA report](../../docs/distribution/qa-report.md) and [compatibility matrix](../../docs/distribution/technical-compatibility-matrix.md). Install Ringee from the verified Cloud editor integration, or Settings → Community nodes on self-hosted n8n. Keep client credentials isolated and configure every resource before activation.\n\nDo not enable a billable workflow until the destination, permission evidence, calling hours and controlled test have been approved. A template is not a guarantee of legal compliance. Use official-library links only when actual approval and publication are recorded.\n`,
 );
 console.log('Built distribution metadata, index, matrices and preserved publication tracker.');
