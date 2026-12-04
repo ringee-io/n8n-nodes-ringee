@@ -8,7 +8,7 @@ The proposed path is discovery in an official n8n listing or Ringee search resul
 
 The existing integration page receives a commercial collection above the preserved starter library. Twelve dedicated pages include distinct use cases, configuration, examples, prerequisites, real limitations and FAQs. They use the existing marketing components, canonical metadata, structured data and sitemap. JSON downloads are static, same-site files. These changes are prepared as an overlay; they have not been deployed.
 
-The public GitHub path after an authorized push is `workflows/commercial/<slug>/workflow.json` with a sibling guide, example and graph. Stable raw downloads should use `https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/<slug>/workflow.json`. These are **planned new paths**, not currently verified public links. Do not advertise them as available before the push and an HTTP/JSON check.
+The published public GitHub path is `workflows/commercial/<slug>/workflow.json` with a sibling guide, example and graph. Stable raw downloads should use `https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/<slug>/workflow.json`. All twelve paths are published. Their production JSON downloads and public GitHub main were compared byte for byte on 2026-12-04; see [current audit evidence](../release-audit-2026-12-04.md).
 
 ## Existing analytics reused
 

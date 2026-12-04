@@ -73,7 +73,7 @@ export function normalizeRecords(items, config, now, kind, sourceEvent = null) {
 		const local = now.setZone(String(row.timezone ?? ''));
 		const reasons = [];
 		if (!yes(config.callsEnabled)) reasons.push('calls_disabled');
-		if (!safeId(namespace) || namespace.includes('CHANGE_ME'))
+		if (!/^[A-Za-z0-9_.-]{1,120}$/.test(namespace) || namespace.includes('CHANGE_ME'))
 			reasons.push('configure_client_namespace');
 		if (!safeId(row.recordId)) reasons.push('missing_or_invalid_record_id');
 		if (!/^\+[1-9]\d{7,14}$/.test(phone)) reasons.push('invalid_e164_phone');
@@ -83,7 +83,12 @@ export function normalizeRecords(items, config, now, kind, sourceEvent = null) {
 			reasons.push('invalid_consent_timestamp');
 		if (!yes(row.suppressionChecked) || !no(row.doNotCall))
 			reasons.push('suppression_check_required');
-		if (row.attemptCount === '' || row.attemptCount === undefined || Number(row.attemptCount) !== 0)
+		if (
+			!(
+				row.attemptCount === 0 ||
+				(typeof row.attemptCount === 'string' && row.attemptCount.trim() === '0')
+			)
+		)
 			reasons.push('already_attempted_or_attempt_count_missing');
 		const startHour = Number(config.startHour);
 		const endHour = Number(config.endHour);
@@ -131,7 +136,14 @@ export function normalizeRecords(items, config, now, kind, sourceEvent = null) {
 			reasons.push('human_approval_required');
 		if (['qualification', 'speed', 'booking', 'sheet'].includes(kind) && row.status !== 'ready')
 			reasons.push('record_not_ready');
-		const day = local.isValid ? local.toISODate() : now.toISODate();
+		// A retry must retain the missed event's recipient-local day across midnight.
+		const eventMillis = Date.parse(sourceEvent?.occurredAt ?? '');
+		const day =
+			kind === 'callback' && local.isValid && Number.isFinite(eventMillis)
+				? local.minus({ milliseconds: now.toMillis() - eventMillis }).toISODate()
+				: local.isValid
+					? local.toISODate()
+					: now.toISODate();
 		const identity =
 			kind === 'callback'
 				? phone + ':' + day
@@ -150,6 +162,7 @@ export function normalizeRecords(items, config, now, kind, sourceEvent = null) {
 			json: {
 				...row,
 				...extra,
+				...(kind === 'callback' ? { missedEventOccurredAt: sourceEvent?.occurredAt ?? '' } : {}),
 				phone,
 				callKey,
 				eligible: reasons.length === 0,
@@ -239,12 +252,17 @@ export function phoneAtDialTime(row, config, now) {
 		throw new Error('A valid international phone number is required.');
 	if (row.appointmentStart && Date.parse(row.appointmentStart) <= now.toMillis())
 		throw new Error('The appointment has already started.');
+	if (row.template === 'callback') {
+		const age = now.toMillis() - Date.parse(row.missedEventOccurredAt ?? '');
+		if (!Number.isFinite(age) || age < 0 || age > 30 * 60000)
+			throw new Error('The missed call is no longer recent. Hold for manual review.');
+	}
 	return row.phone;
 }
 
 export function shapeCallDetail(call, event, mode) {
 	const ai = call.voiceAgentCall ?? {};
-	const ready = Boolean(ai.outcome || ai.summary);
+	const ready = Boolean(ai.outcome && ai.summary);
 	const contact = call.contact ?? {};
 	return {
 		callId: call.callId ?? event.data?.callId ?? '',
@@ -253,6 +271,8 @@ export function shapeCallDetail(call, event, mode) {
 		name: contact.fullName ?? '',
 		phone: contact.phoneNumber ?? '',
 		direction: call.direction ?? '',
+		isAi: Boolean(ai.id || call.source === 'ai_voice_agent'),
+		status: call.status ?? ai.status ?? 'unresolved',
 		ready,
 		outcome: ai.outcome ?? call.outcome ?? '',
 		summary: ai.summary ?? '',
@@ -283,7 +303,12 @@ export function aggregateCalls(items, config, now) {
 	let answered = 0;
 	let durationSeconds = 0;
 	for (const row of rows) {
-		if (row.answeredAt) answered++;
+		if (
+			row.answeredAt &&
+			!['voicemail', 'no_answer', 'busy'].includes(String(row.status)) &&
+			!['voicemail', 'no_answer', 'busy'].includes(String(row.outcome))
+		)
+			answered++;
 		if (Number.isFinite(Number(row.durationSeconds)))
 			durationSeconds += Math.max(0, Number(row.durationSeconds));
 		const outcome = String(row.outcome || 'not_recorded');

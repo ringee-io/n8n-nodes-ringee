@@ -1,5 +1,7 @@
 # Book appointments through Ringee AI calls and sync the booking log
 
+> Unmerged correction candidate; production and prior validation remain at their recorded hashes. Calling candidates refuse queue-enabled Ringee Cloud before submission. Review the correction notes and activation blockers below.
+
 Contact eligible prospects with a Ringee booking agent and synchronize genuine meeting events into Google Sheets.
 
 [Download workflow JSON](workflow.json) · [Example input](example-input.json) · [Workflow graph](workflow.svg) · [Distribution and QA](../../../docs/distribution/README.md)
@@ -96,3 +98,15 @@ The workflow JSON is unchanged from its recorded local validation and successful
 - Sync the actual meetingId/scheduledAt/duration and optional externalEventId from the signed event. Never create a second Calendar event from an outcome or depend on an appointment object absent from the published result serializer.
 
 This is not a complete live end-to-end test claim. Configure required services and retained outputs using native credentials; no additional demonstration connection or call was performed for this release. Official n8n submission is prepared but held until n8n resolves its catalog issue. [Full risk review](../../../docs/distribution/template-risks.md#09-ai-appointment-booking).
+
+## Unmerged safety correction candidate — 4 December 2026
+
+The export in this PR is a reviewed correction candidate. Production publication and prior mock/Cloud-import evidence refer to the hashes recorded before this revision. This revision has not been deployed, submitted or approved by n8n; complete connected-service acceptance before activation. See the [current audit](../../../docs/release-audit-2026-12-04.md).
+
+Calling requires **Ringee Cloud with queuedCalls explicitly false**. The added read-only policy check uses the same Ringee API credential and refuses queue-enabled or unknown deployments before Start Call. Published node 0.1.2 cannot attach a recipient-window dispatch deadline; immediate cancellation is not a replacement for that guarantee. Set the Ringee credential Base URL to https://api.ringee.io. Do not activate this candidate against a queue-enabled server.
+
+Use numeric attemptCount=0 or the explicit string "0". Client namespaces may contain letters, digits, underscore, dot and hyphen; colon is refused without rewriting existing valid call keys. Never migrate in-flight work or change accepted call keys; reconcile old accepted calls before importing a replacement workflow.
+
+Use the **same authoritative queue tab** in Read approved source rows, Refresh approved source row and Save actual call result. Queue rows are reread before each attempt; missing, ambiguous, revoked, paid or disputed rows are held. Repeated source polls retain capped/after-hours rows for later eligibility checks. Keep recordId stable and preserve the attempt/status writeback.
+
+All Sheets writes use literal RAW cell values. Server-side append avoids competing new records selecting the same row, but does not establish exactly-once task insertion. Preserve separate schemas for source queues, result observations and Tasks.

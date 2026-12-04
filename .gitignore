@@ -8,3 +8,10 @@ coverage
 cookies.txt
 nodes.json
 *.log
+
+# Private video production, recordings, browser profiles and authentication state
+docs/n8n-marketing-demo/
+docs/n8n-verification-demo/
+.local/
+playwright/.auth/
+*storage-state*.json

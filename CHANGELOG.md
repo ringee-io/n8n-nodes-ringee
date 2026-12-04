@@ -1,5 +1,12 @@
 ## Unreleased
 
+- Restrict npm contents to dist/credentials, dist/lib and dist/nodes so the CLI’s copied documentation/workflow images cannot enter the package. Source assets remain intact.
+
+- Prepare focused safety corrections to eleven commercial exports: strict attempt evidence, queue-policy refusal before paid work, failed-withdrawal reconciliation, stable callback keys, refreshed queue rows, literal Sheets writes, approved AI-result reconciliation and post-acceptance notification deduplication. Preserve the exact #24211 export and all production publication history. Corrections are unmerged/undeployed and still require destination concurrency and live-service acceptance review.
+
+- Align verification and Cloud installation documentation with published Ringee 0.1.2; preserve all twelve published commercial templates and the external hold on n8n template #24211.
+- Correct starter workflow appointment windows, stable lead identifiers, consent checks, webhook validation, callback log upserts and bounded result-read failures. These are workflow changes; the node runtime and npm version remain unchanged.
+
 - Add 12 commercial workflow release candidates using the published 0.1.2 node, with independent setup guides, synthetic inputs, commercial metadata and distribution tracking. Preserve the original starter download paths. No package release or production API change is required.
 - Add explicit calling enablement, permission and timezone checks, stable source-based call keys, serial processing, queued-call withdrawal and bounded analysis reads to the commercial collection. AI tool calls keep billable parameters outside model control and reconcile the accepted call by its external key.
 - Reuse completed local/mock and n8n Cloud import evidence; disclose per-template untested integrations for Ringee.io/GitHub distribution. Hold official submissions while n8n investigates its external catalog rejection of #24211. Native Ringee 0.1.2, exact workflow exports and production APIs remain unchanged.

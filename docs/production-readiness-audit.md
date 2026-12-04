@@ -1,4 +1,6 @@
-# Production readiness audit: Ringee n8n integration
+# Historical production readiness audit: Ringee n8n integration
+
+> Historical evidence from 2026-11-24, retained unchanged below. Its launch recommendations and unpublished-state statements are not the current release status. Ringee 0.1.2 is published and verified on n8n Cloud, and all twelve commercial templates are published on Ringee.io and GitHub. See the [current platform audit](release-audit-2026-12-04.md).
 
 **Date:** 2026-11-24. **Scope:** `n8n-nodes-ringee` (this repository) and the additive public-API changes in `ringee-app`. Nothing was committed, pushed, published or deployed; every change is uncommitted in both repositories.
 

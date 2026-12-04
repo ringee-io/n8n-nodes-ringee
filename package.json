@@ -57,7 +57,9 @@
 		"qa:commercial": "node scripts/qa-commercial-n8n.mjs"
 	},
 	"files": [
-		"dist"
+		"dist/credentials",
+		"dist/lib",
+		"dist/nodes"
 	],
 	"n8n": {
 		"n8nNodesApiVersion": 1,

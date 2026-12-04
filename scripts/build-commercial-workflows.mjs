@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { correctCommercialWorkflow } from './commercial/corrections.mjs';
 import {
 	normalizeRecords,
 	classifyResult,
@@ -1106,7 +1107,9 @@ function guide(t, workflow) {
 }
 
 for (const t of templates) {
-	const workflow = build(t);
+	// Preserve the exact export and submission materials held by n8n's external catalog issue.
+	if (t.commercial.slug === '01-appointment-confirmation') continue;
+	const workflow = correctCommercialWorkflow(build(t), t.commercial.kind);
 	const folder = join(root, 'workflows', dirname(t.file));
 	output(join(folder, 'workflow.json'), workflow);
 	output(join(folder, 'example-input.json'), example(t));

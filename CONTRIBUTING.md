@@ -41,10 +41,7 @@ Small, focused pull requests with a description of what changed and how you chec
 
 Only maintainers publish. Publishing is done by GitHub Actions with an npm provenance statement; do not publish from a laptop (n8n will not verify such a package).
 
-One-time setup:
-
-1. Create the public repository **`ringee-io/n8n-nodes-ringee`** and push this code.
-2. Publish the first version, then on npmjs.com open the package → **Settings → Trusted Publisher → GitHub Actions** and enter owner `ringee-io`, repository `n8n-nodes-ringee`, workflow `publish.yml`. (The first publish can be run from Actions with a granular `NPM_TOKEN` secret; remove the secret afterwards.)
+The public repository and verified npm package already exist. Before a future release, confirm npm Trusted Publisher still targets owner `ringee-io`, repository `n8n-nodes-ringee`, workflow `publish.yml`. Never recreate the repository or repeat the initial bootstrap publication. Node verification and official workflow-template approval are separate; submission #24211 remains held by n8n’s external catalog issue.
 
 Each release:
 
