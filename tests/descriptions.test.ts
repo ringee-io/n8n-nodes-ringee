@@ -144,6 +144,7 @@ describe('Ringee node description', () => {
 		const forTools = properties.filter(
 			(p) =>
 				p.name === 'operation' &&
+				p.displayOptions?.show?.resource?.includes('contact') &&
 				(p.displayOptions?.show as Record<string, unknown>)?.['@tool'] instanceof Array &&
 				(p.displayOptions!.show!['@tool'] as boolean[]).includes(true),
 		);
@@ -153,6 +154,22 @@ describe('Ringee node description', () => {
 		const toolOps = (forTools[0].options as Array<{ value: string }>).map((o) => o.value);
 		expect(toolOps).not.toContain('delete');
 		expect(toolOps.sort()).toEqual(peopleOps.filter((o) => o !== 'delete').sort());
+	});
+
+	it('requires human confirmation for qualification replacement and excludes it from AI tools', () => {
+		const people = visible('aiAgent', 'updateQualification', false);
+		const tools = visible('aiAgent', 'updateQualification', true);
+		const humanOps = (
+			people.find((p) => p.name === 'operation')!.options as Array<{ value: string }>
+		).map((o) => o.value);
+		const toolOps = (
+			tools.find((p) => p.name === 'operation')!.options as Array<{ value: string }>
+		).map((o) => o.value);
+		expect(humanOps).toContain('updateQualification');
+		expect(toolOps).not.toContain('updateQualification');
+		expect(toolOps.sort()).toEqual(humanOps.filter((op) => op !== 'updateQualification').sort());
+		expect(people.find((p) => p.name === 'confirmQualificationReplacement')?.default).toBe(false);
+		expect(tools.some((p) => p.name === 'confirmQualificationReplacement')).toBe(false);
 	});
 
 	it('requires what Ringee requires, and marks required fields as such', () => {
@@ -229,6 +246,10 @@ describe('Ringee Trigger description', () => {
 		const values = (events.options as Array<{ value: string }>).map((o) => o.value);
 		expect(values).toEqual(RINGEE_EVENTS.map((e) => e.value));
 		expect(values).toEqual([
+			'lead.qualification.completed',
+			'lead.qualification.updated',
+			'lead.qualified',
+			'lead.disqualified',
 			'call.completed',
 			'call.outcome.updated',
 			'call.failed',

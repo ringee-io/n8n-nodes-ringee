@@ -56,3 +56,7 @@ Ringee (`ringee-app`) owns the API; this repository owns the node. Neither impor
 | Output field renamed or removed, default changed          | major           | new            |
 
 Start Call always checks `idempotentCalls`, including manual executions. If n8n cannot supply a stable execution identity, enter a persistent Idempotency Key; otherwise the node refuses the paid request. A queue-disabled server can return initiating only after this capability check passes.
+
+## Unpublished qualification candidate
+
+Recommended stable package version: **0.2.0** (additive functionality). The preparation branch uses **0.2.0-rc.1** and node type version **1**. Published 0.1.2 remains the supported verified contract until an authorized release and n8n catalog update. Creation/configuration/results require `leadQualification`; missing capability fails before configuration writes. The existing 24 operations and nine events retain their parameter names and output fields. No credential fields, runtime dependencies, paid-call retries or call gates are added. See [candidate review](lead-qualification-release-candidate.md).

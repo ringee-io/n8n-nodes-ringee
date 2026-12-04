@@ -11,6 +11,13 @@
 - Add explicit calling enablement, permission and timezone checks, stable source-based call keys, serial processing, queued-call withdrawal and bounded analysis reads to the commercial collection. AI tool calls keep billable parameters outside model control and reconcile the accepted call by its external key.
 - Reuse completed local/mock and n8n Cloud import evidence; disclose per-template untested integrations for Ringee.io/GitHub distribution. Hold official submissions while n8n investigates its external catalog rejection of #24211. Native Ringee 0.1.2, exact workflow exports and production APIs remain unchanged.
 
+### Lead Qualification candidate — 0.2.0-rc.1 (not published)
+
+- Add Create Qualification Agent, Update Qualification and Get Qualification Results; add the lead_qualification agent filter and optional structured qualification call-result fields.
+- Add qualification completed/updated, qualified and disqualified signed events, including direct agent-ID filtering.
+- Require confirmation for complete configuration replacement and exclude it from AI tools; sanitize malformed configuration errors.
+- Needs Ringee: public qualification routes, `leadQualification: true`, current workspace membership/admin checks and qualification outbound event support. Production acceptance remains a release gate. Existing paid-call gates, credentials and node type version 1 are unchanged.
+
 # Changelog
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), versions follow [semver](https://semver.org). A release that needs a newer Ringee says so under **Needs Ringee**.
