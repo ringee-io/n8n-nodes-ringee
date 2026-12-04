@@ -1,6 +1,7 @@
 /* eslint-disable @n8n/community-nodes/no-restricted-imports, @n8n/community-nodes/no-restricted-globals, @n8n/community-nodes/no-dangerous-functions -- tests read the repository files and run its own generator script; tests are never published */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { NodeHelpers } from 'n8n-workflow';
@@ -58,6 +59,7 @@ const catalog = (
 		templates: CatalogEntry[];
 	}
 ).templates;
+// Commercial exports have dedicated business-rule and graph coverage in commercial-workflows.test.ts.
 const workflows = catalog
 	.filter((entry) => !entry.file.startsWith('commercial/'))
 	.map((entry) => ({
@@ -76,6 +78,7 @@ const KNOWN: Record<string, number[]> = {
 	'n8n-nodes-base.manualTrigger': [1],
 	'n8n-nodes-base.scheduleTrigger': [1.3],
 	'n8n-nodes-base.webhook': [2.2],
+	'n8n-nodes-base.respondToWebhook': [1.5],
 	'n8n-nodes-base.wait': [1, 1.1],
 	'n8n-nodes-base.set': [3.5],
 	'n8n-nodes-base.if': [2.3],
@@ -539,18 +542,30 @@ describe.each(workflows)('template $entry.id', ({ entry, workflow, raw }) => {
 		const expression = String(
 			(starter.parameters.options as Record<string, string>).idempotencyKey,
 		);
-		const keyFor = (number: string, atMs: number) =>
-			new Function(
+		const keyFor = (number: string, missedAtMs: number, runAtMs = missedAtMs) => {
+			const missedAt = new Date(missedAtMs).toISOString();
+			return new Function(
 				'$',
 				'$now',
 				`return (${expression.replace(/^=\{\{/, '').replace(/\}\}$/, '')});`,
-			)(() => ({ item: { json: { data: { fromNumber: number, callId: 'call-1' } } } }), {
-				toMillis: () => atMs,
-			}) as string;
+			)(
+				() => ({
+					item: {
+						json: {
+							occurredAt: missedAt,
+							data: { fromNumber: number, callId: 'call-1', occurredAt: missedAt },
+						},
+					},
+				}),
+				{ toMillis: () => runAtMs },
+			) as string;
+		};
 		const noon = Date.UTC(2026, 10, 24, 12, 0, 0);
 		const key = keyFor('+1 (415) 555-0123', noon);
 		expect(key).toMatch(/^callback-\+14155550123-\d+$/);
-		// The same caller ringing again within the window is the same operation...
+		// A retry of the same missed call is the same operation, however late it runs...
+		expect(keyFor('+14155550123', noon, noon + 30 * 3_600_000)).toBe(key);
+		// ...and so is the same caller ringing again within the window...
 		expect(keyFor('+14155550123', noon + 3 * 3_600_000)).toBe(key);
 		// ...another caller, or the same one much later, is a new one.
 		expect(keyFor('+14155550124', noon)).not.toBe(key);
@@ -587,6 +602,187 @@ describe('the HTTP Request alternative', () => {
 			false,
 		);
 		expect(existsSync(join(workflowDir, alternative.entry.file))).toBe(true);
+	});
+});
+
+describe('what the templates do with real inputs', () => {
+	interface Condition {
+		leftValue: string;
+		rightValue: unknown;
+		operator: { type: string; operation: string };
+	}
+	const template = (id: string) => workflows.find((w) => w.entry.id === id)!.workflow;
+	const nodeOf = (workflow: Workflow, name: string) => workflow.nodes.find((n) => n.name === name)!;
+	const inner = (expression: unknown) =>
+		String(expression)
+			.replace(/^=\{\{/, '')
+			.replace(/\}\}$/, '');
+	const run = (expression: unknown, names: string[], ...values: unknown[]) =>
+		new Function(...names, `return (${inner(expression)});`)(...values) as unknown;
+	const conditionsOf = (node: WNode) =>
+		node.parameters.conditions as { conditions: Condition[]; combinator: string };
+	const assignmentsOf = (node: WNode) =>
+		(node.parameters.assignments as { assignments: Array<{ name: string; value: string }> })
+			.assignments;
+	/** What an IF node lets through, for the operators the templates use. */
+	const passes = (node: WNode, json: Record<string, unknown>) =>
+		conditionsOf(node).conditions.every((c) => {
+			const value = run(c.leftValue, ['$json'], json);
+			return c.operator.operation === 'notEmpty' ? String(value ?? '') !== '' : value === true;
+		});
+
+	it('calls a meeting only when its own timed start falls in the run’s window', () => {
+		// n8n's expressions use luxon, which n8n-workflow brings along.
+		const { DateTime } = createRequire(__filename)('luxon') as { DateTime: unknown };
+		for (const id of [
+			'01-ai-appointment-reminder',
+			'alt-01-ai-appointment-reminder-http-request',
+		]) {
+			const workflow = template(id);
+			const calendar = nodeOf(workflow, 'Meetings in about an hour');
+			expect(calendar.parameters.returnAll, `${id} reads every page`).toBe(true);
+			const $ = () => ({ first: () => ({ json: { timestamp: '2026-11-24T15:00:07.123-04:00' } }) });
+			const [condition] = conditionsOf(nodeOf(workflow, 'Starts in about an hour?')).conditions;
+			const starts = (start: Record<string, unknown>) =>
+				run(condition.leftValue, ['$json', '$', 'DateTime'], { start }, $, DateTime);
+			expect(starts({ dateTime: '2026-11-24T15:55:00-04:00' }), id).toBe(true);
+			expect(starts({ dateTime: '2026-11-24T16:09:59-04:00' }), id).toBe(true);
+			// The next run's window, and one that has passed.
+			expect(starts({ dateTime: '2026-11-24T16:10:00-04:00' }), id).toBe(false);
+			expect(starts({ dateTime: '2026-11-24T15:54:59-04:00' }), id).toBe(false);
+			// Under way already, or all day: Google returns both for the window.
+			expect(starts({ dateTime: '2026-11-24T14:30:00-04:00' }), id).toBe(false);
+			expect(starts({ date: '2026-11-24' }), id).toBe(false);
+			// The query's two bounds come from the same run time.
+			const bound = (expression: unknown) =>
+				Date.parse(String(run(expression, ['$', 'DateTime'], $, DateTime)));
+			expect(bound(calendar.parameters.timeMin), id).toBe(Date.parse('2026-11-24T15:55:00-04:00'));
+			expect(bound(calendar.parameters.timeMax), id).toBe(Date.parse('2026-11-24T16:10:00-04:00'));
+		}
+	});
+
+	it('finds a lead’s row by its Lead ID, which the Row Added trigger does carry', () => {
+		const workflow = template('02-automatic-lead-qualification');
+		// The trigger's item is the row's columns, and nothing else: no row_number.
+		const row = { 'Lead ID': ' L-1042 ', Name: 'Ada Lovelace', Phone: '+14155550123' };
+		const prepared = Object.fromEntries(
+			assignmentsOf(nodeOf(workflow, 'Prepare lead')).map((a) => [
+				a.name,
+				run(a.value, ['$json'], row),
+			]),
+		);
+		expect(prepared.leadId).toBe('L-1042');
+		const options = nodeOf(workflow, 'Start qualification call').parameters.options as Record<
+			string,
+			string
+		>;
+		for (const key of [options.externalId, options.idempotencyKey])
+			expect(run(key, ['$json'], prepared)).toBe('lead-L-1042');
+		for (const name of ['Mark row as called', 'Write result to the sheet']) {
+			const columns = nodeOf(workflow, name).parameters.columns as {
+				matchingColumns: string[];
+				value: Record<string, string>;
+			};
+			expect(columns.matchingColumns, name).toEqual(['Lead ID']);
+			expect(columns.value['Lead ID'], name).toBeTruthy();
+		}
+		expect(JSON.stringify(workflow)).not.toContain('row_number');
+	});
+
+	it('reads a simplified Facebook lead and calls only on an explicit yes', () => {
+		const workflow = template('04-facebook-lead-ads-ai-call');
+		// The trigger's item with Simplify Output on (n8n 2.49): the answers sit under `data`.
+		const lead = (data: Record<string, unknown>) => ({
+			id: 'l-1',
+			data,
+			form: { id: 'f-1', name: 'Demo request' },
+			created_time: '2026-11-24T15:00:00+0000',
+		});
+		const prepare = (item: unknown) =>
+			Object.fromEntries(
+				assignmentsOf(nodeOf(workflow, 'Prepare lead')).map((a) => [
+					a.name,
+					run(a.value, ['$json'], item),
+				]),
+			);
+		const gate = nodeOf(workflow, 'Phone and consent to call?');
+		expect(conditionsOf(gate).combinator).toBe('and');
+		const ada = prepare(
+			lead({
+				phone_number: '+14155550123',
+				full_name: 'Ada Lovelace',
+				email: 'ada@example.com',
+				consent_to_call: 'Yes',
+			}),
+		);
+		expect(ada).toMatchObject({
+			phone: '+14155550123',
+			fullName: 'Ada Lovelace',
+			email: 'ada@example.com',
+			leadId: 'l-1',
+			consent: 'yes',
+		});
+		expect(passes(gate, ada)).toBe(true);
+		expect(
+			prepare(lead({ first_name: 'Ada', last_name: 'Lovelace', phone_number: '+1' })).fullName,
+		).toBe('Ada Lovelace');
+		for (const answer of [undefined, '', 'no', 'No, thanks'])
+			expect(
+				passes(gate, prepare(lead({ phone_number: '+14155550123', consent_to_call: answer }))),
+				String(answer),
+			).toBe(false);
+		expect(passes(gate, prepare(lead({ consent_to_call: 'yes' })))).toBe(false);
+	});
+
+	it('refuses a no-show without its meeting ID or phone, and logs only on one exact contact', () => {
+		const workflow = template('03-missed-meeting-follow-up');
+		expect(nodeOf(workflow, 'Meeting was missed').parameters.responseMode).toBe('responseNode');
+		const gate = nodeOf(workflow, 'Has a meeting ID and a phone?');
+		const accepts = (body: Record<string, unknown>) => passes(gate, { body });
+		expect(accepts({ phone: '+14155550123', meetingId: 'mtg_123' })).toBe(true);
+		expect(accepts({ phone: '+14155550123', meetingId: 42 })).toBe(true);
+		expect(accepts({ phone: '+14155550123' })).toBe(false);
+		expect(accepts({ phone: '  ', meetingId: 'mtg_123' })).toBe(false);
+		const [accepted, refused] = workflow.connections['Has a meeting ID and a phone?'].main;
+		expect(nodeOf(workflow, accepted[0].node).type).toBe('n8n-nodes-base.respondToWebhook');
+		const refusal = nodeOf(workflow, refused[0].node);
+		expect((refusal.parameters.options as { responseCode: number }).responseCode).toBe(400);
+		expect(workflow.connections[refusal.name]).toBeUndefined();
+		expect(
+			reachable(workflow, accepted[0].node, () => false).has('Offer a new time by phone'),
+		).toBe(true);
+		// A meeting that some other call booked never reaches HubSpot.
+		expect(
+			(nodeOf(workflow, 'New meeting booked').parameters.options as Record<string, unknown>)
+				.externalIdPrefix,
+		).toBe('noshow-');
+		const [one] = conditionsOf(nodeOf(workflow, 'Exactly one contact?')).conditions;
+		const matches = (count: number) =>
+			run(one.leftValue, ['$input'], { all: () => Array.from({ length: count }) });
+		expect(matches(1)).toBe(one.rightValue);
+		expect(matches(2)).not.toBe(one.rightValue);
+		expect(workflow.connections['Exactly one contact?'].main[0].map((e) => e.node)).toEqual([
+			'Log the new meeting in HubSpot',
+		]);
+	});
+
+	it('reads a result again after a failed read, and hands a second failure to a person', () => {
+		for (const id of [
+			'01-ai-appointment-reminder',
+			'02-automatic-lead-qualification',
+			'05-hubspot-lead-calling',
+		]) {
+			const workflow = template(id);
+			const first = nodeOf(workflow, 'Get call result');
+			const second = nodeOf(workflow, 'Get call result (second try)');
+			expect(first.onError, id).toBe('continueErrorOutput');
+			expect(second.onError, id).toBe('continueErrorOutput');
+			expect(
+				workflow.connections[first.name].main[1].map((e) => nodeOf(workflow, e.node).type),
+				id,
+			).toEqual(['n8n-nodes-base.wait']);
+			expect(reachable(workflow, first.name, () => false).has(second.name), id).toBe(true);
+		}
 	});
 });
 

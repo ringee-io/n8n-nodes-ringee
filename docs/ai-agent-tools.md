@@ -1,10 +1,10 @@
 # Using Ringee as a tool in an n8n AI Agent
 
-Every operation of the Ringee node can be wired into n8n's **AI Agent** as **Ringee Tool**. An agent can then phone a customer, look a contact up, read how a call went and summarize the transcript.
+Supported operations of the Ringee node can be wired into n8n's **AI Agent** as **Ringee Tool** (Contact Delete is excluded). An agent can then phone a customer, look a contact up, read how a call went and summarize the transcript.
 
 ## Enable it
 
-- **n8n Cloud:** not available until the node is verified.
+- **n8n Cloud:** available with the officially verified Ringee node installed. Search for Ringee in the workflow editor and install it there; an instance owner or admin may need to enable **Verified Community Nodes** in the Cloud Admin Panel (Cloud console → Instance settings). No manual npm installation is needed.
 - **Self-hosted:** set `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true` on the n8n process and restart. Without it the tool variant is not offered.
 
 Then in a workflow: add an **AI Agent**, connect a chat model and memory, and under _Tools_ add **Ringee Tool** once per capability. Choose the resource and operation on each tool; use **Let the model define this parameter** (the ✨ icon) on the fields the model should fill, such as the phone number.

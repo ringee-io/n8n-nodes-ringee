@@ -2,7 +2,7 @@
 
 Where this package stands against n8n's requirements for a **verified** community node (the route to n8n Cloud). Sources: n8n's [verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines/), [submission guide](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes/) and [UX guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/ux-guidelines/), read on 2026-11-24 (the pages disagree in places; the stricter reading is followed).
 
-**This package is not verified.** Nothing here is a claim of approval: n8n reviews submissions (up to four weeks) and may reject them. The status column says what is done and shown, and what is not.
+**Launch status — 2026-12-02:** Ringee is officially approved, verified and available on n8n Cloud, as confirmed by the product owner following n8n’s notification. Cloud users search for Ringee in the workflow editor and install it without manually installing npm packages. Compatible self-hosted installations remain supported. The technical tables below record the original pre-submission audit. Current publication facts are listed in the publication section; planned improvements are separate maintenance work.
 
 Status: ✅ done and evidenced · 🟡 partly · ⏳ needs an action outside this repository · ❌ not met.
 
@@ -53,28 +53,22 @@ Status: ✅ done and evidenced · 🟡 partly · ⏳ needs an action outside thi
 
 ## Documentation
 
-| Requirement                                                        | Status | Evidence / what remains                                                                                                       |
-| ------------------------------------------------------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| README with usage, authentication and example workflows            | ✅     | `README.md`, `workflows/`, `docs/`                                                                                            |
-| Public repository whose URL matches `repository` in `package.json` | ⏳     | `https://github.com/ringee-io/n8n-nodes-ringee` does not exist yet: create it ([release steps](../CONTRIBUTING.md#releasing)) |
-| Same author / maintainer on npm and in the repository              | ⏳     | Publish under the `ringee-io` GitHub organization and a matching npm maintainer                                               |
+| Requirement                                                        | Status | Evidence / what remains                                            |
+| ------------------------------------------------------------------ | ------ | ------------------------------------------------------------------ |
+| README with usage, authentication and example workflows            | ✅     | `README.md`, `workflows/`, `docs/`                                 |
+| Public repository whose URL matches `repository` in `package.json` | ✅     | Public repository: `https://github.com/ringee-io/n8n-nodes-ringee` |
+| Same author / maintainer on npm and in the repository              | 🔎     | Confirm maintainer access before each future release.              |
 
-## Publishing
+## Publication and Cloud availability
 
-| Requirement                                                                                                                             | Status | Evidence / what remains                                                                                                                                                                                                                          |
-| --------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Published **from GitHub Actions with a provenance statement** (required since 1 May 2026; local publishes are refused for verification) | ⏳     | `.github/workflows/publish.yml` does it on a version tag. Needs the repository and an npm Trusted Publisher (below)                                                                                                                              |
-| npm Trusted Publisher configured                                                                                                        | ⏳     | npmjs.com → package → Settings → Trusted Publisher: owner `ringee-io`, repository `n8n-nodes-ringee`, workflow `publish.yml`. The package must exist first (publish `0.1.0` once with a granular token, or let the first workflow run create it) |
-| License MIT                                                                                                                             | ✅/⏳  | `LICENSE` is MIT. Ringee's own decision is recorded in [licensing.md](licensing.md): ⏳ confirm before publishing                                                                                                                                |
-| Submit at the [Creator Portal](https://creators.n8n.io/nodes)                                                                           | ⏳     | After the package is published with provenance                                                                                                                                                                                                   |
+| Item                                    | Status | Evidence / maintenance                                                                                                           |
+| --------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Published package                       | ✅     | npm publishes `n8n-nodes-ringee@0.1.2`; the registry provides a provenance attestation.                                          |
+| Public source repository                | ✅     | `https://github.com/ringee-io/n8n-nodes-ringee`                                                                                  |
+| MIT license                             | ✅     | The published package declares MIT and includes the license.                                                                     |
+| n8n verification and Cloud availability | ✅     | Approval and Cloud publication confirmed by the product owner on 2026-12-02 following n8n’s notification.                        |
+| npm Trusted Publisher configuration     | 🔎     | Review the npm package settings before a future release; this document does not independently confirm the account configuration. |
 
-## Remaining blockers, in order
+## Future releases
 
-1. Create the public repository `ringee-io/n8n-nodes-ringee` and push this code.
-2. Confirm the MIT license and the trademark note with Ringee ([licensing.md](licensing.md)).
-3. Deploy the Ringee API changes the node needs (contacts, calls, idempotency, get agent): [compatibility](compatibility.md).
-4. Publish `0.1.0` from GitHub Actions with provenance; add the Trusted Publisher.
-5. Run `npx @n8n/scan-community-package n8n-nodes-ringee` on the published package.
-6. Implement the **Output** option and **Simplify** on Contact (0.2.0) before submitting, to meet the UX guideline for AI tool nodes.
-7. Decide whether to build real webhook registration first ([proposal](webhook-subscriptions-proposal.md)).
-8. Submit in the Creator Portal and respond to review.
+The original launch blockers are resolved: the public repository exists, npm publishes version 0.1.2 with a provenance attestation, and n8n approved the node for Cloud. Keep the existing release process and re-run package checks for later releases. Proposed output formatting and webhook-registration improvements remain separate technical work. Node verification does not approve or publish workflow templates; preserve their actual publication status.

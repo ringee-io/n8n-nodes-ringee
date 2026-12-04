@@ -1170,5 +1170,15 @@
 			"remediationIncludedInMergedRevisions": false,
 			"note": "Publication verification does not establish live connected-service acceptance or remediation of the published review findings. No integration or workflow behavior changed during these checks."
 		}
+	},
+	"synchronizationReview": {
+		"date": "2026-12-04",
+		"nodeContract": "npm 0.1.2; six resources, 24 actions, nine events",
+		"candidateRuntimeChanges": false,
+		"leadQualificationPr": "https://github.com/ringee-io/n8n-nodes-ringee/pull/10",
+		"commercialCorrectionStage": "Unmerged candidate; production remains at recorded published hashes",
+		"officialSubmission24211Changed": false,
+		"evidence": "synchronization-evidence.json",
+		"codeRabbitFollowUp": "coderabbit-follow-up.json"
 	}
 }

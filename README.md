@@ -28,7 +28,7 @@ Ringee community node for [n8n](https://n8n.io): start AI voice agent calls, rea
 ## Make your first AI phone call in under 5 minutes
 
 1. **Create the key.** In Ringee open **Integrations → Custom Integrations**, create an integration and copy its **API key** (`cik_live_…`) and **Signing Secret** (`whsec_…`).
-2. **Install the node.** In n8n: **Settings → Community nodes → Install**, enter `n8n-nodes-ringee`.
+2. **Install Ringee.** On n8n Cloud, search for **Ringee** in the workflow editor and install the verified node. An instance owner or admin may need to enable **Verified Community Nodes** in the Cloud Admin Panel. On compatible self-hosted n8n, use **Settings → Community nodes → Install** and enter `n8n-nodes-ringee`.
 3. **Add the credential.** Create a **Ringee API** credential, paste the API key (and the signing secret if you will use the trigger) and click **Test**.
 4. **Import the quick start.** Import [`workflows/00-quick-start-first-ai-call.json`](workflows/00-quick-start-first-ai-call.json).
 5. **Pick your agent and your number.** In _Start AI call_ choose your AI voice agent from the list and replace the sample phone number with **your own**.
@@ -185,7 +185,11 @@ Safety by design:
 
 See [docs/ai-agent-tools.md](docs/ai-agent-tools.md) and [template 10](workflows/10-ai-agent-that-makes-phone-calls.json).
 
+The published **0.1.2** package is the contract for the operations and events documented here. Unreleased Lead Qualification management is reviewed separately and is not included in the verified version. See the [cross-platform compatibility audit](docs/release-audit-2026-12-04.md).
+
 ## Workflow templates
+
+> This PR contains undeployed safety corrections for eleven commercial exports. Existing production publication remains recorded separately. The exact export and submission materials for #24211 are unchanged. Review [candidate compatibility and activation gates](docs/release-audit-2026-12-04.md) before importing this branch.
 
 [Twelve commercial workflows](workflows/commercial/README.md) cover appointments, lead qualification, instant inbound lead calls, missed-call recovery, AI Agent tools, CRM follow-ups, summaries, receptionist handoffs, booking, invoice reminders, controlled Sheets calling and sales reports. Every template includes downloadable JSON, a setup guide, synthetic input and an exact workflow diagram.
 

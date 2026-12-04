@@ -94,6 +94,12 @@ In order of value to n8n users:
 5. **A hang-up route** and `call.started` / `call.answered` events.
 6. **Per-key scopes** (read-only keys), useful for AI agents that only need to look things up.
 
+## Published node contract and correction candidates
+
+The npm **0.1.2** tarball defines six resources, 24 operations and nine signed trigger events. Qualification-agent creation/configuration/result-list operations and four qualification events are reviewed only in [candidate PR #10](https://github.com/ringee-io/n8n-nodes-ringee/pull/10), not advertised as 0.1.2 operations. No credential or workspace-identity field is added to the published contract.
+
+The unmerged commercial calling corrections use the existing authenticated `GET /api/v1/capabilities` route through a redirect-disabled HTTP Request with the Ringee credential. They require idempotentCalls=true and queuedCalls=false before submitting a call, because published Start Call cannot send a recipient-window dispatch deadline. Queue-enabled or unknown Ringee Cloud deployments fail before paid work. This limitation concerns those workflow candidates; it does not remove queue support from the published node. See [current platform compatibility](release-audit-2026-12-04.md) and [observed publication/candidate hashes](distribution/synchronization-evidence.json).
+
 ## Release candidate: Lead Qualification (0.2.0-rc.1, unpublished)
 
 This section describes the separate candidate, not the verified npm 0.1.2 contract. Server implementation is present in Ringee GitHub main. Production capability/permission reads and observed production event delivery remain release gates; an unauthenticated 401 does not prove them. Requires `leadQualification: true`.

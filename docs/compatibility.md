@@ -2,6 +2,12 @@
 
 The node lives in its own repository and talks to Ringee only through its public API and webhooks. This page says which Ringee each operation needs, how the two repositories stay in step, and how versions move.
 
+## Published contract
+
+**n8n-nodes-ringee 0.1.2 is officially verified and available on n8n Cloud.** Its npm tarball defines the advertised contract: six resources, 24 actions and nine trigger events. The n8n node type version remains `1`. The twelve commercial templates use this published package. Qualification-agent management and four additional qualification events are separate unreleased work; they must not be inferred from the commercial lead-qualification template.
+
+Node verification does not approve workflow templates. All twelve commercial templates are published on Ringee.io and GitHub; official submission #24211 is held by an external n8n catalog issue. See the [platform audit](release-audit-2026-12-04.md) for observed versions, API evidence and release gates.
+
 ## Supported versions
 
 | Component    | Supported                                                                                                                          |

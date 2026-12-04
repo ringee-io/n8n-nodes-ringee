@@ -1,5 +1,7 @@
 # Connect your Ringee AI receptionist to Slack and HubSpot
 
+> Unmerged correction candidate; production and prior validation remain at their recorded hashes. Calling candidates refuse queue-enabled Ringee Cloud before submission. Review the correction notes and activation blockers below.
+
 Bring completed inbound receptionist conversations into the team inbox and CRM without rebuilding the voice receptionist in n8n.
 
 [Download workflow JSON](workflow.json) · [Example input](example-input.json) · [Workflow graph](workflow.svg) · [Distribution and QA](../../../docs/distribution/README.md)
@@ -91,3 +93,11 @@ The workflow JSON is unchanged from its recorded local validation and successful
 - Use supported returned fields, not an assumed department/urgency schema. Missing email skips CRM; incomplete analysis requires human review. Configure retained handoff destinations. This workflow initiates no outbound call.
 
 This is not a complete live end-to-end test claim. Configure required services and retained outputs using native credentials; no additional demonstration connection or call was performed for this release. Official n8n submission is prepared but held until n8n resolves its catalog issue. [Full risk review](../../../docs/distribution/template-risks.md#08-ai-receptionist-handoff).
+
+## Unmerged safety correction candidate — 4 December 2026
+
+The export in this PR is a reviewed correction candidate. Production publication and prior mock/Cloud-import evidence refer to the hashes recorded before this revision. This revision has not been deployed, submitted or approved by n8n; complete connected-service acceptance before activation. See the [current audit](../../../docs/release-audit-2026-12-04.md).
+
+Result observations use recordId = call ID plus ready/pending state, with sourceRecordId retaining the call ID; a delayed pending observation cannot overwrite the ready observation. Status comes from the actual call. Slack suppression is recorded after successful posting and remains bounded, best effort; concurrent delivery can repeat a notification. Configure an authoritative serialized writer before relying on ringee_last_* as chronological CRM state.
+
+All Sheets writes use literal RAW cell values. Server-side append avoids competing new records selecting the same row, but does not establish exactly-once task insertion. Preserve separate schemas for source queues, result observations and Tasks.
