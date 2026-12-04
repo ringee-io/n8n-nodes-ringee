@@ -93,3 +93,18 @@ In order of value to n8n users:
 4. **An OpenAPI document for `/api/v1`**, so this repository can generate and diff its types instead of mirroring them by hand.
 5. **A hang-up route** and `call.started` / `call.answered` events.
 6. **Per-key scopes** (read-only keys), useful for AI agents that only need to look things up.
+
+## Release candidate: Lead Qualification (0.2.0-rc.1, unpublished)
+
+This section describes the separate candidate, not the verified npm 0.1.2 contract. Server implementation is present in Ringee GitHub main. Production capability/permission reads and observed production event delivery remain release gates; an unauthenticated 401 does not prove them. Requires `leadQualification: true`.
+
+| Operation             | Public route                                           | Contract                                                                                                                                                                                                                   |
+| --------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Create agent          | `POST /api/v1/ai-voice-agents`                         | `{ name, type: "lead_qualification", qualificationTemplateId?, companyName?, companyDescription?, qualificationConfig? }`; returns `{ id, name, type, status, qualificationConfig, qualificationVersion }`. Does not dial. |
+| Update qualification  | `PATCH /api/v1/ai-voice-agents/:agentId/qualification` | `{ qualificationConfig }`; full validated replacement, administrator only. Existing calls retain their snapshot.                                                                                                           |
+| Templates             | `GET /api/v1/ai-voice-agents/qualification/templates`  | Editable BANT, basic, B2B, real estate, agency, SaaS and custom templates.                                                                                                                                                 |
+| Qualification results | `GET /api/v1/ai-voice-agents/qualification/results`    | `agentId`, `classification`, `status`, `minScore`, `maxScore`, `page`, `limit`; `{ data[], total, page, limit }`. Each row has `contact`, `result`, `qualifiedAt`, `meetingId` and call IDs.                               |
+
+Call results add `qualification` and `qualification_configuration_version` for qualification calls. The server computes the score; unanswered calls never become Cold. Get and update only workspace-owned resources. Creation and configuration require a current organization administrator.
+
+Events: `lead.qualification.completed`, `lead.qualification.updated`, `lead.qualified`, `lead.disqualified`. All use existing HMAC verification and carry `data.qualification`, `data.configurationVersion`, contact/agent/call references. Completed events follow committed structured analysis and deterministic scoring.

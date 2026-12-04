@@ -8,6 +8,20 @@ export const MOCK_AGENT_ID = '11111111-1111-4111-8111-111111111111';
 export const MOCK_NUMBER_ID = '22222222-2222-4222-8222-222222222222';
 
 type Json = Record<string, unknown>;
+type MockAgent = {
+	id: string;
+	name: string;
+	type: string;
+	status: string;
+	voice: string;
+	callCount: number;
+	callerNumberId: string | null;
+	callsFrom: string | null;
+	createdAt: string;
+	updatedAt: string;
+	qualificationConfig?: unknown;
+	qualificationVersion?: number;
+};
 
 export interface RecordedRequest {
 	method: string;
@@ -39,7 +53,7 @@ export class MockRingee {
 		body?: unknown;
 	}> = [];
 
-	agents = [
+	agents: MockAgent[] = [
 		{
 			id: MOCK_AGENT_ID,
 			name: 'Sofia Reminder Agent',
@@ -132,6 +146,7 @@ export class MockRingee {
 		apiVersion: 1,
 		capabilities: {
 			agentDetail: true,
+			leadQualification: true,
 			contacts: true,
 			calls: true,
 			idempotentCalls: true,
@@ -188,6 +203,7 @@ export class MockRingee {
 			apiVersion: 1,
 			capabilities: {
 				agentDetail: true,
+				leadQualification: true,
 				contacts: true,
 				calls: true,
 				idempotentCalls: true,
@@ -272,6 +288,71 @@ export class MockRingee {
 
 		// ── AI voice agents ────────────────────────────────────────────────
 		if (segments[1] === 'v1' && segments[2] === 'ai-voice-agents') {
+			if (segments.length === 3 && method === 'POST') {
+				const created = {
+					...this.agents[0],
+					id: randomUUID(),
+					name: String(body?.name ?? ''),
+					type: 'lead_qualification',
+					status: 'draft',
+					qualificationConfig: body?.qualificationConfig ?? {
+						schemaVersion: 1,
+						templateId: body?.qualificationTemplateId ?? 'bant',
+					},
+					qualificationVersion: 1,
+				};
+				this.agents.push(created);
+				return send(201, created);
+			}
+			if (segments[3] === 'qualification' && segments[4] === 'results' && method === 'GET') {
+				const rows = [
+					{
+						id: 'qualification-1',
+						agentId: MOCK_AGENT_ID,
+						contact: { id: 'contact-1', name: 'Prospect', phoneNumber: '+14155550123' },
+						result: {
+							score: 100,
+							classificationId: 'hot',
+							classification: 'Hot',
+							status: 'completed',
+							qualified: true,
+							answers: [],
+						},
+						qualifiedAt: '2026-11-30T12:00:00.000Z',
+					},
+				];
+				const minimum = Number(url.searchParams.get('minScore') ?? 0);
+				const maximum = Number(url.searchParams.get('maxScore') ?? 100);
+				const filtered = rows.filter(
+					(row) =>
+						row.result.score >= minimum &&
+						row.result.score <= maximum &&
+						(!url.searchParams.get('status') ||
+							row.result.status === url.searchParams.get('status')) &&
+						(!url.searchParams.get('agentId') || row.agentId === url.searchParams.get('agentId')) &&
+						(!url.searchParams.get('classification') ||
+							row.result.classificationId === url.searchParams.get('classification')),
+				);
+				return send(200, this.page(filtered, url));
+			}
+			if (segments[4] === 'qualification' && method === 'PATCH') {
+				const found = this.agents.find((a) => a.id === segments[3]);
+				if (!found) return send(404, { statusCode: 404, message: 'AI voice agent not found' });
+				if (found.type !== 'lead_qualification')
+					return send(400, {
+						statusCode: 400,
+						message: 'Qualification configuration requires a qualification agent',
+					});
+				found.qualificationConfig = body?.qualificationConfig;
+				found.qualificationVersion = (found.qualificationVersion ?? 0) + 1;
+				return send(200, {
+					id: found.id,
+					status: found.status,
+					qualificationConfig: found.qualificationConfig,
+					qualificationVersion: found.qualificationVersion,
+				});
+			}
+
 			if (segments.length === 3 && method === 'GET') {
 				return send(200, this.page(this.agents, url, { callerNumbers: this.callerNumbers }));
 			}

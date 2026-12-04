@@ -258,3 +258,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 [MIT](LICENSE) © Ringee. The Ringee name and logo are trademarks of Ringee and are not licensed by the MIT license; see [docs/licensing.md](docs/licensing.md).
+
+## Unpublished Lead Qualification candidate
+
+The `0.2.0-rc.1` candidate adds three qualification operations and four trigger events behind the server’s `leadQualification` capability. These additions are **not included in the verified 0.1.2 npm package**. See [candidate behavior, backend evidence and release gates](docs/lead-qualification-release-candidate.md). Do not advertise or install this candidate as the verified production version.

@@ -1,4 +1,4 @@
-import type { IDataObject, INodeProperties } from 'n8n-workflow';
+import type { IDataObject, IExecuteFunctions, INodeProperties } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
 import { ringeeRequest, ringeeRequestAllItems } from '../../../../lib/api/client';
 import { requireCapability } from '../../../../lib/api/capabilities';
@@ -35,6 +35,13 @@ const description: INodeProperties[] = [
 				action: 'Cancel a call that has not been dialed',
 			},
 			{
+				name: 'Create Qualification Agent',
+				value: 'createQualification',
+				description:
+					'Create an editable Lead Qualification agent from a template without placing a call',
+				action: 'Create a lead qualification agent',
+			},
+			{
 				name: 'Get',
 				value: 'get',
 				description: 'Retrieve an AI voice agent and the variables its calls accept',
@@ -65,20 +72,120 @@ const description: INodeProperties[] = [
 				action: 'Get many calls of an AI voice agent',
 			},
 			{
+				name: 'Get Qualification Results',
+				value: 'getQualifications',
+				description: 'List structured lead qualification results with score and status filters',
+				action: 'Get lead qualification results',
+			},
+			{
 				name: 'Start Call',
 				value: 'startCall',
 				description:
 					'Start a phone call with an AI voice agent. Returns a durable call ID with queued or initiating status; the result arrives later.',
 				action: 'Start a call with an AI voice agent',
 			},
+			{
+				name: 'Update Qualification',
+				value: 'updateQualification',
+				description: 'Replace a qualification agent’s questions, scoring and authorized actions',
+				action: 'Update lead qualification settings',
+			},
+		],
+	},
+
+	{
+		displayName: 'Agent Name',
+		name: 'qualificationName',
+		type: 'string',
+		default: '',
+		required: true,
+		displayOptions: forOperation(RESOURCE, ['createQualification']),
+	},
+	{
+		displayName: 'Qualification Template',
+		name: 'qualificationTemplate',
+		type: 'options',
+		default: 'bant',
+		options: [
+			{ name: 'Agency', value: 'agency' },
+			{ name: 'B2B', value: 'b2b' },
+			{ name: 'BANT', value: 'bant' },
+			{ name: 'Basic', value: 'basic' },
+			{ name: 'Custom', value: 'custom' },
+			{ name: 'Real Estate', value: 'real_estate' },
+			{ name: 'SaaS', value: 'saas' },
+		],
+		displayOptions: forOperation(RESOURCE, ['createQualification']),
+	},
+	{
+		displayName: 'Qualification Configuration',
+		name: 'qualificationConfig',
+		type: 'json',
+		default: '{}',
+		description:
+			'Full configuration from the Ringee qualification builder. Optional when creating from a template.',
+		displayOptions: forOperation(RESOURCE, ['createQualification', 'updateQualification']),
+	},
+	{
+		displayName: 'Confirm Configuration Replacement',
+		name: 'confirmQualificationReplacement',
+		type: 'boolean',
+		default: false,
+		description:
+			'Whether to replace all questions, scoring and authorized actions. Review the full configuration first.',
+		displayOptions: {
+			show: { resource: [RESOURCE], operation: ['updateQualification'], '@tool': [false] },
+		},
+	},
+	{
+		displayName: 'Qualification Filters',
+		name: 'qualificationFilters',
+		type: 'collection',
+		placeholder: 'Add Filter',
+		default: {},
+		displayOptions: forOperation(RESOURCE, ['getQualifications']),
+		options: [
+			{
+				displayName: 'Agent ID',
+				name: 'agentId',
+				type: 'string',
+				default: '',
+				description: 'Only return results for this workspace-owned agent',
+			},
+			{ displayName: 'Classification ID', name: 'classification', type: 'string', default: '' },
+			{
+				displayName: 'Maximum Score',
+				name: 'maxScore',
+				type: 'number',
+				default: 100,
+				typeOptions: { minValue: 0, maxValue: 100 },
+			},
+			{
+				displayName: 'Minimum Score',
+				name: 'minScore',
+				type: 'number',
+				default: 80,
+				typeOptions: { minValue: 0, maxValue: 100 },
+			},
+			{
+				displayName: 'Status',
+				name: 'status',
+				type: 'options',
+				default: 'completed',
+				options: [
+					{ name: 'Completed', value: 'completed' },
+					{ name: 'Disqualified', value: 'disqualified' },
+					{ name: 'Incomplete', value: 'incomplete' },
+				],
+			},
 		],
 	},
 
 	// ── Get / Get Many Calls ──────────────────────────────────────────────
-	agentLocator(forOperation(RESOURCE, ['get', 'getManyCalls'])),
+	agentLocator(forOperation(RESOURCE, ['get', 'getManyCalls', 'updateQualification'])),
 
 	// ── Get Many ──────────────────────────────────────────────────────────
-	...paging(forOperation(RESOURCE, ['getMany', 'getManyCalls'])),
+	...paging(forOperation(RESOURCE, ['getMany', 'getManyCalls', 'getQualifications'])),
 	{
 		displayName: 'Filters',
 		name: 'filters',
@@ -95,6 +202,7 @@ const description: INodeProperties[] = [
 				description: 'Only return agents of this type',
 				options: [
 					{ name: 'Appointment Booking', value: 'appointment_booking' },
+					{ name: 'Lead Qualification', value: 'lead_qualification' },
 					{ name: 'Reminders & Notifications', value: 'reminders_notifications' },
 				],
 			},
@@ -198,6 +306,117 @@ const description: INodeProperties[] = [
 	// ── Call status / result ──────────────────────────────────────────────
 	callIdField(forOperation(RESOURCE, ['getCallStatus', 'getCallResult', 'cancelCall'])),
 ];
+
+// Full configuration replacement is deliberately unavailable to AI tools.
+const qualificationOperation = description[0];
+description[0] = {
+	...qualificationOperation,
+	displayOptions: { show: { resource: [RESOURCE], '@tool': [false] } },
+};
+description.splice(1, 0, {
+	...qualificationOperation,
+	displayOptions: { show: { resource: [RESOURCE], '@tool': [true] } },
+	options: qualificationOperation.options?.filter(
+		(option) => 'value' in option && option.value !== 'updateQualification',
+	),
+});
+
+function qualificationConfiguration(
+	ctx: IExecuteFunctions,
+	itemIndex: number,
+	value: unknown,
+): IDataObject {
+	let parsed: unknown;
+	try {
+		parsed = typeof value === 'string' ? (JSON.parse(value) as unknown) : value;
+	} catch {
+		throw new NodeOperationError(
+			ctx.getNode(),
+			'Qualification configuration must be a JSON object',
+			{ itemIndex },
+		);
+	}
+	if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+		throw new NodeOperationError(
+			ctx.getNode(),
+			'Qualification configuration must be a JSON object',
+			{ itemIndex },
+		);
+	return parsed as IDataObject;
+}
+const createQualification: OperationHandler = async (ctx, itemIndex) => {
+	await requireCapability(ctx, 'leadQualification', itemIndex);
+	const config = qualificationConfiguration(
+		ctx,
+		itemIndex,
+		ctx.getNodeParameter('qualificationConfig', itemIndex, '{}'),
+	);
+	const result = await ringeeRequest<IDataObject>(ctx, {
+		method: 'POST',
+		path: '/v1/ai-voice-agents',
+		body: {
+			name: textValue(ctx, 'qualificationName', itemIndex),
+			type: 'lead_qualification',
+			qualificationTemplateId: ctx.getNodeParameter(
+				'qualificationTemplate',
+				itemIndex,
+				'bant',
+			) as string,
+			...(Object.keys(config).length ? { qualificationConfig: config } : {}),
+		},
+		itemIndex,
+		subject: 'qualification agent',
+	});
+	return toItems(result, itemIndex);
+};
+const updateQualification: OperationHandler = async (ctx, itemIndex) => {
+	await requireCapability(ctx, 'leadQualification', itemIndex);
+	if (ctx.getNode().type.endsWith('Tool'))
+		throw new NodeOperationError(
+			ctx.getNode(),
+			'Qualification replacement is unavailable to AI tools',
+			{ itemIndex },
+		);
+	if (ctx.getNodeParameter('confirmQualificationReplacement', itemIndex, false) !== true)
+		throw new NodeOperationError(
+			ctx.getNode(),
+			'Confirm replacement of the complete qualification configuration',
+			{ itemIndex },
+		);
+	const config = qualificationConfiguration(
+		ctx,
+		itemIndex,
+		ctx.getNodeParameter('qualificationConfig', itemIndex),
+	);
+	const id = locatorValue(ctx, 'agentId', itemIndex);
+	const result = await ringeeRequest<IDataObject>(ctx, {
+		method: 'PATCH',
+		path: `/v1/ai-voice-agents/${encodeURIComponent(id)}/qualification`,
+		body: { qualificationConfig: config },
+		itemIndex,
+		subject: 'qualification agent',
+	});
+	return toItems(result, itemIndex);
+};
+const getQualifications: OperationHandler = async (ctx, itemIndex) => {
+	await requireCapability(ctx, 'leadQualification', itemIndex);
+	const filters = ctx.getNodeParameter('qualificationFilters', itemIndex, {}) as IDataObject;
+	const rows = await ringeeRequestAllItems<IDataObject>(
+		ctx,
+		{
+			method: 'GET',
+			path: '/v1/ai-voice-agents/qualification/results',
+			qs: withoutEmpty(filters),
+			itemIndex,
+			subject: 'lead qualification',
+		},
+		{
+			returnAll: ctx.getNodeParameter('returnAll', itemIndex, false) as boolean,
+			limit: ctx.getNodeParameter('limit', itemIndex, 50) as number,
+		},
+	);
+	return toItems(rows, itemIndex);
+};
 
 const getMany: OperationHandler = async (ctx, itemIndex) => {
 	const returnAll = ctx.getNodeParameter('returnAll', itemIndex, false) as boolean;
@@ -509,6 +728,9 @@ function readVariables(
 export const aiAgent: ResourceModule = {
 	description,
 	operations: {
+		createQualification,
+		updateQualification,
+		getQualifications,
 		cancelCall,
 		get,
 		getMany,

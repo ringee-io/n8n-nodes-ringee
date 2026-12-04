@@ -9,7 +9,8 @@ export type RingeeCapability =
 	| 'agentDetail'
 	| 'contacts'
 	| 'calls'
-	| 'queuedCalls';
+	| 'queuedCalls'
+	| 'leadQualification';
 
 interface CapabilitiesResponse {
 	apiVersion?: number;

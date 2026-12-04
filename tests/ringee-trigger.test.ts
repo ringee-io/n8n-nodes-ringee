@@ -84,6 +84,33 @@ function deliver(
 const listening = (...events: string[]) => ({ events });
 
 describe('Ringee Trigger: accepting events', () => {
+	it.each([
+		'lead.qualification.completed',
+		'lead.qualification.updated',
+		'lead.qualified',
+		'lead.disqualified',
+	] as const)('accepts a signed %s event and filters its direct agent reference', async (name) => {
+		const payload = event({
+			event: name,
+			data: {
+				agentId: 'agent-1',
+				configurationVersion: 2,
+				qualification: { score: 90, status: 'completed' },
+			},
+		});
+		const { result } = await deliver(payload, {
+			params: { ...listening(name), options: { onlyAiAgentCalls: true, agentId: 'agent-1' } },
+		});
+		expect(result.workflowData?.[0][0].json).toEqual(payload);
+		expect(matchesFilters(payload, { agentId: 'another-agent' })).toBe(false);
+	});
+
+	it('does not treat an unrelated event with a direct agent ID as an AI call', () => {
+		expect(
+			matchesFilters(event({ data: { agentId: 'agent-1' } }), { onlyAiAgentCalls: true }),
+		).toBe(false);
+	});
+
 	it('starts the workflow with the event exactly as Ringee sent it', async () => {
 		const { result, sent } = await deliver(event(), { params: listening('call.completed') });
 		expect(sent.status).toBeUndefined();

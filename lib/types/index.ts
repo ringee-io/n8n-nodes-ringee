@@ -93,7 +93,11 @@ export type CallOutcome = (typeof CALL_OUTCOMES)[number];
 
 // ── AI voice agents ─────────────────────────────────────────────────────────
 
-export type AgentType = 'appointment_booking' | 'reminders_notifications' | 'receptionist';
+export type AgentType =
+	| 'appointment_booking'
+	| 'reminders_notifications'
+	| 'receptionist'
+	| 'lead_qualification';
 
 export interface RingeeVariableDefinition {
 	key: string;
@@ -148,6 +152,15 @@ export interface RingeeStartCallResponse {
 }
 
 export interface RingeeAgentCallResult {
+	qualification?: {
+		score: number | null;
+		classificationId: string;
+		classification: string;
+		status: string;
+		reason: string;
+		answers: unknown[];
+	};
+	qualification_configuration_version?: number;
 	call_id: string;
 	status: AgentCallStatus;
 	queued_at?: string;
@@ -265,6 +278,26 @@ export interface RingeeCallDetail {
 
 /** The events Ringee sends, with the labels the Ringee Trigger shows. */
 export const RINGEE_EVENTS = [
+	{
+		value: 'lead.qualification.completed',
+		name: 'Lead Qualification Completed',
+		description: 'Structured answers, deterministic score and classification have been saved',
+	},
+	{
+		value: 'lead.qualification.updated',
+		name: 'Lead Qualification Updated',
+		description: 'An administrator changed a qualification classification with an audit reason',
+	},
+	{
+		value: 'lead.qualified',
+		name: 'Lead Qualified',
+		description: 'A completed qualification meets the configured qualified classification',
+	},
+	{
+		value: 'lead.disqualified',
+		name: 'Lead Disqualified',
+		description: 'A mandatory criterion or automatic disqualification rule failed',
+	},
 	{
 		value: 'call.completed',
 		name: 'Call Completed',

@@ -258,7 +258,17 @@ function headerOf(value: string | string[] | undefined): string | undefined {
 }
 
 export function matchesFilters(event: RingeeWebhookEnvelope, options: TriggerOptions): boolean {
-	const agent = event.data.agent;
+	const qualificationEvent = [
+		'lead.qualification.completed',
+		'lead.qualification.updated',
+		'lead.qualified',
+		'lead.disqualified',
+	].includes(event.event);
+	const agent =
+		event.data.agent ??
+		(qualificationEvent && typeof event.data.agentId === 'string' && event.data.agentId
+			? { id: event.data.agentId }
+			: undefined);
 	if (options.onlyAiAgentCalls && !agent) return false;
 
 	const wantedAgent =
