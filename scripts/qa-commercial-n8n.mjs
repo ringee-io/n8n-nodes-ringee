@@ -13,7 +13,8 @@ if (process.env.RINGEE_QA_DISPOSABLE !== '1')
 		'Use only a disposable localhost n8n instance. Set RINGEE_QA_DISPOSABLE=1 to run mock-only checks.',
 	);
 const require = createRequire(dir + '/runtime/package.json');
-const { parse } = require('flatted');
+const runtimeRequire = createRequire(require.resolve('n8n/package.json'));
+const { parse } = runtimeRequire('flatted');
 const ts = require(root + '/node_modules/typescript');
 const code = ts.transpileModule(readFileSync(root + '/tests/helpers/mock-ringee.ts', 'utf8'), {
 	compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
@@ -273,6 +274,13 @@ const codeNode = (node, rows) => {
 	};
 	delete node.credentials;
 };
+const sourceReadFixture = (node, rows) => {
+	codeNode(node, rows);
+	node.parameters.jsCode =
+		'const rows=' +
+		JSON.stringify(rows) +
+		"; const id=$('Process one record').item.json.recordId; return rows.filter(row=>String(row.recordId)===String(id)).map(json=>({json}));";
+};
 function fixture(t, mode = 'success') {
 	const now = new Date();
 	const base = {
@@ -349,11 +357,15 @@ function executionCopy(t, original, mode) {
 		else if (n.name === 'Read Ringee queue policy')
 			codeNode(n, [{ apiVersion: 1, capabilities: { idempotentCalls: true, queuedCalls: false } }]);
 		else if (n.type === 'n8n-nodes-base.httpRequest') setNode(n, { fixtureOnly: true });
-		else if (n.type === 'n8n-nodes-base.respondToWebhook')
-			setNode(n, { fixtureAcknowledgement: true });
-		else if (n.name === 'Find upcoming appointments') codeNode(n, [input]);
+		else if (n.type === 'n8n-nodes-base.respondToWebhook') {
+			// The real response node passes the accepted call reference through unchanged.
+			n.type = 'n8n-nodes-base.noOp';
+			n.typeVersion = 1;
+			n.parameters = {};
+		} else if (n.name === 'Find upcoming appointments') codeNode(n, [input]);
+		else if (n.name === 'Refresh approved source row') sourceReadFixture(n, [input]);
 		else if (n.type === 'n8n-nodes-base.googleSheets' && n.parameters.operation === 'read')
-			codeNode(n, [base]);
+			codeNode(n, [['qualification', 'booking', 'invoice', 'sheet'].includes(kind) ? input : base]);
 		else if (n.name === 'Retrieve HubSpot contact')
 			codeNode(n, [
 				{
@@ -580,13 +592,13 @@ try {
 				for (const field of w.nodes.find((n) => n.name === 'Configuration').parameters.assignments
 					.assignments)
 					if (field.name === 'maxCallsPerRun') field.value = 999;
-				const seed = w.nodes.find((n) =>
-					[
-						'Find upcoming appointments',
-						'Read approved source rows',
-						'New approved sheet row',
-					].includes(n.name),
-				);
+				const seed = [
+					'Find upcoming appointments',
+					'Read approved source rows',
+					'New approved sheet row',
+				]
+					.map((name) => w.nodes.find((n) => n.name === name))
+					.find(Boolean);
 				const first = fixture(t);
 				const rows = Array.from({ length: 7 }, (_, i) =>
 					kind === 'appointment'
@@ -598,6 +610,8 @@ try {
 						: { ...first, recordId: 'qa-row-' + i, phone: '+141555501' + (20 + i) },
 				);
 				codeNode(seed, rows);
+				const refresh = w.nodes.find((n) => n.name === 'Refresh approved source row');
+				if (refresh) sourceReadFixture(refresh, rows);
 				const execution = await run(w);
 				if (execution.status !== 'success' || mock.placedCalls !== 5)
 					throw new Error(

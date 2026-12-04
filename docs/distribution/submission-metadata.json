@@ -21,13 +21,13 @@
 				"Slack OAuth2"
 			],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
 			],
-			"estimatedSetup": "25\u201345 minutes",
+			"estimatedSetup": "25–45 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/01-appointment-confirmation/workflow.json",
 			"description": "docs/distribution/submissions/01-appointment-confirmation.md",
@@ -63,25 +63,58 @@
 			"requiredServices": ["Ringee", "Google Sheets", "Slack"],
 			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
 			],
-			"estimatedSetup": "25\u201345 minutes",
+			"estimatedSetup": "25–45 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/02-lead-qualification/workflow.json",
 			"description": "docs/distribution/submissions/02-lead-qualification.md",
 			"image": "workflows/commercial/02-lead-qualification/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+			"workflowSha256": "2579cca01c77cfbdee7731295cfb38a2969109b6d98246b144d2e89422cc6fd0",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#02-lead-qualification",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/02-lead-qualification/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/02-lead-qualification/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "02-lead-qualification",
+					"priority": "P0",
+					"title": "Qualify new leads with Ringee AI voice calls and Google Sheets",
+					"shortDescription": "Contact opted-in leads from a shared queue, retain the actual AI result and send sales-ready conversations to Slack.",
+					"categories": ["Lead Generation", "Lead Nurturing"],
+					"keywords": ["n8n lead qualification", "n8n AI voice agents", "n8n sales qualification"],
+					"requiredServices": ["Ringee", "Google Sheets", "Slack"],
+					"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+					],
+					"estimatedSetup": "25–45 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/02-lead-qualification/workflow.json",
+					"description": "docs/distribution/submissions/02-lead-qualification.md",
+					"image": "workflows/commercial/02-lead-qualification/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#02-lead-qualification",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/02-lead-qualification/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "03-instant-inbound-leads",
@@ -103,25 +136,74 @@
 				"n8n HTTP Header Auth for the intake webhook"
 			],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
 			],
-			"estimatedSetup": "30\u201350 minutes",
+			"estimatedSetup": "30–50 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/03-instant-inbound-leads/workflow.json",
 			"description": "docs/distribution/submissions/03-instant-inbound-leads.md",
 			"image": "workflows/commercial/03-instant-inbound-leads/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+			"workflowSha256": "b7f09aed5cf5b78b2b249a0ba96cee8080bd672081edb3536b185adac6d17047",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#03-instant-inbound-leads",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/03-instant-inbound-leads/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/03-instant-inbound-leads/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "03-instant-inbound-leads",
+					"priority": "P0",
+					"title": "Call new inbound leads instantly with Ringee AI and HubSpot",
+					"shortDescription": "Respond to authorized form or CRM leads during their local calling hours and retain the result for sales follow-up.",
+					"categories": ["Lead Generation", "CRM"],
+					"keywords": [
+						"n8n speed-to-lead automation",
+						"n8n inbound lead phone call",
+						"n8n CRM phone call integration"
+					],
+					"requiredServices": [
+						"Ringee",
+						"Authenticated webhook",
+						"HubSpot",
+						"Google Sheets",
+						"Slack"
+					],
+					"credentials": [
+						"Ringee API",
+						"HubSpot OAuth2",
+						"Google Sheets OAuth2",
+						"Slack OAuth2",
+						"n8n HTTP Header Auth for the intake webhook"
+					],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+					],
+					"estimatedSetup": "30–50 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/03-instant-inbound-leads/workflow.json",
+					"description": "docs/distribution/submissions/03-instant-inbound-leads.md",
+					"image": "workflows/commercial/03-instant-inbound-leads/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#03-instant-inbound-leads",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/03-instant-inbound-leads/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "04-missed-call-recovery",
@@ -137,26 +219,64 @@
 			"requiredServices": ["Ringee", "Ringee Trigger", "Google Sheets", "Slack"],
 			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
 				"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
 			],
-			"estimatedSetup": "30\u201350 minutes",
+			"estimatedSetup": "30–50 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/04-missed-call-recovery/workflow.json",
 			"description": "docs/distribution/submissions/04-missed-call-recovery.md",
 			"image": "workflows/commercial/04-missed-call-recovery/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+			"workflowSha256": "c77a3481761c0e46f2aa88d4329b585e37b6faac28e18f161ff0127730a6cb47",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#04-missed-call-recovery",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/04-missed-call-recovery/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/04-missed-call-recovery/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "04-missed-call-recovery",
+					"priority": "P0",
+					"title": "Recover missed inbound calls with authorized Ringee AI callbacks",
+					"shortDescription": "Recover eligible missed inquiries with one controlled callback per caller and local day, and record the final result.",
+					"categories": ["Lead Nurturing", "Ticket Management"],
+					"keywords": [
+						"n8n missed call automation",
+						"n8n automatic callback",
+						"n8n recover missed calls"
+					],
+					"requiredServices": ["Ringee", "Ringee Trigger", "Google Sheets", "Slack"],
+					"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
+						"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+					],
+					"estimatedSetup": "30–50 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/04-missed-call-recovery/workflow.json",
+					"description": "docs/distribution/submissions/04-missed-call-recovery.md",
+					"image": "workflows/commercial/04-missed-call-recovery/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#04-missed-call-recovery",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/04-missed-call-recovery/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "05-ai-agent-phone-tool",
@@ -181,25 +301,75 @@
 				"Chat-model API credential"
 			],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
 			],
-			"estimatedSetup": "35\u201360 minutes",
+			"estimatedSetup": "35–60 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/05-ai-agent-phone-tool/workflow.json",
 			"description": "docs/distribution/submissions/05-ai-agent-phone-tool.md",
 			"image": "workflows/commercial/05-ai-agent-phone-tool/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+			"workflowSha256": "be0e08ccfcdd4eeb0f07c5d44567e2250f995f91bddab583ffa99a335159a77f",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#05-ai-agent-phone-tool",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/05-ai-agent-phone-tool/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "05-ai-agent-phone-tool",
+					"priority": "P0",
+					"title": "Give your n8n AI Agent an approved Ringee phone call tool",
+					"shortDescription": "Let an internal AI assistant use native Ringee tools for a single pre-approved phone call and retrieve its result.",
+					"categories": ["AI Chatbot", "Sales"],
+					"keywords": [
+						"n8n AI Agent phone call tools",
+						"n8n AI phone calls",
+						"n8n agent Ringee tool"
+					],
+					"requiredServices": [
+						"Ringee",
+						"Authenticated webhook",
+						"n8n AI Agent",
+						"OpenAI-compatible chat model",
+						"Google Sheets",
+						"Slack"
+					],
+					"credentials": [
+						"Ringee API",
+						"Google Sheets OAuth2",
+						"Slack OAuth2",
+						"n8n HTTP Header Auth for the intake webhook",
+						"Chat-model API credential"
+					],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+					],
+					"estimatedSetup": "35–60 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/05-ai-agent-phone-tool/workflow.json",
+					"description": "docs/distribution/submissions/05-ai-agent-phone-tool.md",
+					"image": "workflows/commercial/05-ai-agent-phone-tool/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#05-ai-agent-phone-tool",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/05-ai-agent-phone-tool/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "06-crm-sales-follow-up",
@@ -217,25 +387,70 @@
 				"n8n HTTP Header Auth for the intake webhook"
 			],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
 			],
-			"estimatedSetup": "30\u201350 minutes",
+			"estimatedSetup": "30–50 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/06-crm-sales-follow-up/workflow.json",
 			"description": "docs/distribution/submissions/06-crm-sales-follow-up.md",
 			"image": "workflows/commercial/06-crm-sales-follow-up/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+			"workflowSha256": "b302a610f7ef521cef973384ae1e7053e19f544cbced6c24fe964317b3040d78",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#06-crm-sales-follow-up",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/06-crm-sales-follow-up/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/06-crm-sales-follow-up/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "06-crm-sales-follow-up",
+					"priority": "P1",
+					"title": "Automate authorized HubSpot sales follow-up calls with Ringee",
+					"shortDescription": "Turn due CRM follow-ups into controlled calls and write actual conversation outcomes back to HubSpot.",
+					"categories": ["CRM", "Lead Nurturing"],
+					"keywords": ["n8n sales automation", "n8n CRM follow-up calls", "n8n HubSpot Ringee"],
+					"requiredServices": [
+						"Ringee",
+						"Authenticated webhook",
+						"HubSpot",
+						"Google Sheets",
+						"Slack"
+					],
+					"credentials": [
+						"Ringee API",
+						"HubSpot OAuth2",
+						"Google Sheets OAuth2",
+						"Slack OAuth2",
+						"n8n HTTP Header Auth for the intake webhook"
+					],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+					],
+					"estimatedSetup": "30–50 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/06-crm-sales-follow-up/workflow.json",
+					"description": "docs/distribution/submissions/06-crm-sales-follow-up.md",
+					"image": "workflows/commercial/06-crm-sales-follow-up/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#06-crm-sales-follow-up",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/06-crm-sales-follow-up/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "07-call-summary-to-crm",
@@ -247,24 +462,56 @@
 			"requiredServices": ["Ringee", "Ringee Trigger", "HubSpot", "Google Sheets", "Slack"],
 			"credentials": ["Ringee API", "HubSpot OAuth2", "Google Sheets OAuth2", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
 			],
-			"estimatedSetup": "25\u201345 minutes",
+			"estimatedSetup": "25–45 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/07-call-summary-to-crm/workflow.json",
 			"description": "docs/distribution/submissions/07-call-summary-to-crm.md",
 			"image": "workflows/commercial/07-call-summary-to-crm/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+			"workflowSha256": "854a0aef73efef031121f3a00f1251d7276f4d21f8c4f48bf3c532af3fd8317d",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#07-call-summary-to-crm",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/07-call-summary-to-crm/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/07-call-summary-to-crm/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "07-call-summary-to-crm",
+					"priority": "P1",
+					"title": "Summarize Ringee phone calls and update HubSpot automatically",
+					"shortDescription": "Keep actual call summaries and outcomes with the HubSpot contact and queue supported follow-ups. Available transcript text stays in Ringee and the Conversation record by default.",
+					"categories": ["CRM", "AI Summarization"],
+					"keywords": ["n8n call transcript CRM", "n8n phone call summaries", "n8n Ringee HubSpot"],
+					"requiredServices": ["Ringee", "Ringee Trigger", "HubSpot", "Google Sheets", "Slack"],
+					"credentials": ["Ringee API", "HubSpot OAuth2", "Google Sheets OAuth2", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+					],
+					"estimatedSetup": "25–45 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/07-call-summary-to-crm/workflow.json",
+					"description": "docs/distribution/submissions/07-call-summary-to-crm.md",
+					"image": "workflows/commercial/07-call-summary-to-crm/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#07-call-summary-to-crm",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/07-call-summary-to-crm/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "08-ai-receptionist-handoff",
@@ -280,24 +527,60 @@
 			"requiredServices": ["Ringee", "Ringee Trigger", "HubSpot", "Google Sheets", "Slack"],
 			"credentials": ["Ringee API", "HubSpot OAuth2", "Google Sheets OAuth2", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
 			],
-			"estimatedSetup": "25\u201345 minutes",
+			"estimatedSetup": "25–45 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/08-ai-receptionist-handoff/workflow.json",
 			"description": "docs/distribution/submissions/08-ai-receptionist-handoff.md",
 			"image": "workflows/commercial/08-ai-receptionist-handoff/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+			"workflowSha256": "ea01fc3e869c9349c51133445c2f8b388cffdae8a3d893548a7ebaca069524bb",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#08-ai-receptionist-handoff",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/08-ai-receptionist-handoff/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "08-ai-receptionist-handoff",
+					"priority": "P1",
+					"title": "Connect your Ringee AI receptionist to Slack and HubSpot",
+					"shortDescription": "Bring completed inbound receptionist conversations into the team inbox and CRM without rebuilding the voice receptionist in n8n.",
+					"categories": ["Ticket Management", "CRM"],
+					"keywords": [
+						"n8n AI receptionist",
+						"n8n receptionist Slack CRM",
+						"n8n inbound voice AI workflows"
+					],
+					"requiredServices": ["Ringee", "Ringee Trigger", "HubSpot", "Google Sheets", "Slack"],
+					"credentials": ["Ringee API", "HubSpot OAuth2", "Google Sheets OAuth2", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+					],
+					"estimatedSetup": "25–45 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/08-ai-receptionist-handoff/workflow.json",
+					"description": "docs/distribution/submissions/08-ai-receptionist-handoff.md",
+					"image": "workflows/commercial/08-ai-receptionist-handoff/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#08-ai-receptionist-handoff",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/08-ai-receptionist-handoff/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "09-ai-appointment-booking",
@@ -313,26 +596,64 @@
 			"requiredServices": ["Ringee", "Google Sheets", "Ringee Trigger", "Slack"],
 			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
 				"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
 			],
-			"estimatedSetup": "30\u201350 minutes",
+			"estimatedSetup": "30–50 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/09-ai-appointment-booking/workflow.json",
 			"description": "docs/distribution/submissions/09-ai-appointment-booking.md",
 			"image": "workflows/commercial/09-ai-appointment-booking/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+			"workflowSha256": "36147dead9d67c70e265d6a6b4c90fbfa7848580ec34b3a5567119c7f817daf4",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#09-ai-appointment-booking",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/09-ai-appointment-booking/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/09-ai-appointment-booking/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "09-ai-appointment-booking",
+					"priority": "P1",
+					"title": "Book appointments through Ringee AI calls and sync the booking log",
+					"shortDescription": "Contact eligible prospects with a Ringee booking agent and synchronize genuine meeting events into Google Sheets.",
+					"categories": ["Sales", "Lead Nurturing"],
+					"keywords": [
+						"n8n AI appointment scheduling",
+						"n8n AI phone appointment booking",
+						"n8n voice AI workflows"
+					],
+					"requiredServices": ["Ringee", "Google Sheets", "Ringee Trigger", "Slack"],
+					"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID.",
+						"A publicly reachable HTTPS Ringee Trigger Production URL in the Custom Integration Outbound URL, and subscriptions matching the canvas."
+					],
+					"estimatedSetup": "30–50 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/09-ai-appointment-booking/workflow.json",
+					"description": "docs/distribution/submissions/09-ai-appointment-booking.md",
+					"image": "workflows/commercial/09-ai-appointment-booking/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#09-ai-appointment-booking",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/09-ai-appointment-booking/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "10-authorized-payment-reminders",
@@ -348,25 +669,62 @@
 			"requiredServices": ["Ringee", "Google Sheets", "Slack"],
 			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
 			],
-			"estimatedSetup": "25\u201345 minutes",
+			"estimatedSetup": "25–45 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/10-authorized-payment-reminders/workflow.json",
 			"description": "docs/distribution/submissions/10-authorized-payment-reminders.md",
 			"image": "workflows/commercial/10-authorized-payment-reminders/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+			"workflowSha256": "19d57c6c69d17729db9437ecbd34ad58d8aa9a0a1bcddf70e2a0ec3ace616161",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#10-authorized-payment-reminders",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/10-authorized-payment-reminders/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/10-authorized-payment-reminders/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "10-authorized-payment-reminders",
+					"priority": "P1",
+					"title": "Send authorized invoice reminder calls with Ringee AI and Google Sheets",
+					"shortDescription": "Replace manual customer invoice reminder calls with a restrained, permission-checked workflow and staff review.",
+					"categories": ["Finance", "Sales"],
+					"keywords": [
+						"n8n invoice payment reminders",
+						"n8n authorized customer reminder calls",
+						"n8n voice payment reminder"
+					],
+					"requiredServices": ["Ringee", "Google Sheets", "Slack"],
+					"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+					],
+					"estimatedSetup": "25–45 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/10-authorized-payment-reminders/workflow.json",
+					"description": "docs/distribution/submissions/10-authorized-payment-reminders.md",
+					"image": "workflows/commercial/10-authorized-payment-reminders/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#10-authorized-payment-reminders",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/10-authorized-payment-reminders/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "11-controlled-sheet-calling",
@@ -382,25 +740,62 @@
 			"requiredServices": ["Ringee", "Google Sheets", "Slack"],
 			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
 				"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
 				"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
 			],
-			"estimatedSetup": "25\u201345 minutes",
+			"estimatedSetup": "25–45 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/11-controlled-sheet-calling/workflow.json",
 			"description": "docs/distribution/submissions/11-controlled-sheet-calling.md",
 			"image": "workflows/commercial/11-controlled-sheet-calling/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+			"workflowSha256": "f0d59b41fdc73bcb59141571c7e793e2261edab8f657747e0bbbc428a2c65806",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#11-controlled-sheet-calling",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/11-controlled-sheet-calling/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/11-controlled-sheet-calling/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "11-controlled-sheet-calling",
+					"priority": "P1",
+					"title": "Turn Google Sheets contacts into controlled Ringee AI call batches",
+					"shortDescription": "Process a small approved contact queue with serial calls, deduplication, local calling hours and explicit attempt limits.",
+					"categories": ["Sales", "Lead Nurturing"],
+					"keywords": [
+						"n8n Google Sheets AI calling",
+						"n8n controlled calling workflow",
+						"n8n spreadsheet voice automation"
+					],
+					"requiredServices": ["Ringee", "Google Sheets", "Slack"],
+					"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+						"A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
+						"Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
+					],
+					"estimatedSetup": "25–45 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/11-controlled-sheet-calling/workflow.json",
+					"description": "docs/distribution/submissions/11-controlled-sheet-calling.md",
+					"image": "workflows/commercial/11-controlled-sheet-calling/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#11-controlled-sheet-calling",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/11-controlled-sheet-calling/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		},
 		{
 			"slug": "12-sales-call-performance-report",
@@ -416,23 +811,58 @@
 			"requiredServices": ["Ringee", "Slack"],
 			"credentials": ["Ringee API", "Slack OAuth2"],
 			"prerequisites": [
-				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
+				"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
 				"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
 				"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation."
 			],
-			"estimatedSetup": "15\u201325 minutes",
+			"estimatedSetup": "15–25 minutes",
 			"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
 			"workflow": "workflows/commercial/12-sales-call-performance-report/workflow.json",
 			"description": "docs/distribution/submissions/12-sales-call-performance-report.md",
 			"image": "workflows/commercial/12-sales-call-performance-report/workflow.svg",
-			"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+			"imageStatus": "Local SVG graph. Inspect portal formats; capture final imported canvas if required.",
 			"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
-			"workflowSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+			"workflowSha256": "21842ab94ac60835348a4342a43edf89a0c9c81a94faa5ef1000b7048c6a6974",
 			"officialUrl": null,
-			"readyForLaterSubmission": true,
-			"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+			"readyForLaterSubmission": false,
+			"currentSubmissionState": "Changed source; fresh acceptance required. Official n8n submission remains held.",
 			"validationLimits": "docs/distribution/template-risks.md#12-sales-call-performance-report",
-			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/12-sales-call-performance-report/workflow.json"
+			"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/12-sales-call-performance-report/workflow.json",
+			"sourceAcceptanceHistory": [
+				{
+					"slug": "12-sales-call-performance-report",
+					"priority": "P1",
+					"title": "Send daily or weekly Ringee sales call reports to Slack",
+					"shortDescription": "Give sales managers a consistent call activity report using actual public call records and canonical outcomes.",
+					"categories": ["Sales", "CRM"],
+					"keywords": [
+						"n8n sales call reporting",
+						"n8n call performance summary",
+						"n8n Ringee reports"
+					],
+					"requiredServices": ["Ringee", "Slack"],
+					"credentials": ["Ringee API", "Slack OAuth2"],
+					"prerequisites": [
+						"Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings → Community nodes on compatible self-hosted n8n.",
+						"Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
+						"Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation."
+					],
+					"estimatedSetup": "15–25 minutes",
+					"estimateBasis": "Planning estimate for an already approved Ringee account and existing service credentials; not a timed live-account setup.",
+					"workflow": "workflows/commercial/12-sales-call-performance-report/workflow.json",
+					"description": "docs/distribution/submissions/12-sales-call-performance-report.md",
+					"image": "workflows/commercial/12-sales-call-performance-report/workflow.svg",
+					"imageStatus": "Existing exact SVG graph; source hash unchanged. Check supported portal image handling when submissions resume.",
+					"promotionStatus": "Review links and generated description under current portal guidelines before submission.",
+					"workflowSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+					"officialUrl": null,
+					"readyForLaterSubmission": true,
+					"currentSubmissionState": "Prepared; held for n8n catalog resolution",
+					"validationLimits": "docs/distribution/template-risks.md#12-sales-call-performance-report",
+					"publicWorkflowUrlAfterMerge": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/12-sales-call-performance-report/workflow.json"
+				}
+			],
+			"requiresFreshAcceptance": true
 		}
 	],
 	"submissionHold": "All official submissions held for the external n8n catalog investigation. #24211 remains unchanged; remaining eleven are prepared for later owner-authorized submission."

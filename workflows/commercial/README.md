@@ -2,7 +2,7 @@
 
 Twelve business workflows using the verified Ringee community node and native n8n services. Each directory contains an inactive importable JSON, a complete guide, fictional example data and an exact SVG node graph. Calls are disabled by default.
 
-All twelve templates are published on [Ringee.io](https://www.ringee.io/integrations/n8n#templates) and GitHub main. Public pages, exact JSON/SVG downloads, metadata, links and signup CTAs passed final publication verification. All twelve passed local/mock runtime checks and inactive n8n Cloud imports using published Ringee 0.1.2. Untested live service operations are disclosed in each setup guide and the [risk review](../../docs/distribution/template-risks.md). Official n8n submissions are held for the external catalog investigation of #24211. No new calls were placed.
+All twelve commercial templates are published on Ringee.io and GitHub. Official n8n submissions remain held for the external catalog investigation; #24211 is unchanged. Historical native/mock/Cloud evidence remains tied to its recorded hashes. Unmerged safety corrections need fresh acceptance and do not replace production publication history. No real calls were placed by this generation step.
 
 | Priority | Workflow | Download |
 | --- | --- | --- |
@@ -21,4 +21,4 @@ All twelve templates are published on [Ringee.io](https://www.ringee.io/integrat
 
 Start with appointment confirmation or read the [distribution bundle](../../docs/distribution/README.md), [QA report](../../docs/distribution/qa-report.md) and [compatibility matrix](../../docs/distribution/technical-compatibility-matrix.md). Install Ringee from the verified Cloud editor integration, or Settings → Community nodes on self-hosted n8n. Keep client credentials isolated and configure every resource before activation.
 
-Do not enable a billable workflow until the destination, permission evidence, calling hours and controlled test have been approved. A template is not a guarantee of legal compliance. No official-library link exists yet.
+Do not enable a billable workflow until the destination, permission evidence, calling hours and controlled test have been approved. A template is not a guarantee of legal compliance. Use official-library links only when actual approval and publication are recorded.

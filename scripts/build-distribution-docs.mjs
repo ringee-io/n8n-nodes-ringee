@@ -39,9 +39,31 @@ const mergeRecorded = (recorded, generated) => {
 		return generated;
 	}
 	if (generated && typeof generated === 'object' && !Array.isArray(generated)) {
+		if (
+			recorded?.portalPreparation?.draftReference === '24211' &&
+			recorded.workflowSha256 === generated.workflowSha256
+		)
+			return recorded;
 		const result = { ...(recorded && typeof recorded === 'object' ? recorded : {}) };
 		for (const [key, value] of Object.entries(generated))
 			result[key] = mergeRecorded(result[key], value);
+		if (
+			typeof recorded?.workflowSha256 === 'string' &&
+			typeof generated.workflowSha256 === 'string' &&
+			recorded.workflowSha256 !== generated.workflowSha256
+		) {
+			const { sourceAcceptanceHistory = [], ...previousSource } = recorded;
+			result.sourceAcceptanceHistory = [
+				...sourceAcceptanceHistory.filter(
+					(entry) => entry.workflowSha256 !== previousSource.workflowSha256,
+				),
+				previousSource,
+			];
+			result.readyForLaterSubmission = false;
+			result.requiresFreshAcceptance = true;
+			result.currentSubmissionState =
+				'Changed source; fresh acceptance required. Official n8n submission remains held.';
+		}
 		return result;
 	}
 	return generated;
@@ -137,7 +159,7 @@ write(
 
 write(
 	'technical-compatibility-matrix.md',
-	`# Technical compatibility matrix\n\nValidated locally on **n8n 2.49.7**, Node.js **24.21.0**, with the actual published **n8n-nodes-ringee 0.1.2**. This is a tested baseline, not a claim about every n8n version or the current Cloud runtime. Ringee is verified and installable on Cloud; actual Cloud execution is pending.\n\nPublished package evidence: [npm](https://www.npmjs.com/package/n8n-nodes-ringee), [registry tarball](https://registry.npmjs.org/n8n-nodes-ringee/-/n8n-nodes-ringee-0.1.2.tgz), gitHead \`8df3f2e61c917d528ea5f17019574d34f00101da\`. Registry integrity: \`sha512-asQMWfvEXpU98HidngbG4uXX6CjlG6hFRmaBZnVjP4PPevFOVWuUx65dm3HGNFXmbCX2WDv7K+sPx90TJ8H+0A==\`. No new package release is required.\n\n## Per-template integration coverage\n\n${table(
+	`# Technical compatibility matrix\n\nValidated locally on **n8n 2.49.7**, Node.js **24.21.0**, with the actual published **n8n-nodes-ringee 0.1.2**. This is a tested baseline, not a claim about every n8n version or the current Cloud runtime. Ringee is verified and installable on Cloud. Historical Cloud imports and read/result-mapping acceptance are tied to their recorded source hashes; changed exports need fresh acceptance.\n\nPublished package evidence: [npm](https://www.npmjs.com/package/n8n-nodes-ringee), [registry tarball](https://registry.npmjs.org/n8n-nodes-ringee/-/n8n-nodes-ringee-0.1.2.tgz), gitHead \`8df3f2e61c917d528ea5f17019574d34f00101da\`. Registry integrity: \`sha512-asQMWfvEXpU98HidngbG4uXX6CjlG6hFRmaBZnVjP4PPevFOVWuUx65dm3HGNFXmbCX2WDv7K+sPx90TJ8H+0A==\`. No new package release is required.\n\n## Per-template integration coverage\n\n${table(
 		['Candidate', 'Native services', 'Ringee operations/events', 'Actual service acceptance'],
 		templates.map((t) => [
 			link(t),
@@ -145,7 +167,7 @@ write(
 			t.ringeeFeatures.join('; '),
 			'Pending; service nodes replaced by fixtures in local execution',
 		]),
-	)}\n## Supported output and important limits\n\n| Area | Implementation / limit |\n| --- | --- |\n| Public contract | Operations in [API capability matrix](../api-capability-matrix.md). No Ringee source imports or private endpoints in exported workflows. |\n| Production verification | Unauthenticated current capabilities read returned 401. Current authenticated production capability/resource checks remain pending a demo credential. Source inspection and historical checks are not substituted for a fresh production execution. |\n| Package versus local source | Local checkout includes unpublished qualification-management changes. Templates use only published 0.1.2 operations and events. |\n| Call result | status, outcome, summary, sentiment and extracted_data; call detail also exposes available transcription/recording and timestamps. Analysis can lag completion. |\n| Qualification | Canonical booking outcomes route to sales_ready, callback outcomes to follow_up; unknown or missing analysis requires review. No invented score or unsupported agent-management operation. |\n| Scheduling | Select and configure the booking agent and calendar inside Ringee. The inspected result serializer does not emit the appointment object mentioned in a type declaration. Use real meeting.created fields and optional externalEventId. Never create a second calendar event from an outcome. |\n| Missed calls | call.missed does not guarantee direction in the event. Call Get proves inbound direction before authorization. Only recent human missed calls can pass. |\n| AI Agent tool | Native AI Agent, native OpenAI model node and generated RingeeTool. Fixed approved target/agent/key; model cannot choose billable parameters. Self-hosted community AI tools must be enabled. Live model/provider acceptance is pending; local model fixture proved tool wiring. |\n| Idempotency | Stable client/source call key plus Ringee server idempotency. No automatic retry after an ambiguous Start Call failure. Do not change source IDs to force a retry. |\n| Queues | Queued calls are withdrawn promptly and reconciled with bounded reads. Cancellation racing with dialing produces a read/review path, never a replacement call. |\n| Calling hours | Recipient IANA timezone; explicit days and same-day hours checked at intake and immediately before the billable tool. Queued dialing can race cancellation; Ringee remains responsible for server-side queue behavior. |\n| Concurrency and spend | Serial within one execution, default one / hard cap five calls and pacing. Concurrent executions rely on Ringee financial, concurrency and provider-CPS gates. No workflow-global mutex or hard currency budget API is claimed. |\n| Suppression | Source must explicitly attest consent, authorization and a current authoritative suppression check. Ringee also enforces its DNC protections. No public DNC query operation is available. |\n| Delivery | Ringee Trigger verifies raw-body HMAC and freshness. Trigger cache and native Remove Duplicates history are bounded; Slack delivery is best effort. Stable contact, result and task upserts reduce repeated writes. |\n| Phone normalization | International + or 00 input only; normalized E.164 length/shape. Local numbers are held rather than guessed. Valid formatting does not prove ownership, reachability or permission. |\n| CRM | Native HubSpot contact reads and email-based upserts with documented custom text properties. Missing email skips that write. Follow-up task queues are Sheets, not native CRM engagement creation. |\n| Data | Fictional examples, inactive exports, no credential refs or pinned data. Actual conversations can contain personal data; choose private destinations and appropriate access/retention. |\n| Other nodes | Built-in n8n integrations plus verified Ringee only. No extra community-node dependency. |\n\n## Native node versions in the exports\n\n${table(
+	)}\n## Supported output and important limits\n\n| Area | Implementation / limit |\n| --- | --- |\n| Public contract | Operations in [API capability matrix](../api-capability-matrix.md). No Ringee source imports or private endpoints in exported workflows. |\n| Production verification | Unauthenticated current capabilities read returned 401. Historical native production credential/capabilities, resource selectors and seven read operations passed in Cloud on 3 December; see live-acceptance.json. Fresh authenticated checks for these candidates remain pending. |\n| Package versus local source | Qualification management is isolated in a separate release candidate. These templates use only published 0.1.2 operations and events. |\n| Call result | status, outcome, summary, sentiment and extracted_data; call detail also exposes available transcription/recording and timestamps. Analysis can lag completion. |\n| Qualification | Canonical booking outcomes route to sales_ready, callback outcomes to follow_up; unknown or missing analysis requires review. No invented score or unsupported agent-management operation. |\n| Scheduling | Select and configure the booking agent and calendar inside Ringee. The inspected result serializer does not emit the appointment object mentioned in a type declaration. Use real meeting.created fields and optional externalEventId. Never create a second calendar event from an outcome. |\n| Missed calls | call.missed does not guarantee direction in the event. Call Get proves inbound direction before authorization. Only recent human missed calls can pass. |\n| AI Agent tool | Native AI Agent, native OpenAI model node and generated RingeeTool. Fixed approved target/agent/key; model cannot choose billable parameters. Self-hosted community AI tools must be enabled. Live model/provider acceptance is pending; local model fixture proved tool wiring. |\n| Idempotency | Stable client/source call key plus Ringee server idempotency. No automatic retry after an ambiguous Start Call failure. Do not change source IDs to force a retry. |\n| Queues | Revised calling candidates require idempotentCalls=true and queuedCalls=false from the read-only HTTPS capabilities request before paid work. Queue-capable/unknown APIs are held until a public dispatch deadline is available. Unexpected queued acceptance still enters bounded cancellation/status reconciliation. The unchanged #24211 export retains its original behavior. |\n| Calling hours | Recipient IANA timezone; explicit days and same-day hours checked at intake and immediately before the billable tool. Cancellation cannot guarantee a queued dispatch deadline. Calling candidates therefore refuse a queue-capable API; the held #24211 source is unchanged. |\n| Concurrency and spend | Serial within one execution, default one / hard cap five calls and pacing. Concurrent executions rely on Ringee financial, concurrency and provider-CPS gates. No workflow-global mutex or hard currency budget API is claimed. |\n| Suppression | Source must explicitly attest consent, authorization and a current authoritative suppression check. Ringee also enforces its DNC protections. No public DNC query operation is available. |\n| Delivery | Ringee Trigger verifies raw-body HMAC and freshness. Trigger cache and delivery history are bounded; Slack is marked only after a successful post and remains best effort. Stable contact, result and task upserts reduce repeated writes. |\n| Phone normalization | International + or 00 input only; normalized E.164 length/shape. Local numbers are held rather than guessed. Valid formatting does not prove ownership, reachability or permission. |\n| CRM | Follow-up updates the original HubSpot contact ID; other contact upserts use validated email. Last-call snapshots still need an authoritative serialized/conditional writer across concurrent executions. Sheets task inserts use RAW values and preserve staff-owned fields but lack atomic uniqueness; no native CRM task creation is claimed. |\n| Data | Fictional examples, inactive exports, no credential refs or pinned data. Actual conversations can contain personal data; choose private destinations and appropriate access/retention. |\n| Other nodes | Built-in n8n integrations plus verified Ringee only. No extra community-node dependency. |\n\n## Native node versions in the exports\n\n${table(
 		['Node type', 'typeVersion'],
 		[
 			...new Map(
@@ -159,7 +181,7 @@ write(
 		]
 			.map((n) => [n.type, n.typeVersion])
 			.sort((a, b) => a[0].localeCompare(b[0])),
-	)}\nThe node definitions from the real running n8n instance validated all twelve exports. Its downloaded native-node catalog is retained only in disposable QA storage; proprietary node definitions are not copied into this public repository. See [QA](qa-report.md) for exact test scope and reproduction.\n`,
+	)}\nActual n8n 2.49.7 node definitions and the published Ringee 0.1.2 descriptions validated the exports. Its downloaded native-node catalog is retained only in disposable QA storage; proprietary node definitions are not copied into this public repository. See [QA](qa-report.md) for exact test scope and reproduction.\n`,
 );
 
 const metadata = templates.map((t) => ({
@@ -185,7 +207,7 @@ const metadata = templates.map((t) => ({
 	officialUrl: t.commercial.officialUrl,
 }));
 json('submission-metadata.json', {
-	preparedOn: '2026-12-03',
+	preparedOn: '2026-12-04',
 	submissionAuthorized: false,
 	templates: metadata,
 });
@@ -211,7 +233,7 @@ const seoDescriptions = seoPairs.map((m) => m[2]);
 if (seoTitles.length !== 12 || seoDescriptions.length !== 12)
 	throw new Error('Website SEO parsing mismatch');
 json('seo-metadata.json', {
-	preparedOn: '2026-12-03',
+	preparedOn: '2026-12-04',
 	publicationStatus: allPublished
 		? 'Published on Ringee.io and GitHub; official n8n submissions held'
 		: 'Planned',
@@ -301,21 +323,24 @@ if (!existsSync(trackerPath))
 		})),
 	});
 const tracker = JSON.parse(readFileSync(trackerPath, 'utf8'));
-write(
-	'publication-tracker.md',
-	`# Publication tracker\n\nUpdated ${tracker.updatedOn}. Validated = local/mock scope only. All unknown dates, official URLs and conversion measurements are null in the [JSON tracker](publication-tracker.json). ${publicationSummary}\n\n${table(
-		['Priority', 'Template', 'Implementation', 'QA', 'Ringee', 'GitHub', 'n8n'],
-		tracker.templates.map((t) => [
-			t.commercialPriority,
-			`[${t.name}](../../workflows/commercial/${t.slug}/README.md)`,
-			t.implementationStatus,
-			t.qaStatus + ' (local/mock)',
-			t.ringeeWebsiteStatus,
-			t.githubStatus,
-			t.n8nSubmissionStatus,
-		]),
-	)}\n## State transitions\n\nUse the exact statuses recorded in the JSON schema. Implementation and QA are separate from each publication channel. After connected acceptance, use Ready to publish for the web/repository release and Ready to submit for an owner-approved portal candidate. Record Submitted to n8n from a real submission response, Approved from an actual approval and Published in the official library only with a working official page. Keep dates, reviewer requests and URLs independently.\n\nDo not modify or resubmit #24211 while n8n investigates its external catalog issue. Review [blockers](remaining-blockers.md) and [submission requirements](official-n8n-submission-requirements.md).\n`,
-);
+// The maintained tracker includes publication URLs and incident history, not just catalog data.
+// Keep it intact; only bootstrap a summary when no maintained document exists.
+if (!existsSync(join(out, 'publication-tracker.md')))
+	write(
+		'publication-tracker.md',
+		`# Publication tracker\n\nUpdated ${tracker.updatedOn}. Validated = local/mock scope only. All unknown dates, official URLs and conversion measurements are null in the [JSON tracker](publication-tracker.json). ${publicationSummary}\n\n${table(
+			['Priority', 'Template', 'Implementation', 'QA', 'Ringee', 'GitHub', 'n8n'],
+			tracker.templates.map((t) => [
+				t.commercialPriority,
+				`[${t.name}](../../workflows/commercial/${t.slug}/README.md)`,
+				t.implementationStatus,
+				t.qaStatus + ' (local/mock)',
+				t.ringeeWebsiteStatus,
+				t.githubStatus,
+				t.n8nSubmissionStatus,
+			]),
+		)}\n## State transitions\n\nUse the exact statuses recorded in the JSON schema. Implementation and QA are separate from each publication channel. After connected acceptance, use Ready to publish for the web/repository release and Ready to submit for an owner-approved portal candidate. Record Submitted to n8n from a real submission response, Approved from an actual approval and Published in the official library only with a working official page. Keep dates, reviewer requests and URLs independently.\n\nDo not modify or resubmit #24211 while n8n investigates its external catalog issue. Review [blockers](remaining-blockers.md) and [submission requirements](official-n8n-submission-requirements.md).\n`,
+	);
 
 writeFileSync(
 	join(root, 'workflows/commercial/README.md'),

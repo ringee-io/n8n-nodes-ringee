@@ -388,6 +388,13 @@
 		"leadQualificationTests": 566,
 		"runtimeContractUnchanged": true,
 		"packageFileCount": 84,
+		"nativeExtendedScenarios": 90,
+		"nativeReadFailureScenarios": 12,
+		"nativeAdditionalSafetyChecks": 9,
+		"nativeFixtureScope": "Disposable n8n 2.49.7 with installed published Ringee 0.1.2. Ringee/model loopback mocks; Google/HubSpot/Slack fixtures; accelerated waits. No production acceptance is inferred.",
+		"distributionPreservesPublicationHistory": true,
+		"changedWorkflowHashInvalidatesReadiness": true,
+		"privateVideoSourceFilesPreservedAndHashChecked": 67,
 		"excludedBuildArtifacts": [
 			"dist/docs/**",
 			"dist/workflows/**",

@@ -6,3 +6,6 @@ package-lock.json
 workflows
 docs/workflow-templates.md
 .agents
+.local
+docs/n8n-marketing-demo
+docs/n8n-verification-demo

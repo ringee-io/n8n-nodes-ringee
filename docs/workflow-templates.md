@@ -638,7 +638,7 @@ Let an internal AI assistant use native Ringee tools for a single pre-approved p
 - **Business use case:** Let an internal AI assistant use native Ringee tools for a single pre-approved phone call and retrieve its result.
 - **Who it is for:** AI automation agencies, agent developers and internal operations teams.
 - **Needs:** Ringee, Authenticated webhook, n8n AI Agent, OpenAI-compatible chat model, Google Sheets, Slack
-- **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call (native AI Tool); Contact: Get Many (native AI Tool); AI Voice Agent: Get Many (native AI Tool); Phone Number: Get Many (native AI Tool); AI Voice Agent: Get Call Result (native AI Tool); AI Voice Agent: Get Many Calls; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
+- **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call (native AI Tool); Contact: Get Many (native AI Tool); AI Voice Agent: Get Many (native AI Tool); Phone Number: Get Many (native AI Tool); AI Voice Agent: Get Many Calls; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Sheets OAuth2, Slack OAuth2, n8n HTTP Header Auth for the intake webhook, Chat-model API credential
 - **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 

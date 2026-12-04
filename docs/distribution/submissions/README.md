@@ -1,6 +1,6 @@
 # Submission descriptions
 
-Original review copy for all twelve candidates. The observed portal generates title/description from uploaded JSON; use these documents to review and correct that metadata through any supported visible fields. The first template was submitted as #24211 and is now blocked by an external n8n catalog issue under investigation. The remaining eleven are prepared locally; all official submissions are held. Do not modify or resubmit #24211. Descriptions include installation, prerequisites, configuration, fictional input, output, limitations, troubleshooting and a restrained setup CTA.
+Original review copy for all twelve candidates. The observed portal generates title/description from uploaded JSON; use these documents to review and correct that metadata through any supported visible fields. Submission #24211 remains unchanged and held by the external catalog issue; remaining descriptions are preparation material, not official approval. Descriptions include installation, prerequisites, configuration, fictional input, output, limitations, troubleshooting and a restrained setup CTA.
 
 | Priority | Description                                                                                                     | Importable export                                                                             |
 | -------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
