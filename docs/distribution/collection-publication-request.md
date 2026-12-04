@@ -1,3 +1,5 @@
+> **Completed 4 December 2026:** the owner merged PR #8 and PR #189. The existing production deployment is Ready on https://www.ringee.io, and all twelve public pages/downloads passed final verification. See the [tracker](publication-tracker.md) and [production evidence](collection-publication-evidence.json). The original request below is retained as release history; no authorization remains pending for these completed actions. Official n8n submissions stay held.
+
 # Commercial collection publication request
 
 Prepared **4 December 2026**. Scope: publish the remaining **eleven** commercial templates on Ringee.io and GitHub main, bringing the public collection to twelve. The first appointment template remains unchanged.

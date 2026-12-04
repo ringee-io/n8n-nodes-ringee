@@ -1,6 +1,6 @@
 {
 	"preparedOn": "2026-12-04",
-	"scope": "Remaining eleven commercial templates prepared for Ringee.io/GitHub publication with retained exact workflow hashes and live integration limits disclosed. First template already published; #24211 held unchanged for external n8n catalog investigation. Merge/deploy authorization pending.",
+	"scope": "All twelve commercial templates publicly published on www.ringee.io and GitHub main. Final anonymous production checks and byte integrity recorded; official n8n submissions held. Runtime and workflow exports unchanged.",
 	"files": [
 		{
 			"path": "CHANGELOG.md",
@@ -8,11 +8,11 @@
 		},
 		{
 			"path": "README.md",
-			"sha256": "53b176f7b4255d14ff06453880701a9bcd1327a50cc3115ee0e1ac1ccab8ef08"
+			"sha256": "52c8755ebae68ab0a02e5425e23928269e6b85ced9ddc1b105cf3baf80cdbae2"
 		},
 		{
 			"path": "docs/distribution/README.md",
-			"sha256": "9d48ea42afbed9a7587d1ff0ba0281938d106ed397de6850d37a16fc969488c5"
+			"sha256": "de9ec99abc5f6b69545680543cd0aab20975c46ef681625cb88d84d55e0ebc49"
 		},
 		{
 			"path": "docs/distribution/appointment-publication-request.md",
@@ -27,8 +27,12 @@
 			"sha256": "b1d987d9c7b675d7b8dda11542870c3563f8cf130d285af3fb4f33ab01237435"
 		},
 		{
+			"path": "docs/distribution/collection-publication-evidence.json",
+			"sha256": "fc0636d5e3e4ae69d5375d258f6beb0f2558f0eed7eb541856741eb3d7190e27"
+		},
+		{
 			"path": "docs/distribution/collection-publication-request.md",
-			"sha256": "df2b8ea898db60533a07673d6203725f8e7a3f6d1c9a3f010272e93ff252a350"
+			"sha256": "1efab279e08384d3aa3f028b66ad5fb508a6a4dccff5958100910c53a694c7c4"
 		},
 		{
 			"path": "docs/distribution/commercial-priority-matrix.md",
@@ -56,11 +60,11 @@
 		},
 		{
 			"path": "docs/distribution/publication-tracker.json",
-			"sha256": "c5195000cf97eca5dc5f01bf14e2c2aebb1d5c0b3769d7e3e31083a4bb7230bb"
+			"sha256": "fdeed2f438e009bcf9425790e14e83be514d05326a197f490ebd0f9fa7ff4653"
 		},
 		{
 			"path": "docs/distribution/publication-tracker.md",
-			"sha256": "79a90417cdf5e56d1a5926f3d7293d9f2239cac2816ff960c7135be607ecf922"
+			"sha256": "c2736f178c960aa3aac6d6a998de253539854896d6ae92b09adf49abe338af56"
 		},
 		{
 			"path": "docs/distribution/qa-evidence.json",
@@ -72,7 +76,7 @@
 		},
 		{
 			"path": "docs/distribution/remaining-blockers.md",
-			"sha256": "395d598af848305418c9ce0042459e677322f4cf46c017f5a2569b132d8fe392"
+			"sha256": "83a835c3f15f0f541a53ccee6c10721b9387b9eb84d50afe47ff81131141084b"
 		},
 		{
 			"path": "docs/distribution/seo-metadata.json",
@@ -304,7 +308,7 @@
 		},
 		{
 			"path": "docs/workflow-templates.md",
-			"sha256": "f4cbdacb976410e345333462f08471afb9988aad7aa440e480b0339a66feafa1"
+			"sha256": "f55b3cca0a51e907564a1be2351db082453063be1df5803fe625bfd1056ea5aa"
 		},
 		{
 			"path": "scripts/commercial/website-components.tsx.txt",
@@ -316,11 +320,11 @@
 		},
 		{
 			"path": "workflows/README.md",
-			"sha256": "6afcffcce6e63aa68a442dffa35d7c0284dae300b19abe2402f29f71241f7849"
+			"sha256": "377796f58acea7ffa9912b3e9ebbde1b736578c8b89c24cd2d6cb5ff9a333311"
 		},
 		{
 			"path": "workflows/catalog.json",
-			"sha256": "611aab4a08aa2cfbc39909c33a522c1c36d6f67b325ffaa4729b830d7aca23a0"
+			"sha256": "2e235e2df1a33aeaa2b976db7b526aae8b81dacc5d5dff52a0b736f91046700d"
 		},
 		{
 			"path": "workflows/commercial/01-appointment-confirmation/README.md",
@@ -516,7 +520,7 @@
 		},
 		{
 			"path": "workflows/commercial/README.md",
-			"sha256": "02f80e3af29c7ea88e4d82f44c04e235e83d06975dfa12830811e0963299ceaa"
+			"sha256": "8f8adb2ce113052acb3b419ea602cb9a63cfca1303d16f52eeacf5e3cdf9bdf8"
 		}
 	]
 }

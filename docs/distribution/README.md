@@ -1,6 +1,6 @@
 # Ringee commercial workflow distribution
 
-Updated **4 December 2026**. The first appointment template is live on Ringee.io and GitHub main. The remaining eleven are prepared for the same publication process: scoped repository PRs, passing CI, final owner merge/deployment authorization, then production verification.
+Updated **4 December 2026**. **All twelve commercial templates are live on https://www.ringee.io and public GitHub main.** Both publication PRs were merged by the owner; the existing production deployment is Ready. Anonymous production page/download checks, exact JSON hashes, metadata, links and signup CTAs passed. See the [completed publication tracker](publication-tracker.md) and [production evidence](collection-publication-evidence.json).
 
 n8n support confirmed that **v0.1.2 is correctly listed as verified** and internally escalated the catalog rejection of **#24211**. Support said: "There's nothing you need to change for now, and we'll follow up here." That submission stays unchanged. All official n8n submissions remain held; Ringee.io and GitHub distribution proceed independently.
 
@@ -25,4 +25,4 @@ Local mocked services and inactive imports do not prove complete live connected-
 
 The release contains marketing pages, exact JSON downloads, diagrams, guides, catalog metadata and publication records. It uses native Ringee nodes from published **0.1.2**. It changes no community-node runtime, npm version, production API or #24211 submission. All exports remain inactive, credential-free and unchanged from their validated hashes. Merge the GitHub collection before deploying the website so its guide and review links resolve on main.
 
-`workflows/catalog.json` remains the metadata source. `npm run docs:templates` updates catalog documentation. Website preparation uses `node scripts/prepare-commercial-website.mjs /path/to/ringee --eligible-only` and the overlay hash/patch helper. Do not regenerate workflow JSON or overwrite publication history to perform this release. Final merge and deployment remain pending owner authorization.
+`workflows/catalog.json` remains the metadata source. `npm run docs:templates` updates catalog documentation. Website preparation uses `node scripts/prepare-commercial-website.mjs /path/to/ringee --eligible-only` and the overlay hash/patch helper. Do not regenerate workflow JSON or overwrite publication history to perform this release. The owner completed both merges and production is verified; official n8n submissions remain held.

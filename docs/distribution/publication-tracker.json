@@ -65,7 +65,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Leave #24211 unchanged and await n8n support follow-up. Continue independent Ringee.io/GitHub distribution for the remaining eleven.",
+			"nextAction": "Leave #24211 unchanged and await n8n support follow-up. Do not modify or resubmit it.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Passed; existing reminder calls and results read using published 0.1.2; confirmed/cannot_attend accepted by original template result nodes",
@@ -76,7 +76,7 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Published on main; PR #9 merged after all required CI passed",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
 			"githubPublicationDate": "2026-12-03",
 			"cloudImportValidated": true,
 			"submissionPreparation": {
@@ -118,14 +118,14 @@
 				"humanReviewSubmitted": true
 			},
 			"ringeePublicationDate": "2026-12-03",
-			"ringeeDeploymentCommit": "b746fef5f05dfcc7fc0cc38ee347fe23a232f492",
-			"ringeeDeploymentUrl": "https://ringee-frontend-mdnuasgis-publica-2fdcd970.vercel.app",
-			"ringeeDeploymentStatus": "Ready; public page and downloads verified HTTP 200",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
 			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/01-appointment-confirmation/workflow.json",
 			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/01-appointment-confirmation",
 			"githubMergeCommit": "69db30fd5506a1e6eef0e9775fbcc242c1bd723d",
 			"submissionConfirmationObservedAt": "2026-12-03T21:10:37.700699+00:00",
-			"publicationEvidence": "docs/distribution/publication-evidence.json",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
 			"officialLibraryBlocker": {
 				"provider": "n8n",
 				"issue": "Submission catalog rejected the native Ringee node although v0.1.2 is correctly verified/listed",
@@ -141,7 +141,10 @@
 				"officialSubmissionsOnHold": true,
 				"websiteAndGithubPublicationBlocked": false,
 				"nextAction": "Await n8n follow-up. Do not modify or resubmit #24211; keep all official submissions on hold."
-			}
+			},
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publishedWorkflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+			"activationReviewRequired": true
 		},
 		{
 			"slug": "02-lead-qualification",
@@ -152,7 +155,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -161,8 +164,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/02-lead-qualification/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/02-lead-qualification/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
 			"plannedGithubPath": "workflows/commercial/02-lead-qualification/workflow.json",
 			"metrics": {
@@ -172,7 +175,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -183,8 +186,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -201,16 +204,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/02-lead-qualification/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/02-lead-qualification/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/02-lead-qualification",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "03-instant-inbound-leads",
@@ -221,7 +235,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -230,8 +244,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/03-instant-inbound-leads/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/03-instant-inbound-leads/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
 			"plannedGithubPath": "workflows/commercial/03-instant-inbound-leads/workflow.json",
 			"metrics": {
@@ -241,7 +255,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -252,8 +266,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -270,16 +284,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/03-instant-inbound-leads/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/03-instant-inbound-leads/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/03-instant-inbound-leads",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "04-missed-call-recovery",
@@ -290,7 +315,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -299,8 +324,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/04-missed-call-recovery/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/04-missed-call-recovery/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
 			"plannedGithubPath": "workflows/commercial/04-missed-call-recovery/workflow.json",
 			"metrics": {
@@ -310,7 +335,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -321,8 +346,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -339,16 +364,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/04-missed-call-recovery/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/04-missed-call-recovery/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/04-missed-call-recovery",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "05-ai-agent-phone-tool",
@@ -359,7 +395,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -368,8 +404,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
 			"plannedGithubPath": "workflows/commercial/05-ai-agent-phone-tool/workflow.json",
 			"metrics": {
@@ -379,7 +415,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -390,8 +426,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -408,16 +444,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/05-ai-agent-phone-tool",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "06-crm-sales-follow-up",
@@ -428,7 +475,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -437,8 +484,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/06-crm-sales-follow-up/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/06-crm-sales-follow-up/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
 			"plannedGithubPath": "workflows/commercial/06-crm-sales-follow-up/workflow.json",
 			"metrics": {
@@ -448,7 +495,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -459,8 +506,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -477,16 +524,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/06-crm-sales-follow-up/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/06-crm-sales-follow-up/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/06-crm-sales-follow-up",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "07-call-summary-to-crm",
@@ -497,7 +555,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -506,8 +564,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/07-call-summary-to-crm/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/07-call-summary-to-crm/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
 			"plannedGithubPath": "workflows/commercial/07-call-summary-to-crm/workflow.json",
 			"metrics": {
@@ -517,7 +575,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -528,8 +586,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -546,16 +604,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/07-call-summary-to-crm/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/07-call-summary-to-crm/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/07-call-summary-to-crm",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "08-ai-receptionist-handoff",
@@ -566,7 +635,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -575,8 +644,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
 			"plannedGithubPath": "workflows/commercial/08-ai-receptionist-handoff/workflow.json",
 			"metrics": {
@@ -586,7 +655,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -597,8 +666,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -615,16 +684,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/08-ai-receptionist-handoff",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "09-ai-appointment-booking",
@@ -635,7 +715,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -644,8 +724,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/09-ai-appointment-booking/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/09-ai-appointment-booking/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
 			"plannedGithubPath": "workflows/commercial/09-ai-appointment-booking/workflow.json",
 			"metrics": {
@@ -655,7 +735,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -666,8 +746,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -684,16 +764,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/09-ai-appointment-booking/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/09-ai-appointment-booking/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/09-ai-appointment-booking",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "10-authorized-payment-reminders",
@@ -704,7 +795,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -713,8 +804,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/10-authorized-payment-reminders/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/10-authorized-payment-reminders/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
 			"plannedGithubPath": "workflows/commercial/10-authorized-payment-reminders/workflow.json",
 			"metrics": {
@@ -724,7 +815,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -735,8 +826,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -753,16 +844,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/10-authorized-payment-reminders/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/10-authorized-payment-reminders/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/10-authorized-payment-reminders",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "11-controlled-sheet-calling",
@@ -773,7 +875,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -782,8 +884,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/11-controlled-sheet-calling/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/11-controlled-sheet-calling/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
 			"plannedGithubPath": "workflows/commercial/11-controlled-sheet-calling/workflow.json",
 			"metrics": {
@@ -793,7 +895,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -804,8 +906,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -822,16 +924,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/11-controlled-sheet-calling/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/11-controlled-sheet-calling/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/11-controlled-sheet-calling",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		},
 		{
 			"slug": "12-sales-call-performance-report",
@@ -842,7 +955,7 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Ready to publish",
+			"ringeeWebsiteStatus": "Published on Ringee",
 			"githubStatus": "Published on GitHub",
 			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
@@ -851,8 +964,8 @@
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
-			"ringeePublishedUrl": null,
-			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/12-sales-call-performance-report/workflow.json",
+			"ringeePublishedUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
+			"githubPublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/12-sales-call-performance-report/workflow.json",
 			"plannedRingeeUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
 			"plannedGithubPath": "workflows/commercial/12-sales-call-performance-report/workflow.json",
 			"metrics": {
@@ -862,7 +975,7 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
+			"nextAction": "Keep official n8n submissions held for the external catalog investigation. Resolve remaining review findings and validate connected services before relying on an activated workflow.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
@@ -873,8 +986,8 @@
 			},
 			"releaseEligible": true,
 			"releaseBlockers": [],
-			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
-			"githubPublicationDate": "2026-12-03",
+			"githubPublicationStage": "Published on main; exact JSON and all guide/example/diagram files anonymously verified",
+			"githubPublicationDate": "2026-12-04",
 			"cloudImportValidated": true,
 			"publicationReadiness": {
 				"reviewed": true,
@@ -891,16 +1004,27 @@
 				"submissionAttempted": false
 			},
 			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/12-sales-call-performance-report/workflow.json",
-			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"officialSubmissionHold": "Prepared; submission held until n8n resolves its external catalog incident and the owner authorizes the next submission",
 			"publicationActions": {
 				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
-				"nodeMerged": false,
-				"websiteMerged": false,
-				"productionDeployed": false,
+				"authorizationState": "Owner merged both PRs; existing production deployment verified",
+				"nodeMerged": true,
+				"websiteMerged": true,
+				"productionDeployed": true,
 				"humanReviewSubmitted": false
-			}
+			},
+			"githubCandidatePublishedUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/12-sales-call-performance-report/workflow.json",
+			"githubRepositoryUrl": "https://github.com/ringee-io/n8n-nodes-ringee/tree/main/workflows/commercial/12-sales-call-performance-report",
+			"ringeeDeploymentCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"ringeeDeploymentUrl": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"ringeeDeploymentStatus": "Ready; https://www.ringee.io public page and exact downloads verified",
+			"publicationVerifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+			"publicationEvidence": "docs/distribution/collection-publication-evidence.json",
+			"publishedWorkflowSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+			"activationReviewRequired": true,
+			"ringeePublicationDate": "2026-12-04",
+			"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
 		}
 	],
 	"acceptanceEnvironment": {
@@ -918,16 +1042,17 @@
 		"allTwelveCloudImports": "Passed and read back; no activation or commercial executions"
 	},
 	"activeAcceptanceScope": {
-		"scope": "Prepare remaining eleven commercial templates for Ringee.io and GitHub using existing evidence",
-		"ownerInstruction": "Reuse completed tests, runtime scenarios, Cloud imports and website implementation. Disclose untested integrations. Prepare PRs and pass CI; request final merge/deploy authorization. Hold official submissions and leave #24211 unchanged.",
-		"recordedOn": "2026-12-04"
+		"scope": "Final publication verification on https://www.ringee.io and public GitHub main",
+		"recordedOn": "2026-12-04",
+		"ownerInstruction": "Confirm public pages/downloads/metadata/CTAs and update the tracker. No previous test reruns, integration changes, npm release or official n8n submissions."
 	},
 	"publicationAuthorization": {
 		"commitAndPush": "Authorized for preparing the commercial collection pull requests",
-		"productionDeployment": false,
+		"productionDeployment": true,
 		"officialN8nSubmission": false,
 		"billableCalls": false,
-		"merge": false
+		"merge": true,
+		"completionBasis": "Owner completed PR merges; existing production deployment and public destinations verified read-only"
 	},
 	"firstTemplatePublicationAuthorization": {
 		"authorizedByOwner": true,
@@ -955,7 +1080,7 @@
 		"nextAction": "Await n8n follow-up. Do not modify or resubmit #24211; keep all official submissions on hold."
 	},
 	"collectionPublication": {
-		"stage": "Prepared for final review; merge/deploy require green PR checks and owner authorization",
+		"stage": "Published on Ringee.io and public GitHub main",
 		"templates": [
 			"01-appointment-confirmation",
 			"02-lead-qualification",
@@ -991,13 +1116,59 @@
 		},
 		"nodeRuntimeChanged": false,
 		"workflowJsonChanged": false,
-		"mergeDeployAuthorized": false,
+		"mergeDeployAuthorized": true,
 		"officialSubmissionsHeld": true,
 		"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
 		"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
-		"finalAuthorizationRequest": "docs/distribution/collection-publication-request.md",
-		"requiredCi": "Use current exact-head checks on PR #8 and website PR #189; all required checks must pass before merge",
+		"finalAuthorizationRequest": "Completed by owner; no merge or deployment authorization remains for this published collection",
+		"requiredCi": "Passed on both publication PR heads and their merge revisions; no test reruns initiated for final verification",
 		"websiteHead": "968f552ea4b088380e0f4bb42bdca8b2199bae1d",
-		"integrityEvidence": "docs/distribution/collection-integrity-evidence.json"
+		"integrityEvidence": "docs/distribution/collection-integrity-evidence.json",
+		"publishedTemplates": 12,
+		"verifiedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+		"nodeMerged": true,
+		"websiteMerged": true,
+		"productionDeployed": true,
+		"completionBasis": "Owner-completed merges and existing automatic production deployment",
+		"nodeMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30",
+		"websiteMergeCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+		"productionHost": "https://www.ringee.io",
+		"productionDeployment": {
+			"state": "success",
+			"id": 8277657648,
+			"url": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+			"commit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"vercelDeploymentId": "dpl_7SLgmwf6YpvFCnQuMi4hNhbE9zHu",
+			"vercelStatus": "Ready",
+			"aliasesVerified": ["https://www.ringee.io", "https://ringee.io"]
+		},
+		"productionEvidence": "docs/distribution/collection-publication-evidence.json",
+		"productionPagesVerified": 12,
+		"productionJsonHashesVerified": 12,
+		"publicGithubTemplateDirectories": 12,
+		"additionalInternalLinksVerified": 77,
+		"signupCtaTargetsVerified": 12,
+		"postMergeCi": {
+			"node": {
+				"state": "success",
+				"commit": "1be176736a20b3e6338c84e8f280636ac2f8fc30",
+				"url": "https://github.com/ringee-io/n8n-nodes-ringee/actions/runs/47273901090"
+			},
+			"website": {
+				"state": "success",
+				"commit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+				"url": "https://github.com/ringee-io/ringee-app/actions/runs/47273688148"
+			},
+			"codeql": "Both website analyses passed",
+			"vercel": "All three deployment checks passed; production frontend Ready and aliases confirmed",
+			"rerunByAgent": false
+		},
+		"codeReview": {
+			"source": "https://github.com/ringee-io/ringee-app/pull/189#pullrequestreview-6183343247",
+			"reviewCompleted": true,
+			"reportedFindings": 62,
+			"remediationIncludedInMergedRevisions": false,
+			"note": "Publication verification does not establish live connected-service acceptance or remediation of the published review findings. No integration or workflow behavior changed during these checks."
+		}
 	}
 }

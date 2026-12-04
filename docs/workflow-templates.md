@@ -477,7 +477,7 @@ Confirm eligible Google Calendar appointments with Ringee AI phone calls and rea
 - **Needs:** Ringee, Google Calendar, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Calendar OAuth2, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Published on Ringee.io and GitHub; n8n #24211 blocked by an external catalog issue under n8n investigation; no edit or resubmission requested; live-validation limits disclosed
+- **Publication:** Published on Ringee.io and GitHub main; n8n #24211 blocked by an external catalog issue under investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -517,7 +517,7 @@ Contact opted-in leads from a shared queue, retain the actual AI result and send
 - **Needs:** Ringee, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -557,7 +557,7 @@ Respond to authorized form or CRM leads during their local calling hours and ret
 - **Needs:** Ringee, Authenticated webhook, HubSpot, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, HubSpot OAuth2, Google Sheets OAuth2, Slack OAuth2, n8n HTTP Header Auth for the intake webhook
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -597,7 +597,7 @@ Recover eligible missed inquiries with one controlled callback per caller and lo
 - **Needs:** Ringee, Ringee Trigger, Google Sheets, Slack
 - **Ringee features:** Ringee Trigger: call.missed; Call: Get; Contact: Get Many; Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -638,7 +638,7 @@ Let an internal AI assistant use native Ringee tools for a single pre-approved p
 - **Needs:** Ringee, Authenticated webhook, n8n AI Agent, OpenAI-compatible chat model, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call (native AI Tool); Contact: Get Many (native AI Tool); AI Voice Agent: Get Many (native AI Tool); Phone Number: Get Many (native AI Tool); AI Voice Agent: Get Call Result (native AI Tool); AI Voice Agent: Get Many Calls; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Sheets OAuth2, Slack OAuth2, n8n HTTP Header Auth for the intake webhook, Chat-model API credential
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -678,7 +678,7 @@ Turn due CRM follow-ups into controlled calls and write actual conversation outc
 - **Needs:** Ringee, Authenticated webhook, HubSpot, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, HubSpot OAuth2, Google Sheets OAuth2, Slack OAuth2, n8n HTTP Header Auth for the intake webhook
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -718,7 +718,7 @@ Keep actual call summaries and outcomes with the HubSpot contact and queue suppo
 - **Needs:** Ringee, Ringee Trigger, HubSpot, Google Sheets, Slack
 - **Ringee features:** Ringee Trigger: call.completed, recording.ready; Call: Get
 - **Credentials:** Ringee API, HubSpot OAuth2, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -755,7 +755,7 @@ Bring completed inbound receptionist conversations into the team inbox and CRM w
 - **Needs:** Ringee, Ringee Trigger, HubSpot, Google Sheets, Slack
 - **Ringee features:** Ringee Trigger: call.completed; Call: Get
 - **Credentials:** Ringee API, HubSpot OAuth2, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -792,7 +792,7 @@ Contact eligible prospects with a Ringee booking agent and synchronize genuine m
 - **Needs:** Ringee, Google Sheets, Ringee Trigger, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result; Ringee Trigger: meeting.created
 - **Credentials:** Ringee API, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -833,7 +833,7 @@ Replace manual customer invoice reminder calls with a restrained, permission-che
 - **Needs:** Ringee, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -873,7 +873,7 @@ Process a small approved contact queue with serial calls, deduplication, local c
 - **Needs:** Ringee, Google Sheets, Slack
 - **Ringee features:** Contact: Create or Update; AI Voice Agent: Start Call; AI Voice Agent: Cancel Call (queued only); AI Voice Agent: Get Call Result
 - **Credentials:** Ringee API, Google Sheets OAuth2, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 
@@ -913,7 +913,7 @@ Give sales managers a consistent call activity report using actual public call r
 - **Needs:** Ringee, Slack
 - **Ringee features:** Call: Get Many
 - **Credentials:** Ringee API, Slack OAuth2
-- **Publication:** Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.
+- **Publication:** Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed
 
 **Prerequisites**
 

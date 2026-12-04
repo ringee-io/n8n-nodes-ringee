@@ -2,7 +2,7 @@
 
 Twelve business workflows using the verified Ringee community node and native n8n services. Each directory contains an inactive importable JSON, a complete guide, fictional example data and an exact SVG node graph. Calls are disabled by default.
 
-The appointment template is live on Ringee.io and GitHub main. Eleven more are prepared for the same publication process after green CI and final owner authorization. All twelve passed local/mock runtime checks and inactive n8n Cloud imports using published Ringee 0.1.2. Untested live service operations are disclosed in each setup guide and the [risk review](../../docs/distribution/template-risks.md). Official n8n submissions are held for the external catalog investigation of #24211. No new calls were placed.
+All twelve templates are published on [Ringee.io](https://www.ringee.io/integrations/n8n#templates) and GitHub main. Public pages, exact JSON/SVG downloads, metadata, links and signup CTAs passed final publication verification. All twelve passed local/mock runtime checks and inactive n8n Cloud imports using published Ringee 0.1.2. Untested live service operations are disclosed in each setup guide and the [risk review](../../docs/distribution/template-risks.md). Official n8n submissions are held for the external catalog investigation of #24211. No new calls were placed.
 
 | Priority | Workflow | Download |
 | --- | --- | --- |

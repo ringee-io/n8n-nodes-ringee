@@ -1,0 +1,630 @@
+{
+	"verifiedAtUtc": "2026-12-04T05:35:49.850182+00:00",
+	"scope": "Anonymous read-only final publication checks on https://www.ringee.io and public GitHub main. No workflow execution, unit/runtime tests, Cloud imports, phone calls or service writes.",
+	"productionHost": "https://www.ringee.io",
+	"productionDeployment": {
+		"state": "success",
+		"id": 8277657648,
+		"url": "https://ringee-frontend-3qbl9dmnu-publica-2fdcd970.vercel.app",
+		"commit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+		"vercelDeploymentId": "dpl_7SLgmwf6YpvFCnQuMi4hNhbE9zHu",
+		"vercelStatus": "Ready",
+		"aliasesVerified": ["https://www.ringee.io", "https://ringee.io"]
+	},
+	"githubMergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30",
+	"githubRepositoryPublic": true,
+	"pages": [
+		{
+			"slug": "01-appointment-confirmation",
+			"title": "Automatically confirm Google Calendar appointments with Ringee AI phone calls",
+			"url": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=01-appointment-confirmation",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/01-appointment-confirmation/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/01-appointment-confirmation/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 4
+		},
+		{
+			"slug": "02-lead-qualification",
+			"title": "Qualify new leads with Ringee AI voice calls and Google Sheets",
+			"url": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "49debdd0d1ce7c0971134860c3f12ce3d5e7cb1f13f694363ec0d6ba9100a336",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=02-lead-qualification",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/02-lead-qualification/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/02-lead-qualification/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "03-instant-inbound-leads",
+			"title": "Call new inbound leads instantly with Ringee AI and HubSpot",
+			"url": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "a286f4a3047b22491d19b7adf1ff15b7282a53b76f848093274a1fd6137aa0f8",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=03-instant-inbound-leads",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/03-instant-inbound-leads/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/03-instant-inbound-leads/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "04-missed-call-recovery",
+			"title": "Recover missed inbound calls with authorized Ringee AI callbacks",
+			"url": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/04-missed-call-recovery.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "226caae22de11567aec9475066333e12f52000b356dcae5c4aa85fff25826426",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=04-missed-call-recovery",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/04-missed-call-recovery/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/04-missed-call-recovery/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "05-ai-agent-phone-tool",
+			"title": "Give your n8n AI Agent an approved Ringee phone call tool",
+			"url": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "c25bdf56b6af7fa179f27510e01e2455bbbb6a872247c9de5d58b72b0d1de446",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=05-ai-agent-phone-tool",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/05-ai-agent-phone-tool/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "06-crm-sales-follow-up",
+			"title": "Automate authorized HubSpot sales follow-up calls with Ringee",
+			"url": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "2d5802c3bb630dfc4de59130c13cc9cdd76a733adb21c6ccdd263dba9b1b5d9f",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=06-crm-sales-follow-up",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/06-crm-sales-follow-up/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/06-crm-sales-follow-up/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "07-call-summary-to-crm",
+			"title": "Summarize Ringee phone calls and update HubSpot automatically",
+			"url": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "cdfd864883fdd8ede1f5006918cf5917d9241f20aeb0d15146ef1c3ff752b601",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=07-call-summary-to-crm",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/07-call-summary-to-crm/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/07-call-summary-to-crm/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "08-ai-receptionist-handoff",
+			"title": "Connect your Ringee AI receptionist to Slack and HubSpot",
+			"url": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "74a7dfb501e4944180e0bda46a600cff3bb6c143a72d27e659743d3d4c470e76",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=08-ai-receptionist-handoff",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/08-ai-receptionist-handoff/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "09-ai-appointment-booking",
+			"title": "Book appointments through Ringee AI calls and sync the booking log",
+			"url": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "0ea4f6a83bdb7b07ee94653a2a0c859ed3365c63607191f9cd8f68809a31c02c",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=09-ai-appointment-booking",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/09-ai-appointment-booking/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/09-ai-appointment-booking/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "10-authorized-payment-reminders",
+			"title": "Send authorized invoice reminder calls with Ringee AI and Google Sheets",
+			"url": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "42b271e788f69f07b9c88021374dd6f8f16a03ce621ba26e50c0dddb78a95685",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=10-authorized-payment-reminders",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/10-authorized-payment-reminders/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/10-authorized-payment-reminders/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "11-controlled-sheet-calling",
+			"title": "Turn Google Sheets contacts into controlled Ringee AI call batches",
+			"url": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "02e6fd58f5eb4025178eedf10a31f5de0080ca07fe7c948462feb21e7dbd4997",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=11-controlled-sheet-calling",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/11-controlled-sheet-calling/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/11-controlled-sheet-calling/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		},
+		{
+			"slug": "12-sales-call-performance-report",
+			"title": "Send daily or weekly Ringee sales call reports to Slack",
+			"url": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
+			"httpStatus": 200,
+			"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/12-sales-call-performance-report.json",
+			"downloadHttpStatus": 200,
+			"workflowSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+			"matchesPublishedGithubAndRetainedValidatedExport": true,
+			"diagramSha256": "4f28db4daa3b74dd67f6939201dd672bb74ad4a5054e62302c5fbe3ae1656a3d",
+			"inactiveCredentialFreeExport": true,
+			"seoMetadata": true,
+			"indexableMetadata": true,
+			"structuredData": true,
+			"signupUrl": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=12-sales-call-performance-report",
+			"signupCampaignParameters": true,
+			"githubGuide": "https://github.com/ringee-io/n8n-nodes-ringee/blob/main/workflows/commercial/12-sales-call-performance-report/README.md",
+			"githubWorkflowUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/12-sales-call-performance-report/workflow.json",
+			"githubArtifactsPublic": true,
+			"relativeGuideLinksVerified": 6
+		}
+	],
+	"collectionStatus": 200,
+	"sitemapStatus": 200,
+	"unknownTemplateStatus": 404,
+	"internalNavigationLinksDiscovered": 114,
+	"remainingInternalLinkChecks": 0,
+	"officialSubmissionsHeld": true,
+	"affectedOfficialSubmission": "24211",
+	"newCalls": 0,
+	"newNpmVersion": false,
+	"nodeRuntimeChanged": false,
+	"internalLinkChecks": [
+		{
+			"url": "https://www.ringee.io",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/about",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/ai-voice-agents",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/ai-voice-agents/ai-sdr",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/ai-voice-agents/outbound-calling",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/alternatives",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/alternatives/aircall",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/apps",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-in",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=01-appointment-confirmation",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=02-lead-qualification",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=03-instant-inbound-leads",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=04-missed-call-recovery",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=05-ai-agent-phone-tool",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=06-crm-sales-follow-up",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=07-call-summary-to-crm",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=08-ai-receptionist-handoff",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=09-ai-appointment-booking",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=10-authorized-payment-reminders",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=11-controlled-sheet-calling",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/auth/sign-up?ref=n8n&integration=n8n&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=12-sales-call-performance-report",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/byoc",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/compare/aircall",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/compare/dapta",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/compare/justcall",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/compare/ringover",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/dialer-sdk",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features/ai-call-automation",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features/call-recording",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features/call-transcription",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features/callbacks",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features/campaigns",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features/meetings",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/features/outbound-calling",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/apollo",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/attio",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/chatgpt",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/claude",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/google-calendar",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/00-quick-start-first-ai-call.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/01-ai-appointment-reminder.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/02-automatic-lead-qualification.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/03-missed-meeting-follow-up.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/04-facebook-lead-ads-ai-call.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/05-hubspot-lead-calling.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/06-automated-missed-call-callback.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/07-ai-receptionist.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/08-gohighlevel-lead-automation.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/09-call-transcripts-to-slack.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/10-ai-agent-that-makes-phone-calls.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/n8n/workflows/alternatives/01-ai-appointment-reminder-http-request.json",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/odoo",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/integrations/prospeo",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/open-source",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/phone-numbers",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/pricing",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/privacy",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/request-demo",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/request-demo?ref=n8n&integration=n8n",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/request-demo?ref=n8n&integration=n8n&interest=agency",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/sales-dialer",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/security",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/self-hosted",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/support",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/terms",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/use-cases",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/use-cases/agencies",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/use-cases/freelancers",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/use-cases/outbound-sales",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/use-cases/recruiters",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/use-cases/sdr-teams",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/use-cases/startups",
+			"httpStatus": 200
+		},
+		{
+			"url": "https://www.ringee.io/wall-of-love",
+			"httpStatus": 200
+		}
+	],
+	"internalLinkChecksPassed": 77,
+	"signupCtaTargetsVerified": 12,
+	"codeReview": {
+		"source": "https://github.com/ringee-io/ringee-app/pull/189#pullrequestreview-6183343247",
+		"reviewCompleted": true,
+		"reportedFindings": 62,
+		"remediationIncludedInMergedRevisions": false,
+		"note": "Publication verification does not establish live connected-service acceptance or remediation of the published review findings. No integration or workflow behavior changed during these checks."
+	},
+	"completedAtUtc": "2026-12-04T05:39:43.903884+00:00",
+	"pullRequests": {
+		"node": {
+			"url": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+			"mergedAt": "2026-12-04T05:26:37Z",
+			"mergeCommit": "1be176736a20b3e6338c84e8f280636ac2f8fc30"
+		},
+		"website": {
+			"url": "https://github.com/ringee-io/ringee-app/pull/189",
+			"mergedAt": "2026-12-04T05:24:54Z",
+			"mergeCommit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec"
+		}
+	},
+	"postMergeCi": {
+		"node": {
+			"state": "success",
+			"commit": "1be176736a20b3e6338c84e8f280636ac2f8fc30",
+			"url": "https://github.com/ringee-io/n8n-nodes-ringee/actions/runs/47273901090"
+		},
+		"website": {
+			"state": "success",
+			"commit": "d8b1e442da7988c2e18caf8265b8acb52d7ba1ec",
+			"url": "https://github.com/ringee-io/ringee-app/actions/runs/47273688148"
+		},
+		"codeql": "Both website analyses passed",
+		"vercel": "All three deployment checks passed; production frontend Ready and aliases confirmed",
+		"rerunByAgent": false
+	},
+	"runtimeUnchangedFromPublishedCommit": "8df3f2e61c917d528ea5f17019574d34f00101da",
+	"packageVersion": "0.1.2",
+	"documentationUpdateScope": "Publication records and documentation only. Reuse completed CI and runtime evidence; do not rerun tests or change workflow exports."
+}

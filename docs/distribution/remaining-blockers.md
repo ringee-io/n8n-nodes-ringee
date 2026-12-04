@@ -1,15 +1,7 @@
-# Remaining publication actions
+# Publication follow-up
 
-Updated **4 December 2026**. All twelve templates have retained local/mock validation and successful inactive Cloud imports. The first is already published on Ringee.io and GitHub main. Eleven more are prepared with template-specific live integration gaps disclosed.
+Updated **4 December 2026**. Ringee.io/GitHub publication is complete for all twelve commercial templates. Production is Ready; pages, downloads, hashes, metadata, links and signup CTA destinations passed. See the [publication tracker](publication-tracker.md) and [production evidence](collection-publication-evidence.json).
 
-| Channel              | Gate                                               | Next action                                                                                                                                                                                                                   |
-| -------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GitHub main          | Publication PR CI and final owner authorization    | Review and merge the collection PR after all required checks pass.                                                                                                                                                            |
-| Ringee.io            | Website PR CI and final owner authorization        | Merge the website PR after the GitHub collection; deploy the reviewed revision through the existing ringee-frontend production project. Verify all twelve pages, exact downloads, diagrams, metadata, collection and sitemap. |
-| Official n8n library | External catalog rejection under n8n investigation | Leave #24211 unchanged. Hold all official submissions until support resolves the incident and the owner authorizes the next submission.                                                                                       |
+The official n8n library remains on hold: support confirmed verified Ringee 0.1.2 is correctly listed and internally escalated the external catalog rejection of #24211. Leave that submission unchanged and await their follow-up. The remaining eleven submission packages remain prepared.
 
-n8n support confirmed **0.1.2 is correctly verified/listed**, internally escalated #24211 and said: "There's nothing you need to change for now, and we'll follow up here."
-
-Untested integrations are disclosed in the [risk review](template-risks.md) and customer setup guides. They are not additional development or demonstration-account requirements for preparing this distribution. No additional phone calls, new npm release, HTTP replacement, production API changes or #24211 edits are included.
-
-[Concrete publication request](collection-publication-request.md) · [Tracker](publication-tracker.json) · [Retained QA](qa-report.md)
+Operational acceptance remains distinct from publication. The CodeRabbit review reported 62 findings; no remediation commit was included before merge. Connected Google, HubSpot, Slack, model and fresh telephone lifecycle validation remains incomplete where disclosed in the [template risk review](template-risks.md). These workflows remain inactive and calling is disabled by default. Publication verification made no integration change, npm release, test rerun or phone call.

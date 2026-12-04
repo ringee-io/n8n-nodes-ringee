@@ -597,7 +597,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Published on Ringee.io and GitHub; n8n #24211 blocked by an external catalog issue under n8n investigation; no edit or resubmission requested; live-validation limits disclosed",
+      "publicationStatus": "Published on Ringee.io and GitHub main; n8n #24211 blocked by an external catalog issue under investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "appointment",
@@ -700,7 +700,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "qualification",
@@ -790,7 +790,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "speed",
@@ -881,7 +881,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "callback",
@@ -977,7 +977,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "agent",
@@ -1067,7 +1067,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "followup",
@@ -1151,7 +1151,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "summary",
@@ -1235,7 +1235,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "receptionist",
@@ -1324,7 +1324,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "booking",
@@ -1410,7 +1410,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "invoice",
@@ -1496,7 +1496,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "sheet",
@@ -1573,7 +1573,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
+      "publicationStatus": "Published on Ringee.io and GitHub main; official n8n submission prepared and held for the external catalog investigation; live-validation limits and outstanding review findings disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "report",
