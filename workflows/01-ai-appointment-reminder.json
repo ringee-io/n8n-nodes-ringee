@@ -35,8 +35,8 @@
     },
     {
       "parameters": {
-        "content": "**No double calls.** Each call uses the calendar event ID as its *Idempotency Key*, so even if two runs see the same meeting, Ringee places the call once.",
-        "height": 140,
+        "content": "**No double calls.** Each call uses the calendar event ID as its *Idempotency Key*, so even if two runs see the same meeting, Ringee places the call once. Only meetings that start 55 to 70 minutes after the run are called; all-day events and meetings already under way are skipped.",
+        "height": 200,
         "width": 330,
         "color": 6
       },
@@ -94,10 +94,9 @@
           "value": "",
           "mode": "list"
         },
-        "returnAll": false,
-        "limit": 50,
-        "timeMin": "={{ $now.plus({ minutes: 55 }).toISO() }}",
-        "timeMax": "={{ $now.plus({ minutes: 70 }).toISO() }}",
+        "returnAll": true,
+        "timeMin": "={{ DateTime.fromISO($('Every 15 minutes').first().json.timestamp).startOf('minute').plus({ minutes: 55 }).toISO() }}",
+        "timeMax": "={{ DateTime.fromISO($('Every 15 minutes').first().json.timestamp).startOf('minute').plus({ minutes: 70 }).toISO() }}",
         "options": {
           "recurringEventHandling": "expand",
           "orderBy": "startTime"
@@ -110,6 +109,51 @@
       "position": [
         500,
         -120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "63630571-f671-5884-9df7-eeb89e3a3241",
+              "leftValue": "={{ (() => { const start = DateTime.fromISO($json.start?.dateTime || ''); const run = DateTime.fromISO($('Every 15 minutes').first().json.timestamp).startOf('minute'); return start.isValid && start >= run.plus({ minutes: 55 }) && start < run.plus({ minutes: 70 }); })() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0de10282-6095-59f7-8d32-edf7a69aaff6",
+      "name": "Starts in about an hour?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        740,
+        -120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "6f07e5a8-ea3a-5ed1-a1cf-8b1b50c62baf",
+      "name": "Skipped: does not start in this window",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        980,
+        40
       ]
     },
     {
@@ -161,7 +205,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        740,
+        980,
         -120
       ]
     },
@@ -195,7 +239,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        980,
+        1220,
         -120
       ]
     },
@@ -232,7 +276,7 @@
       "type": "n8n-nodes-ringee.ringee",
       "typeVersion": 1,
       "position": [
-        1220,
+        1460,
         -200
       ],
       "onError": "continueErrorOutput"
@@ -244,7 +288,7 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1220,
+        1460,
         -20
       ]
     },
@@ -297,7 +341,8 @@
       "position": [
         740,
         200
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -361,7 +406,8 @@
       "position": [
         1220,
         400
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -398,11 +444,35 @@
       ]
     },
     {
-      "parameters": {},
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7be514f0-5e62-5c28-9d50-d73f13ddabab",
+              "name": "call_id",
+              "value": "={{ $('Reminder call ended').item.json.data.call?.voiceAgentCall?.id || $('Reminder call ended').item.json.data.agentCallId || $('Reminder call ended').item.json.data.callId }}",
+              "type": "string"
+            },
+            {
+              "id": "05748499-ac89-53bd-bc0a-c0cc80a2b8d8",
+              "name": "external_id",
+              "value": "={{ $('Reminder call ended').item.json.data.externalId || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "890edee2-cb9a-53d5-80b9-62aba81d0a03",
+              "name": "reason",
+              "value": "={{ $json.error ? 'The call result could not be read' : 'The AI analysis was not ready after seven minutes' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
       "id": "8b36e7ac-b54f-5d23-8c2c-75f9d1ddce8a",
       "name": "Gave up: check the call in Ringee",
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
       "position": [
         1700,
         480
@@ -555,8 +625,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1460,
-        -40
+        1700,
+        -120
       ]
     },
     {
@@ -732,7 +802,7 @@
       "main": [
         [
           {
-            "node": "Prepare reminder",
+            "node": "Starts in about an hour?",
             "type": "main",
             "index": 0
           }
@@ -798,6 +868,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Wait 5 more minutes",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -835,6 +912,13 @@
         [
           {
             "node": "Ready now?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gave up: check the call in Ringee",
             "type": "main",
             "index": 0
           }
@@ -948,6 +1032,24 @@
         [
           {
             "node": "Queue check: inspect attention items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Starts in about an hour?": {
+      "main": [
+        [
+          {
+            "node": "Prepare reminder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skipped: does not start in this window",
             "type": "main",
             "index": 0
           }

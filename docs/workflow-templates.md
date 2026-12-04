@@ -23,7 +23,7 @@ Places one AI voice call from a button click, waits two minutes and reads the re
 **Prerequisites**
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - A phone number you control, for the test call.
 
 **Configuration**
@@ -61,7 +61,7 @@ An AI voice agent phones each person about an hour before a meeting to confirm t
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - A Google Calendar whose events carry the guest’s phone number in the description (Phone: +14155550123).
 - An AI voice agent of type Reminders & Notifications.
 
@@ -75,7 +75,7 @@ An AI voice agent phones each person about an hour before a meeting to confirm t
 
 **Sample data:** The Ringee Trigger carries a pinned sample call.completed event (external ID reminder-sampleEventId123) so you can test the second half without waiting for a call.
 
-**Error handling:** Events without a phone number are skipped. The same meeting never gets two calls (Idempotency Key = calendar event ID). If the AI analysis is not ready after seven minutes the workflow stops quietly and the call stays visible in Ringee. A number Ringee rejects (for example on the Do-Not-Call list) goes to its own output and the rest of the batch is still called. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
+**Error handling:** Events without a phone number are skipped. Only meetings whose own start falls 55 to 70 minutes after the run are called: all-day events and meetings already under way are skipped, and every page of events is read. The same meeting never gets two calls (Idempotency Key = calendar event ID). A result that cannot be read is read again five minutes later. If that fails too, or the analysis is still not ready after seven minutes, no colour is written and Gave up: check the call in Ringee holds the call ID for a person. A number Ringee rejects (for example on the Do-Not-Call list) goes to its own output and the rest of the batch is still called. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
 
 **Expected result:** About an hour before each meeting the guest receives a call; shortly after it ends the event changes colour in Google Calendar.
 
@@ -101,8 +101,8 @@ Every new row in a leads sheet gets a call from an AI voice agent that asks your
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
-- A sheet with columns Name, Phone, Company, Status, Outcome, Summary, Sentiment.
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
+- A sheet with columns Lead ID, Name, Phone, Company, Status, Outcome, Summary, Sentiment. Lead ID must be unique and never change (your form’s submission ID, for example).
 - An AI voice agent of type Appointment Booking configured with your qualifying questions.
 
 **Configuration**
@@ -112,9 +112,9 @@ Every new row in a leads sheet gets a call from an AI voice agent that asks your
 3. Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL.
 4. Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results.
 
-**Sample data:** Pinned sample call.completed event with external ID lead-2 (row 2 of the sheet).
+**Sample data:** Pinned sample call.completed event with external ID lead-L-1042 (the row whose Lead ID is L-1042).
 
-**Error handling:** Rows without a phone number, or that already have a Status, are skipped. A row is marked “Calling” right after the call starts so it is not called twice. The Idempotency Key is the row number plus the phone number, so a reused row is not mistaken for an earlier lead. A number Ringee rejects goes to its own output and the other rows are still called. If the AI analysis is not ready after seven minutes the row says "Analysis pending" instead of claiming a result. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. A failed row update goes to its own output and never stops that status check.
+**Error handling:** Rows without a Lead ID or a phone number, or that already have a Status, are skipped. A row is marked “Calling” right after the call starts so it is not called twice. The Idempotency Key, the external ID and the row both sheet updates write to all come from the Lead ID, so sorting or inserting rows never moves a result onto another lead. A number Ringee rejects goes to its own output and the other rows are still called. A result that cannot be read is read again five minutes later. If the analysis is still not ready, or the second read fails, the row says "Needs review: check the call in Ringee" instead of claiming a result. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. A failed row update goes to its own output and never stops that status check.
 
 **Expected result:** New rows are called; when the call ends, Outcome, Summary and Sentiment are filled in.
 
@@ -142,7 +142,7 @@ When a prospect misses a meeting, an AI voice agent phones them ten minutes late
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - An AI voice agent of type Appointment Booking with your calendar connected in Ringee.
 - Something that tells n8n about a no-show (Calendly, Cal.com, Zoom, your CRM).
 
@@ -156,7 +156,7 @@ When a prospect misses a meeting, an AI voice agent phones them ten minutes late
 
 **Sample data:** Webhook body {"name":"Ada Lovelace","phone":"+14155550123","email":"ada@example.com","meeting":"Product demo","meetingId":"mtg_123"}; pinned sample meeting.created event.
 
-**Error handling:** Each missed meeting is called once (Idempotency Key = meeting ID). If HubSpot has no contact with that phone number nothing is logged. Only a caller that sends the secret header can start a call; anything else is refused before any number is read. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
+**Error handling:** Each missed meeting is called once (Idempotency Key = meeting ID). Only meetings booked by this workflow’s calls (external ID noshow-…) reach HubSpot. The meeting is logged on the contact with the attendee’s email when Ringee has it, otherwise their phone, and only when exactly one HubSpot contact matches; otherwise nothing is logged. Only a caller that sends the secret header can start a call; anything else is refused before any number is read. A request without meetingId and phone is answered with a 400 and places no call. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
 
 **Expected result:** The prospect is called about ten minutes after the no-show; a rebooked meeting appears as a meeting on the HubSpot contact.
 
@@ -182,19 +182,20 @@ A new Facebook lead is phoned by an AI voice agent straight away and, when the f
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - A lead form that asks for a phone number and for consent to be called.
 
 **Configuration**
 
 1. Choose your Facebook page and form on the trigger.
-2. Select the Ringee credential and agent; connect HubSpot.
-3. Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL.
-4. Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results.
+2. Give the form’s consent question the field key consent_to_call, or change that key in Prepare lead.
+3. Select the Ringee credential and agent; connect HubSpot.
+4. Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL.
+5. Select the Ringee credential on Check queued call status. Connect Queue check: inspect attention items to your own idempotent follow-up for needs_attention results.
 
 **Sample data:** Pinned sample call.completed event with external ID fb-sample-lead-1.
 
-**Error handling:** Leads without a phone number are skipped. Each lead is called once (Idempotency Key = lead ID). A lead without an email is called but not saved to HubSpot, so no placeholder contact is ever written. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
+**Error handling:** Leads without a phone number, or without an explicit yes to the consent question, are skipped. Each lead is called once (Idempotency Key = lead ID). A lead without an email is called but not saved to HubSpot, so no placeholder contact is ever written. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
 
 **Expected result:** A new lead gets a call within about a minute; when it ends the contact is created or updated in HubSpot. The call and its summary stay in Ringee.
 
@@ -220,7 +221,7 @@ A contact created in HubSpot is called by an AI voice agent and the call is logg
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - Contacts with a phone number, who agreed to be called.
 
 **Configuration**
@@ -232,7 +233,7 @@ A contact created in HubSpot is called by an AI voice agent and the call is logg
 
 **Sample data:** Pinned sample call.completed event with external ID hs-501 (HubSpot contact 501).
 
-**Error handling:** Contacts without a phone are skipped; each contact is called once (Idempotency Key = contact ID). A number Ringee rejects goes to its own output and the rest of the batch is still called. If the AI analysis is not ready after seven minutes the call is logged as "analysis pending", with its real status (completed, busy, failed or no answer). Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
+**Error handling:** Contacts without a phone are skipped; each contact is called once (Idempotency Key = contact ID). A number Ringee rejects goes to its own output and the rest of the batch is still called. A result that cannot be read is read again five minutes later. If the analysis is still not ready after seven minutes, or the second read fails, nothing is logged and Gave up: check the call in Ringee holds the call ID for a person; a failed call is logged with its status. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result.
 
 **Expected result:** The contact receives a call; a call activity with the outcome and summary appears on their HubSpot timeline.
 
@@ -258,8 +259,8 @@ When an inbound call goes unanswered, an AI voice agent calls the person back fi
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
-- A sheet “Callback log” with columns Time, Caller, Our number, Callback call, Reason.
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
+- A sheet “Callback log” with columns Time, Caller, Our number, Callback call, Reason, Status.
 
 **Configuration**
 
@@ -270,7 +271,7 @@ When an inbound call goes unanswered, an AI voice agent calls the person back fi
 
 **Sample data:** Pinned sample call.missed event from +14155550123.
 
-**Error handling:** A caller is called back at most once every four hours (Idempotency Key = the caller’s number and the four-hour window), so repeated calls are not answered with repeated calls and two Ringee numbers running this workflow cannot call each other forever. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. A failed log write goes to its own output and never stops that status check.
+**Error handling:** A caller is called back at most once in each four-hour window (Idempotency Key = the caller’s number and the window the missed call fell in, so a late retry of the same event is still the same callback), so repeated calls are not answered with repeated calls and two Ringee numbers running this workflow cannot call each other forever. Queued operations retain their ID/deadline and get one bounded status check even if no call event arrives. Cancelled, expired, failed or unresolved outcomes remain visible in execution output; inspect needs_attention items before any deliberate new call. The watcher does not write a duplicate CRM result. Each callback has one row, found again by its Callback call, and Status says whether Ringee placed it or queued it. A failed log write goes to its own output and never stops that status check.
 
 **Expected result:** Five minutes after a missed call the caller receives a call from your AI agent and a row is added to the log.
 
@@ -296,7 +297,7 @@ When an AI receptionist call ends, the workflow reads what the AI learned and po
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - An AI receptionist agent assigned to a number in Ringee.
 
 **Configuration**
@@ -333,7 +334,7 @@ A GoHighLevel workflow sends each new lead to n8n; an AI voice agent calls them 
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - A GoHighLevel workflow with a Webhook action that posts the lead to n8n.
 
 **Configuration**
@@ -358,7 +359,7 @@ A GoHighLevel workflow sends each new lead to n8n; an AI voice agent calls them 
 
 ## Template 09: Post call summaries and transcripts to Slack automatically with Ringee
 
-When a recording is ready, the AI summary and the start of the transcript are posted to Slack.
+When a recording is ready, the AI summary, the start of the transcript and a link to the call are posted to Slack.
 
 > **Depends on something Ringee does not provide:** Ringee has no separate “transcript ready” event; the transcript arrives with Recording Ready.
 
@@ -374,19 +375,20 @@ When a recording is ready, the AI summary and the start of the transcript are po
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - Call recording enabled in Ringee. Post only to a private channel and follow your recording-consent rules.
 
 **Configuration**
 
 1. Select the Ringee credential and connect Slack; choose a private channel.
 2. Activate, then set the Ringee Trigger Production URL as the integration’s Outbound URL and tick Recording Ready.
+3. On a self-hosted Ringee, change www.ringee.io in Post to Slack to your own address.
 
 **Sample data:** Pinned sample recording.ready event that already contains a transcript.
 
 **Error handling:** If the transcript is not in the event, the workflow waits three minutes and fetches it. Only the first 700 characters are posted.
 
-**Expected result:** A Slack message with the summary and transcript excerpt for every recorded call.
+**Expected result:** A Slack message with the summary, the transcript excerpt and a link to the call, for every recorded call.
 
 **Verification:** imported into n8n yes; nodes validated against n8n definitions yes; Ringee nodes run against a mock API yes; tested with live third-party accounts no.
 
@@ -410,7 +412,7 @@ A chat-driven n8n AI Agent that can find contacts, start AI voice calls, read ca
 
 - A Ringee account with credits and at least one AI voice agent (Ringee → AI Voice Agents).
 - A Ringee Custom Integration (Integrations → Custom Integrations) for the API key and Signing Secret.
-- The Ringee community node installed in n8n (Settings → Community nodes → n8n-nodes-ringee).
+- The verified Ringee node installed from the n8n Cloud workflow editor, or n8n-nodes-ringee installed on compatible self-hosted n8n through Settings → Community nodes.
 - Self-hosted n8n: N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true.
 - An OpenAI (or other chat model) credential.
 
@@ -434,11 +436,11 @@ A chat-driven n8n AI Agent that can find contacts, start AI voice calls, read ca
 
 ## Alternative: AI appointment reminder with plain HTTP Request nodes (no community node needed)
 
-The appointment reminder built only from n8n’s built-in HTTP Request nodes, for n8n Cloud and for trying Ringee before installing the community node.
+The appointment reminder built only from n8n’s built-in HTTP Request nodes, as an optional API alternative on Cloud or self-hosted n8n.
 
 - **File:** [`workflows/alternatives/01-ai-appointment-reminder-http-request.json`](../workflows/alternatives/01-ai-appointment-reminder-http-request.json) ([raw](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/alternatives/01-ai-appointment-reminder-http-request.json))
-- **Business use case:** Use Ringee from n8n Cloud today, or experiment without installing anything.
-- **Who it is for:** n8n Cloud users and anyone evaluating Ringee.
+- **Business use case:** Try the Ringee API without installing the native node.
+- **Who it is for:** Anyone evaluating Ringee through HTTP Request nodes.
 - **Needs:** Ringee (HTTP API), Google Calendar
 - **Ringee features:** REST: POST /api/v1/ai-voice-agents/:id/calls with an Idempotency-Key; REST: GET /api/v1/ai-voice-agents/calls/:id
 - **Credentials:** Header Auth (X-Ringee-Api-Key), Google Calendar OAuth2
@@ -457,7 +459,7 @@ The appointment reminder built only from n8n’s built-in HTTP Request nodes, fo
 
 **Sample data:** Calendar event description: “Phone: +14155550123 / Name: Ada Lovelace”.
 
-**Error handling:** Same protection against double calls as the Ringee-node version. It reads the result by waiting five minutes instead of using a trigger, so it needs no public webhook.
+**Error handling:** Same protection against double calls as the Ringee-node version. Only meetings whose own start falls 55 to 70 minutes after the run are called: all-day events and meetings already under way are skipped, and every page of events is read. It reads the result by waiting five minutes instead of using a trigger, so it needs no public webhook.
 
 **Expected result:** Same as template 01, without the Ringee community node.
 
