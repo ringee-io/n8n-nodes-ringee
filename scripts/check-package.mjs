@@ -58,7 +58,10 @@ check(
 	'author.email must be a Ringee address, never a personal one',
 );
 check(pkg.homepage === 'https://ringee.io', 'homepage must be https://ringee.io');
-check(JSON.stringify(pkg.files) === JSON.stringify(['dist']), 'files must be exactly ["dist"]');
+check(
+	JSON.stringify(pkg.files) === JSON.stringify(['dist/credentials', 'dist/lib', 'dist/nodes']),
+	'files must allow only dist/credentials, dist/lib and dist/nodes',
+);
 check(existsSync(join(root, 'LICENSE')), 'LICENSE is missing');
 check(existsSync(join(root, 'README.md')), 'README.md is missing');
 
@@ -89,6 +92,12 @@ for (const path of [
 	check(has(path), `${path} is missing from the package`);
 }
 for (const path of files) {
+	check(
+		/^(?:dist\/(?:credentials|lib|nodes)\/|(?:package\.json|README\.md|LICENSE|CHANGELOG\.md)$)/.test(
+			path,
+		),
+		`${path} is outside the runtime directory allowlist`,
+	);
 	check(
 		!/^(tests|scripts|workflows|docs|\.github|\.agents|\.vscode)\//.test(path),
 		`${path} must not be published`,

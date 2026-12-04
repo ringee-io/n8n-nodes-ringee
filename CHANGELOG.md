@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Restrict npm contents to dist/credentials, dist/lib and dist/nodes so the CLI’s copied documentation/workflow images cannot enter the package. Source assets remain intact.
+
 ### Lead Qualification candidate — 0.2.0-rc.1 (not published)
 
 - Add Create Qualification Agent, Update Qualification and Get Qualification Results; add the lead_qualification agent filter and optional structured qualification call-result fields.
