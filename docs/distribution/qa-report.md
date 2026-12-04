@@ -1,6 +1,6 @@
 # Commercial workflow QA report
 
-Updated **3 December 2026**. Twelve templates pass the recorded **local/mock** checks. All twelve were also imported and read back in n8n Cloud. Live acceptance now focuses only on appointment confirmation; its production reads and genuine-result mapping passed, while Calendar/Sheets/Slack destination writes remain pending.
+Updated **3 December 2026**. Twelve templates pass the recorded **local/mock** checks. All twelve were also imported and read back in n8n Cloud. The first template is published. Remaining-template distribution reuses this evidence with the template-specific live integration gaps disclosed; no additional connected-service runs or calls are required for preparation.
 
 ## What actually ran
 
@@ -82,7 +82,9 @@ npx @n8n/scan-community-package .
 
 Do not run two QA harness processes simultaneously. Setup stores a randomly generated **local-only** owner password in a mode-0600 file inside the disposable directory. It is not exported or printed. The downloaded native-node definition catalog stays there too. The fixtures call only the local Ringee/model servers; all phone data is fictional.
 
-## Required connected-account acceptance before publication
+## Historical connected-account acceptance plan (not a current publication gate)
+
+The following plan is retained for future separately authorized live validation. The current commercial distribution task reuses completed evidence, discloses untested external integrations and requires final merge/deploy authorization. Do not execute this plan or initiate calls for this release.
 
 1. Import the exact clean file into a fresh workflow on the intended n8n version. Install published Ringee and select credentials on every action, trigger, tool and fallback reader. Test the credential and each resource selector using an authorized demonstration organization. Read current production capabilities and existing demo calls before any billable test.
 2. Create dedicated Calendar/Sheets/Slack/HubSpot resources. Add the documented sheet columns and HubSpot text properties. Keep callback permission data in a separate tab. Verify destination writes using fictitious contacts and actual authorized accounts.
@@ -108,3 +110,13 @@ This reused completed telephone records without placing another call. It does no
 Only Ringee is connected in Cloud. The first template remains gated on Google Calendar, Google Sheets and Slack OAuth plus demonstration resources, followed by observing the real event color, result upsert and team notification. The remaining eleven retain their local QA and successful Cloud imports; no additional end-to-end testing is planned under the current owner instruction. [Sanitized evidence](live-acceptance.json) separates these scopes.
 
 The isolated publication candidate passed its own npm run validate: lint, types, **542 tests in 9 files**, build and package check. The full working checkout passed **556 tests in 10 files**. The candidate excludes preexisting unpublished qualification code and tests; its runtime and original starter exports match published commit 8df3f2e. These completed suites were not repeated for this read-only acceptance update.
+
+## Owner publication acceptance
+
+On 3 December 2026 the owner accepted the existing local validation and production read-only evidence as sufficient for first-template distribution. Google Calendar colors, Sheets copies and Slack alerts are optional outputs, with exact configure-or-remove instructions in the first template guide. No new service connections, phone calls or tests of the other eleven are required. Live Calendar intake, Ringee contact write/new initiation and elapsed waits remain explicitly unverified in this session; optional external writes are also untested live. Their local/fixture coverage is retained. Publication eligibility is an owner acceptance decision and does not change any live-test flag to true.
+
+The earlier connected-destination publication gate is superseded for the first template only. Final merge, deployment and official human-review submission still require owner authorization.
+
+## Collection distribution preparation — 4 December 2026
+
+The owner requested preparation of the remaining eleven for Ringee.io/GitHub using the existing 556-test workspace baseline, 102 runtime scenarios, twelve Cloud imports, documentation and website implementation. No runtime scenario, Cloud import, connected-service test or phone call was repeated. See the [per-template risk review](template-risks.md). Publication eligibility records evidence sufficient for preparation; liveServiceAcceptance and cloudExecutionValidated stay false. PR CI validates the actual release revisions; final merge/deployment authorization remains pending. All official submissions are held for the external n8n catalog investigation of #24211.

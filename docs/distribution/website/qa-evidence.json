@@ -1,26 +1,24 @@
 {
-  "verifiedOn": "2026-12-03",
-  "scope": "Isolated Next.js production build with unchanged production middleware and fonts. Read-only marketing routes, downloads and diagrams; no authenticated customer journeys.",
-  "indexStatus": 200,
-  "sitemapStatus": 200,
-  "unknownSlugStatus": 404,
-  "pages": [
-    {
-      "slug": "01-appointment-confirmation",
-      "httpStatus": 200,
-      "uniqueTitle": "n8n AI appointment confirmation with Calendar | Ringee",
-      "canonical": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
-      "downloadSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
-      "diagramSha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d",
-      "structuredData": true,
-      "accountCampaign": true
-    }
-  ],
-  "productionBuild": "Passed: first-template-only SSG build, unchanged middleware and fonts",
-  "changedSourceLint": "Passed: six source files, zero errors and warnings",
-  "retainedPriorValidation": {
-    "frontendTestsPassed": 95,
-    "fullFrontendTypeScript": "Passed before scope narrowed; retained for unchanged source logic",
-    "allTwelveImportsAndLocalValidation": "Retained; not repeated"
-  }
+	"verifiedOn": "2026-12-03",
+	"scope": "Isolated Next.js production build with unchanged production middleware and fonts. Read-only marketing routes, downloads and diagrams; no authenticated customer journeys.",
+	"indexStatus": 200,
+	"sitemapStatus": 200,
+	"unknownSlugStatus": 404,
+	"pages": [
+		{
+			"slug": "01-appointment-confirmation",
+			"httpStatus": 200,
+			"uniqueTitle": "n8n AI appointment confirmation with Calendar | Ringee",
+			"canonical": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+			"downloadSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+			"diagramSha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d",
+			"structuredData": true,
+			"accountCampaign": true
+		}
+	],
+	"productionBuild": "Passed on current production main with final stable publication links",
+	"changedSourceLint": "Passed on six changed frontend source files",
+	"publicationAcceptedWithDisclosedLiveLimits": true,
+	"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/188",
+	"repositoryFormatCheck": "Passed after exact validated JSON download was excluded from reformatting"
 }

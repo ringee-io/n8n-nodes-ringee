@@ -1,21 +1,27 @@
-# First appointment-template website patch
+# Commercial collection website patch
 
-The current manifest and patch prepare **only 01-appointment-confirmation** for the existing Ringee marketing app. Ten files: six frontend source files, the exact JSON, its SVG diagram, and the frontend’s already-locked react-resizable dependency plus the three-line importer lock entry needed for a production build. Other candidate assets may remain in this review bundle; only manifest entries belong to this release patch.
+Prepared **4 December 2026** against production main `b746fef5f05dfcc7fc0cc38ee347fe23a232f492`. [Website PR #189](https://github.com/ringee-io/ringee-app/pull/189) adds the remaining eleven commercial templates to the existing Ringee marketing app. The [GitHub collection PR #8](https://github.com/ringee-io/n8n-nodes-ringee/pull/8) must merge first so guide and review links resolve on main. Final merge/deployment authorization is pending.
 
-The patch adds the first commercial card to /integrations/n8n, one template route, setup/prerequisites/limits, the actual workflow diagram, working downloads, account attribution, metadata, JSON-LD and sitemap. It preserves the existing starter library. Official-library links remain absent until an official publication URL exists. The public candidate acceptance tracker is linked explicitly.
+The overlay has **31 manifest entries**, reusing six existing frontend files, the first exact JSON/SVG, the existing template route, account-link behavior, collection and sitemap. Its patch changes **25 website files**: eleven new JSON/SVG pairs, collection data, the shared page's setup/review links and disclosures, and exact-path formatting exclusions. It introduces no package dependency, production API, authentication or middleware change.
 
-Preparation used an isolated copy. The owner’s original Ringee checkout is unchanged. No production deployment has occurred. Connected-service acceptance and explicit deployment approval remain required.
+Each page provides a download CTA, Ringee signup CTA with template attribution, prerequisites, setup instructions, synthetic examples, exact graph, FAQ, integration limits and GitHub guide link. Existing metadata/canonical, SoftwareSourceCode JSON-LD and sitemap mapping apply to all twelve. Official n8n links remain absent until real official URLs exist.
 
-## Prepare and review
+## Reproduce the reviewed overlay
+
+Use a clean checkout of the recorded website base, before applying the patch:
 
 ```sh
-node scripts/prepare-commercial-website.mjs /path/to/ringee --template=01-appointment-confirmation
+node scripts/prepare-commercial-website.mjs /path/to/ringee --eligible-only
 python3 scripts/prepare-commercial-website-patch.py /path/to/ringee
 python3 scripts/prepare-commercial-website-patch.py /path/to/ringee --check
 ```
 
-Use `--eligible-only` with the template argument when preparing an accepted production release. It refuses to change the overlay until the tracker records connected-service acceptance, complete Cloud execution and release eligibility. The current artifact is a review candidate, not a deployment authorization.
+`--eligible-only` accepts recorded evidence sufficient for publication preparation and disclosed untested integrations. It does not mark live acceptance complete or grant merge/deployment permission. The manifest records preparation eligibility separately from final authorization.
 
-The original twelve-page isolated production build passed, together with 95 existing frontend tests, lint and full TypeScript checks. Those completed suites are retained. The current first-template-only build and HTTP integrity checks are recorded in [qa-evidence.json](qa-evidence.json). Production middleware and fonts were retained. Clerk values were used only in subprocess memory from the existing local environment, never copied into this bundle. No authenticated customer journey or conversion count is claimed.
+## Validation and rollout
 
-Review [manifest.json](manifest.json) and [ringee-website.patch](ringee-website.patch). Both source and overlay SHA-256 values are verified by the Python helper. After acceptance and explicit deployment approval, apply the exact patch through the site’s existing release process; verify the public page, JSON, diagram, collection and sitemap.
+Retain the previous all-twelve production build/95 frontend tests and first-template HTTP evidence in [qa-evidence.json](qa-evidence.json) and the [QA report](../qa-report.md). The new [collection integrity evidence](../collection-integrity-evidence.json) verifies all twelve workflow hashes against retained runtime and Cloud records, identical website download/diagram bytes, unchanged first-template files and community-node runtime, SEO content, inherited routes and account attribution. Focused source formatting passed. Local lint could not start in the reused dependency tree because of an existing ESLint/AJV incompatibility; clean PR CI validates the release revision.
+
+Required website CI, CodeQL and Vercel preview checks must pass on head `968f552ea4b088380e0f4bb42bdca8b2199bae1d`. No completed runtime scenario or Cloud import is repeated. Production HTTP verification for the eleven new pages follows final authorization and deployment through the existing **ringee-frontend** project in **publica-2fdcd970**; preserve www.ringee.io and ringee.io. Record real publication dates and deployment evidence only after observing success.
+
+The current support incident affects official n8n submissions only. Leave #24211 unchanged; no resubmission, new npm version or phone call is part of this release.

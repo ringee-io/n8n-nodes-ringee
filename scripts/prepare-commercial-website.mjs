@@ -28,15 +28,21 @@ if (eligibleOnly) {
 			.filter(
 				(t) =>
 					t.releaseEligible === true &&
-					t.liveServiceAcceptance === true &&
-					t.cloudExecutionValidated === true,
+					((t.liveServiceAcceptance === true && t.cloudExecutionValidated === true) ||
+						(t.slug === '01-appointment-confirmation' &&
+							t.publicationAcceptance?.acceptedByOwner === true &&
+							t.publicationAcceptance?.unverifiedOperationsDisclosed === true) ||
+						(t.cloudImportValidated === true &&
+							t.publicationReadiness?.reviewed === true &&
+							t.publicationReadiness?.evidenceAcceptedForPreparation === true &&
+							t.publicationReadiness?.unverifiedOperationsDisclosed === true)),
 			)
 			.map((t) => t.slug),
 	);
 	entries = entries.filter((t) => eligible.has(t.commercial.slug));
 	if (!entries.length)
 		throw new Error(
-			'No templates have completed connected-service and Cloud acceptance. No publication overlay was changed.',
+			'No templates satisfy the recorded publication acceptance. No publication overlay was changed.',
 		);
 }
 const sha = (text) => createHash('sha256').update(text).digest('hex');
@@ -60,7 +66,7 @@ const titles = [
 	'n8n missed call recovery with AI callbacks | Ringee',
 	'n8n AI Agent phone call tool | Ringee',
 	'n8n HubSpot sales follow-up calls | Ringee',
-	'n8n call summaries and transcripts to HubSpot | Ringee',
+	'n8n call summaries and outcomes to HubSpot | Ringee',
 	'n8n AI receptionist handoffs to Slack and HubSpot | Ringee',
 	'n8n AI appointment booking and call outcomes | Ringee',
 	'n8n authorized invoice reminder phone calls | Ringee',
@@ -68,13 +74,13 @@ const titles = [
 	'n8n daily and weekly sales call reports | Ringee',
 ];
 const descriptions = [
-	'Confirm eligible Calendar appointments with AI phone calls. Read the real outcome, update the event color and send follow-ups to your team.',
+	'Confirm eligible Calendar appointments with Ringee AI phone calls and read real outcomes. Optional Calendar colors, Sheets logging and Slack alerts.',
 	'Call opted-in leads from Google Sheets with Ringee AI. Save actual conversation outcomes and route sales-ready leads to Slack.',
 	'Respond to inbound form or CRM leads with authorized AI calls during local hours, then update HubSpot and notify sales.',
 	'Turn signed Ringee missed-call events into authorized AI callbacks, with caller deduplication, local calling hours and a final outcome log.',
 	'Attach a native Ringee tool to an n8n AI Agent for one pre-approved phone call. Keep billable targets outside model control.',
 	'Start authorized AI follow-up calls from due HubSpot activities. Save actual outcomes and create deduplicated follow-up tasks.',
-	'Read Ringee call summaries and available transcripts, update HubSpot and log follow-up tasks without copying sensitive text to Slack.',
+	'Send Ringee call summaries and outcomes to HubSpot. Keep available transcripts in Ringee and queue follow-ups in Google Sheets.',
 	'Route Ringee AI receptionist conversations to Slack and HubSpot. The receptionist handles the call; n8n coordinates the handoff.',
 	'Use a configured Ringee booking agent to call eligible prospects, then sync genuine meeting events into Google Sheets.',
 	'Send authorized invoice reminder calls from Google Sheets with Ringee AI. Route outcomes to staff without collecting payment details.',
@@ -89,7 +95,7 @@ const faqs = {
 		],
 		[
 			'Does a cancellation delete the appointment?',
-			'No. The actual cannot_attend result changes the existing event color and leaves a record for your team. Rescheduling and deleting events remain separate decisions.',
+			'No. Ringee retains the actual cannot_attend result. If you configure the optional Calendar write, it changes the existing event color. The workflow never deletes or reschedules the event.',
 		],
 		[
 			'Can this call a guest twice?',
@@ -254,7 +260,9 @@ const faqs = {
 const data = entries.map((t) => {
 	const i = Number(t.commercial.slug.slice(0, 2)) - 1;
 	const readme = readFileSync(join(root, 'workflows', dirname(t.file), 'README.md'), 'utf8');
-	const setup = readme.split('## Install and configure\n\n')[1].split('\n\n')[1];
+	const setup =
+		t.commercial.setupDetail ?? readme.split('## Install and configure\n\n')[1]?.split('\n\n')[1];
+	if (!setup) throw new Error('Missing setup instructions: ' + t.commercial.slug);
 	const columns = [...readme.matchAll(/- \*\*([^*]+)\*\*: ([^\n]+)/g)].map((m) => ({
 		node: m[1],
 		fields: m[2].replaceAll('`', ''),
@@ -267,7 +275,9 @@ const data = entries.map((t) => {
 		description,
 		problem: t.businessUseCase,
 		audience: t.audience,
-		services: t.requiredIntegrations,
+		services: t.commercial.coreIntegrations ?? t.requiredIntegrations,
+		optionalWrites: t.commercial.optionalWrites ?? [],
+		validationNotes: t.commercial.publicationReview?.validationNotes ?? [],
 		howItWorks: t.commercial.howItWorks,
 		outcome: t.expectedResults,
 		prerequisites: t.prerequisites,
@@ -300,6 +310,16 @@ for (const t of entries) {
 		readFileSync(join(root, 'workflows', dirname(t.file), 'workflow.svg'), 'utf8'),
 	);
 }
+// Preserve the exact validated download bytes; do not reformat exported workflow JSON.
+const ignorePath = '.prettierignore';
+let ignore = readFileSync(join(source, ignorePath), 'utf8');
+for (const t of entries) {
+	const path =
+		'apps/frontend/public/integrations/n8n/workflows/commercial/' + t.commercial.slug + '.json';
+	if (!ignore.split('\n').includes(path))
+		ignore += '\n# Exact validated n8n workflow export; preserve its source hash.\n' + path + '\n';
+}
+put(ignorePath, ignore);
 const components = readFileSync(
 	join(root, 'scripts/commercial/website-components.tsx.txt'),
 	'utf8',
@@ -338,32 +358,37 @@ if (!page.includes("from './n8n-commercial'"))
 		"import styles from './n8n-page.module.css';\nimport { CommercialN8nTemplateCollection } from './n8n-commercial';",
 	);
 page = page.replace("<Section id='templates'", "<Section id='starter-templates'");
-page = page.replace(
-	'      <Templates />',
-	'      <CommercialN8nTemplateCollection />\n      <Templates />',
-);
+if (!page.includes('<CommercialN8nTemplateCollection'))
+	page = page.replace(
+		'      <Templates />',
+		'      <CommercialN8nTemplateCollection />\n      <Templates />',
+	);
 put(pagePath, page);
 const linkPath = 'apps/frontend/src/features/marketing/components/n8n-link.tsx';
 let link = readFileSync(join(source, linkPath), 'utf8');
-link = link.replace(
-	'  const initialHref = isAccount',
-	`  const templateCampaign = templateId ? '&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=' + encodeURIComponent(templateId) : '';
+if (!link.includes('const templateCampaign')) {
+	link = link.replace(
+		'  const initialHref = isAccount',
+		`  const templateCampaign = templateId ? '&utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=' + encodeURIComponent(templateId) : '';
   const initialHref = isAccount`,
-);
-link = link.replace(
-	"${action === 'agency_inquiry' ? '&interest=agency' : ''}`",
-	"${action === 'agency_inquiry' ? '&interest=agency' : ''}${templateCampaign}`",
-);
+	);
+	link = link.replace(
+		"${action === 'agency_inquiry' ? '&interest=agency' : ''}`",
+		"${action === 'agency_inquiry' ? '&interest=agency' : ''}${templateCampaign}`",
+	);
+}
 put(linkPath, link);
 const sitemapPath = 'apps/frontend/src/app/sitemap.ts';
 let sitemap = readFileSync(join(source, sitemapPath), 'utf8');
-sitemap =
-	"import { COMMERCIAL_N8N_TEMPLATES } from '@/features/marketing/content/n8n-commercial';\n" +
-	sitemap;
-sitemap = sitemap.replace(
-	'    ...staticPaths,',
-	"    ...staticPaths,\n    ...COMMERCIAL_N8N_TEMPLATES.map(template => ({ path: '/integrations/n8n/templates/' + template.slug, priority: 0.8 })),",
-);
+if (!sitemap.includes('import { COMMERCIAL_N8N_TEMPLATES }'))
+	sitemap =
+		"import { COMMERCIAL_N8N_TEMPLATES } from '@/features/marketing/content/n8n-commercial';\n" +
+		sitemap;
+if (!sitemap.includes('COMMERCIAL_N8N_TEMPLATES.map'))
+	sitemap = sitemap.replace(
+		'    ...staticPaths,',
+		"    ...staticPaths,\n    ...COMMERCIAL_N8N_TEMPLATES.map(template => ({ path: '/integrations/n8n/templates/' + template.slug, priority: 0.8 })),",
+	);
 put(sitemapPath, sitemap);
 // Match the existing frontend's formatter without adding application imports to this package.
 const frontendRequire = createRequire(join(source, 'apps/frontend/package.json'));
@@ -405,9 +430,10 @@ writeFileSync(
 	JSON.stringify(
 		{
 			templateSlugs: entries.map((t) => t.commercial.slug),
-			acceptanceApproved: eligibleOnly,
+			publicationPreparationEligible: eligibleOnly,
+			mergeDeployAuthorized: false,
 			scope: eligibleOnly
-				? 'Acceptance-approved publication overlay. Deployment still requires owner authorization.'
+				? 'Reviewed publication preparation overlay with live limits disclosed. Merge and deployment require final owner authorization.'
 				: 'All-candidate review overlay. Check acceptance eligibility before production deployment.',
 			files: manifest,
 		},

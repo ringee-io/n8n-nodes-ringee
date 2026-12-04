@@ -552,8 +552,8 @@
       "id": "commercial-01-appointment-confirmation",
       "file": "commercial/01-appointment-confirmation/workflow.json",
       "title": "Automatically confirm Google Calendar appointments with Ringee AI phone calls",
-      "description": "Replace manual appointment confirmations with consent-checked AI calls and a visible confirmation status on each Calendar event.",
-      "businessUseCase": "Replace manual appointment confirmations with consent-checked AI calls and a visible confirmation status on each Calendar event.",
+      "description": "Confirm eligible Google Calendar appointments with Ringee AI phone calls and read the actual confirmation outcome. Calendar colors, Sheets logging and Slack alerts are optional.",
+      "businessUseCase": "Confirm eligible Google Calendar appointments with Ringee AI phone calls and read the actual confirmation outcome. Calendar colors, Sheets logging and Slack alerts are optional.",
       "audience": "Clinics, consultants, real estate teams, appointment businesses and automation agencies.",
       "requiredIntegrations": [
         "Ringee",
@@ -575,15 +575,15 @@
       ],
       "prerequisites": [
         "Install n8n-nodes-ringee@0.1.2 from the verified n8n editor listing on Cloud, or Settings \u2192 Community nodes on compatible self-hosted n8n.",
-        "Create a Ringee account and a workspace Custom Integration. Keep its API key and, for Ringee Trigger, Signing Secret in an n8n Ringee API credential.",
-        "Prepare dedicated demonstration resources and retention settings. All service destinations must be configured before activation.",
+        "Create a Ringee account and workspace Custom Integration; store its API key in a native n8n Ringee API credential.",
+        "Select the source calendar with Calendar OAuth. Optional Calendar updates, Sheets logging and Slack notifications each require their documented credential/resource if retained.",
         "A Ringee Organization with credits, an eligible caller number and a voice agent configured in Ringee; no agent management API operation is required.",
         "Recipient permission evidence, a current suppression check, explicit do-not-call state, an IANA recipient timezone, and a persistent source record ID."
       ],
       "configuration": [
-        "Import workflow.json as a new, inactive workflow. Connect every credential and choose your external resources.",
+        "Import workflow.json as a new inactive workflow. Connect Ringee and the Calendar intake. Configure each optional output you keep, or remove it and reconnect the result path as documented.",
         "Read the overview and section notes, and configure the Configuration node. Keep callsEnabled false until a controlled acceptance test is authorized.",
-        "Set a unique clientNamespace, select the voice agent in Start authorized call / Approved phone call tool, and map that agent\u2019s actual variable fields.",
+        "Set a unique stable clientNamespace, select a reminders_notifications voice agent in Start authorized call and map its actual first_name and notification fields.",
         "Map input fields exactly as example-input.json. Consent, authorization and suppression evidence come from the trusted source; never from the language model.",
         "Verify the destination record and every held/error branch using dedicated demonstration resources before activation."
       ],
@@ -597,7 +597,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Published on Ringee.io and GitHub; n8n #24211 blocked by an external catalog issue under n8n investigation; no edit or resubmission requested; live-validation limits disclosed",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "appointment",
@@ -621,7 +621,36 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Owner-accepted local validation and production read-only result mapping. Live Calendar intake, contact write/new initiation/elapsed waits and optional output writes remain unverified and disclosed.",
+        "coreIntegrations": [
+          "Ringee",
+          "Google Calendar"
+        ],
+        "coreBusinessOutcome": "An authorized AI reminder conversation and an actual confirmation, cannot-attend or unresolved outcome retained in Ringee.",
+        "optionalWrites": [
+          {
+            "node": "Color the existing appointment",
+            "service": "Google Calendar",
+            "operation": "Update event color",
+            "configuration": "Calendar OAuth with permission to edit the chosen calendar; same calendar as intake; existing eventId; green 10 / red 11 / yellow 5.",
+            "validation": "Local fixture and color-expression checks passed. No live Calendar write performed."
+          },
+          {
+            "node": "Save actual call result",
+            "service": "Google Sheets",
+            "operation": "Append or update result by recordId",
+            "configuration": "Sheets OAuth with access to the chosen spreadsheet/tab; recordId, callKey, call_id, status, outcome, summary, sentiment, route and attemptCount columns; match recordId.",
+            "validation": "Local fixture and mapping checks passed. No live Sheets write performed."
+          },
+          {
+            "node": "Notify the responsible team",
+            "service": "Slack",
+            "operation": "Post a result reference",
+            "configuration": "Slack OAuth able to post in the selected channel; select channelId and invite the integration where required.",
+            "validation": "Local fixture and mapping checks passed. No live Slack message posted."
+          }
+        ],
+        "setupDetail": "Set reminderMinutes (default 60). Every 15 minutes, intake reads all timed Calendar events in the next reminder window. Configure the source Calendar and genuine permission labels. Keep callsEnabled false until your own setup is ready. Optional output nodes must be configured or removed and the result path reconnected as described below."
       }
     },
     {
@@ -671,7 +700,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "qualification",
@@ -695,7 +724,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Google Sheets trigger and result upsert, Slack message delivery, New live call initiation and fresh asynchronous completion.",
+            "Published Ringee 0.1.2 does not expose a direct qualification score. Routing uses actual supported outcomes, not an invented score.",
+            "Use a unique input record ID, current source permission/suppression evidence and a recipient IANA timezone. Configure the selected result tab and Slack channel."
+          ],
+          "coreOutcome": "Read an approved Sheets queue, make the permitted Ringee conversation and retain its actual outcome for sales handoff.",
+          "sourceSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b"
+        }
       }
     },
     {
@@ -741,7 +782,7 @@
       ],
       "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
       "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
-      "expectedResults": "A first-contact call result, a CRM note and an explicit handoff for unresolved leads.",
+      "expectedResults": "A first-contact result, updated HubSpot contact properties when a real email is available, and an explicit handoff for unresolved leads.",
       "ringeeLink": "https://ringee.io",
       "status": {
         "importedInN8n": true,
@@ -749,7 +790,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "speed",
@@ -773,7 +814,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Production authenticated-intake delivery, HubSpot contact upsert and custom properties, Google Sheets result upsert and Slack post, New live call initiation and fresh completion.",
+            "A webhook payload must come from a trusted form/CRM and cannot invent permission. Configure native header authentication and replace source placeholders.",
+            "HubSpot writes contact properties, not a timeline-note engagement. Missing email skips that write. Connected destinations must be configured; failure after initiation requires reconciliation, never a replacement call."
+          ],
+          "coreOutcome": "Accept a trusted authenticated lead payload, make the permitted call and update HubSpot contact properties when a real email is present.",
+          "sourceSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274"
+        }
       }
     },
     {
@@ -828,7 +881,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "callback",
@@ -852,7 +905,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Genuine production missed-call delivery and detail reconciliation, Google Sheets permission lookup/result write, Slack notification and a new real callback.",
+            "A missed call is not consent. Call Get establishes inbound human direction because call.missed alone does not. Keep callback permissions separate from result rows.",
+            "Configure the native Ringee Trigger signing secret, HTTPS production URL and subscribed events. HMAC freshness, loop guards and bounded dedupe were checked locally; delivery is not exactly once."
+          ],
+          "coreOutcome": "Verify a genuine missed inbound event and an authoritative permission row before one controlled callback per caller/local day.",
+          "sourceSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732"
+        }
       }
     },
     {
@@ -912,7 +977,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "agent",
@@ -936,7 +1001,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Live OpenAI/model-provider credentials, tool invocation and selected model behavior, Production authenticated intake, Sheets result upsert, Slack post and fresh telephone lifecycle.",
+            "Recipient, agent and idempotency key stay outside model control. A model response cannot grant consent or change the approved billable target. Destructive operations are not tools.",
+            "Use the documented n8n 2.49.7/Ringee 0.1.2 native generated Tool variant. Configure a tool-capable chat model; self-hosted community-tool usage must be enabled where required."
+          ],
+          "coreOutcome": "Let a native n8n AI Agent use a Ringee phone tool for an already approved fixed recipient and call identity.",
+          "sourceSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d"
+        }
       }
     },
     {
@@ -982,7 +1059,7 @@
       ],
       "sampleData": "Synthetic example-input.json beside the workflow. The only demonstration phone is +14155550123; it is fictional and must be replaced with an authorized test destination.",
       "errorHandling": "Fail closed on missing eligibility evidence or calling hours. Default one call per execution, hard cap five, one record at a time. A queued call is immediately withdrawn rather than allowed to drift outside the calling window. Two bounded result reads follow; unresolved or delayed analysis is recorded for manual review. No automatic redial and no retryOnFail on any paid operation. Ringee enforces DNC, financial, concurrency and provider capacity gates.",
-      "expectedResults": "An auditable follow-up activity with a next action for the sales owner.",
+      "expectedResults": "A recorded Ringee result, HubSpot contact properties and a deduplicated Sheets follow-up task for the sales owner.",
       "ringeeLink": "https://ringee.io",
       "status": {
         "importedInN8n": true,
@@ -990,7 +1067,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "followup",
@@ -1014,15 +1091,27 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: CRM automation delivery, HubSpot contact read/upsert and properties, Sheets results/task upserts and Slack post, New live call initiation and fresh asynchronous completion.",
+            "The customer CRM automation supplies a stable due-activity ID and permission evidence. This export does not poll or create a native HubSpot engagement.",
+            "Follow-up tasks are upserted in a dedicated Sheets Tasks tab. Match real email and configure the four documented HubSpot text properties; preserve activity IDs for duplicate prevention."
+          ],
+          "coreOutcome": "Use an authorized due-activity webhook, enrich the HubSpot contact and retain the Ringee outcome with a follow-up task queue.",
+          "sourceSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3"
+        }
       }
     },
     {
       "id": "commercial-07-call-summary-to-crm",
       "file": "commercial/07-call-summary-to-crm/workflow.json",
       "title": "Summarize Ringee phone calls and update HubSpot automatically",
-      "description": "Keep call summaries and available transcripts with the CRM contact and create a follow-up task when the supported outcome calls for one.",
-      "businessUseCase": "Keep call summaries and available transcripts with the CRM contact and create a follow-up task when the supported outcome calls for one.",
+      "description": "Keep actual call summaries and outcomes with the HubSpot contact and queue supported follow-ups. Available transcript text stays in Ringee and the Conversation record by default.",
+      "businessUseCase": "Keep actual call summaries and outcomes with the HubSpot contact and queue supported follow-ups. Available transcript text stays in Ringee and the Conversation record by default.",
       "audience": "Sales operations, account managers and CRM automation agencies.",
       "requiredIntegrations": [
         "Ringee",
@@ -1062,7 +1151,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "summary",
@@ -1086,7 +1175,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Genuine production completion/recording events for this workflow, HubSpot contact-property upsert, Sheets result/task upserts and Slack message delivery.",
+            "Available transcript text stays in the Conversation record/Ringee; the export does not copy it to HubSpot or Slack by default. CRM summary writes are essential to the advertised CRM sync and require configuration.",
+            "Analysis/transcripts can be missing or delayed; bounded reads retain analysis_pending. A real email is required for the CRM match. Follow-up tasks use Sheets, not duplicate-prone CRM engagements. This workflow initiates no calls."
+          ],
+          "coreOutcome": "Read supported Ringee conversation results and write summary/outcome contact properties to HubSpot, with a Sheets follow-up queue.",
+          "sourceSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1"
+        }
       }
     },
     {
@@ -1134,7 +1235,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "receptionist",
@@ -1158,7 +1259,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: A genuine inbound receptionist call/event and delayed analysis, HubSpot contact properties, Sheets result upsert and Slack handoff.",
+            "The receptionist answers inside Ringee and must already be assigned to a number. This workflow coordinates records and notifications; it is not a live phone-transfer operation.",
+            "Use supported returned fields, not an assumed department/urgency schema. Missing email skips CRM; incomplete analysis requires human review. Configure retained handoff destinations. This workflow initiates no outbound call."
+          ],
+          "coreOutcome": "Route the actual completed inbound Ringee receptionist conversation to a team channel and CRM contact.",
+          "sourceSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d"
+        }
       }
     },
     {
@@ -1211,7 +1324,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "booking",
@@ -1235,7 +1348,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Live Sheets intake/result/booking upserts and Slack posts, The agent's real calendar write and genuine production meeting.created delivery, A new live booking call and asynchronous completion.",
+            "Configure the booking agent and its connected calendar in Ringee. A meeting_booked outcome alone does not prove an external calendar write.",
+            "Sync the actual meetingId/scheduledAt/duration and optional externalEventId from the signed event. Never create a second Calendar event from an outcome or depend on an appointment object absent from the published result serializer."
+          ],
+          "coreOutcome": "Call eligible prospects with an existing Ringee booking agent, then sync genuine meeting.created events to a booking log.",
+          "sourceSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034"
+        }
       }
     },
     {
@@ -1285,7 +1410,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "invoice",
@@ -1309,7 +1434,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Live Sheets invoice reads/result upserts and Slack delivery, Configured reminder agent behavior and a fresh real call.",
+            "Only authorized, open, undisputed invoices in the documented due window qualify. Paid/disputed/previously attempted records are held.",
+            "The agent must not collect card/bank credentials, passwords or payment tokens. The workflow neither charges a customer nor marks an invoice paid; staff verify payment in the billing system."
+          ],
+          "coreOutcome": "Read eligible authorized invoice rows and record the reminder conversation for staff review.",
+          "sourceSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a"
+        }
       }
     },
     {
@@ -1359,7 +1496,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "sheet",
@@ -1383,7 +1520,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: Live Sheets queue/result operations and Slack notification, Fresh real batch calling and asynchronous provider timing.",
+            "Default one call per run; hard cap five. This is a per-execution count limit, not a global currency budget or cross-execution mutex.",
+            "No public DNC-query or hard spending-budget operation is used. Supply authoritative suppression/permission data and monitor credit; keep stable row IDs and namespace after an ambiguous initiation."
+          ],
+          "coreOutcome": "Process a small approved Sheets queue serially with persistent call identities and explicit hold reasons.",
+          "sourceSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90"
+        }
       }
     },
     {
@@ -1424,7 +1573,7 @@
         "ringeeNodesExecutedAgainstMockApi": true,
         "testedWithLiveThirdPartyAccounts": false
       },
-      "publicationStatus": "Implemented locally; publication and live acceptance pending",
+      "publicationStatus": "Validated export; Ringee.io/GitHub collection release prepared; final merge/deploy authorization pending. Official n8n submission held for external catalog investigation.",
       "dependsOnUnavailable": null,
       "commercial": {
         "kind": "report",
@@ -1448,7 +1597,19 @@
         "websiteUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
         "qaStatus": "Validated",
         "implementationStatus": "Implemented",
-        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending."
+        "qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
+        "publicationReview": {
+          "reviewed": true,
+          "evidenceAcceptedForPreparation": true,
+          "unverifiedOperationsDisclosed": true,
+          "validationNotes": [
+            "Live integration operations not exercised: The real reporting-period dataset/pagination for this workflow, Slack destination/permissions and scheduled delivery.",
+            "Completed is not proof of an answered or successful sales call. Use answeredAt, recorded duration and canonical outcomes; do not infer revenue, conversion, cost or qualification scores.",
+            "Configure the reporting period, schedule/timezone, Ringee credential and Slack channel. Empty periods still produce a report; local pagination coverage included 205 records. This workflow initiates no calls."
+          ],
+          "coreOutcome": "Aggregate actual public Ringee call records into a scheduled Slack activity report.",
+          "sourceSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1"
+        }
       }
     }
   ]

@@ -14,7 +14,7 @@ For Inbound sales, home services, real estate and marketing agencies.
 
 A server-side form or CRM sends an authenticated normalized lead. The workflow checks consent and calling hours, upserts the Ringee contact, starts one call, waits for analysis and updates HubSpot by email when one is available.
 
-Expected outcome: A first-contact call result, a CRM note and an explicit handoff for unresolved leads.
+Expected outcome: A first-contact result, updated HubSpot contact properties when a real email is available, and an explicit handoff for unresolved leads.
 
 ## Requirements and credentials
 
@@ -72,7 +72,7 @@ Ringee Trigger authenticates the exact raw body using HMAC and checks timestamp 
 
 ## Compatibility and QA
 
-Target: n8n 2.49.7, published n8n-nodes-ringee 0.1.2 and its generated native AI Tool variant. Built-in integrations only; no additional community packages. Verified Ringee is available on n8n Cloud; actual Cloud execution and connected-service acceptance remain separately tracked. Do not infer compatibility with every older or newer n8n release.
+Target: n8n 2.49.7, published n8n-nodes-ringee 0.1.2 and its generated native AI Tool variant. Built-in integrations only; no additional community packages. This exact export successfully imported into n8n Cloud. Existing local/mock execution evidence is retained; connected services remain untested live as listed below. Do not infer compatibility with every older or newer n8n release.
 
 Imported into real n8n: true; real definitions checked: true; published Ringee executed with mock API: true; live third-party end-to-end: false. See the current [QA report](../../../docs/distribution/qa-report.md) for evidence and limitations.
 
@@ -82,4 +82,15 @@ Setup estimate: **30–50 minutes**. Planning estimate for an already approved R
 
 [Ringee integration setup](https://ringee.io/integrations/n8n) · [Public API](https://docs.ringee.io/api/overview) · [Events and results](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/events-and-results.md) · [Idempotency](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/idempotency.md).
 
-[Create your Ringee account and configure a first authorized test](https://ringee.io/integrations/n8n?utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=03-instant-inbound-leads).
+[Create your Ringee account and configure a first authorized test](https://ringee.io/integrations/n8n).
+
+## Publication review and live-test limits
+
+Core outcome: Accept a trusted authenticated lead payload, make the permitted call and update HubSpot contact properties when a real email is present.
+
+The workflow JSON is unchanged from its recorded local validation and successful native Cloud import. External operations not live-tested: Production authenticated-intake delivery; HubSpot contact upsert and custom properties; Google Sheets result upsert and Slack post; New live call initiation and fresh completion.
+
+- A webhook payload must come from a trusted form/CRM and cannot invent permission. Configure native header authentication and replace source placeholders.
+- HubSpot writes contact properties, not a timeline-note engagement. Missing email skips that write. Connected destinations must be configured; failure after initiation requires reconciliation, never a replacement call.
+
+This is not a complete live end-to-end test claim. Configure required services and retained outputs using native credentials; no additional demonstration connection or call was performed for this release. Official n8n submission is prepared but held until n8n resolves its catalog issue. [Full risk review](../../../docs/distribution/template-risks.md#03-instant-inbound-leads).

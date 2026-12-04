@@ -11,7 +11,7 @@
 
 Ringee community node for [n8n](https://n8n.io): start AI voice agent calls, read results, transcripts and recordings, manage contacts, and react to call events. Built for AI appointment reminders, lead qualification, missed-call callbacks, AI receptionists, and AI agents that pick up the phone.
 
-> **Status.** This is a community node. It has **not been verified by n8n yet**, so it is not available on n8n Cloud. Install it on self-hosted n8n through _Settings → Community nodes_ (see [Installation](#installation)), or use the [HTTP Request alternative](workflows/alternatives/01-ai-appointment-reminder-http-request.json) on n8n Cloud. The verification work is tracked in [docs/n8n-verification-checklist.md](docs/n8n-verification-checklist.md).
+> **Status.** n8n support confirmed that **n8n-nodes-ringee 0.1.2 is verified and correctly listed**. Install the native Ringee node in n8n Cloud or compatible self-hosted n8n. Template submission #24211 is held by an external n8n catalog issue under investigation; Ringee.io and GitHub distribution continue independently.
 
 [Quick start](#make-your-first-ai-phone-call-in-under-5-minutes) ·
 [Installation](#installation) ·
@@ -64,7 +64,7 @@ N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true
 
 ### n8n Cloud
 
-Cloud installs only [verified](docs/n8n-verification-checklist.md) community nodes. Until Ringee is verified, use the [HTTP Request alternative](workflows/alternatives/01-ai-appointment-reminder-http-request.json) with a Header Auth credential.
+Search for **Ringee** in the n8n Cloud editor and install the verified integration. An instance owner or admin may need to enable Verified Community Nodes in the Cloud Admin Panel. The commercial collection uses native Ringee nodes.
 
 ## Credentials
 
@@ -187,19 +187,9 @@ See [docs/ai-agent-tools.md](docs/ai-agent-tools.md) and [template 10](workflows
 
 ## Workflow templates
 
-The [commercial collection](workflows/commercial/README.md) contains 12 business workflows with setup guides, fictional input, explicit consent and calling-hour gates, persistent call keys, serial batches and bounded result reads. Calls are disabled by default. These use the published **v0.1.2** node; no npm release is required.
+[Twelve commercial workflows](workflows/commercial/README.md) cover appointments, lead qualification, instant inbound lead calls, missed-call recovery, AI Agent tools, CRM follow-ups, summaries, receptionist handoffs, booking, invoice reminders, controlled Sheets calling and sales reports. Every template includes downloadable JSON, a setup guide, synthetic input and an exact workflow diagram.
 
-Start with the five priority workflows:
-
-| Business outcome                        | Import and setup                                                                       |
-| --------------------------------------- | -------------------------------------------------------------------------------------- |
-| Confirm Google Calendar appointments    | [Appointment confirmation](workflows/commercial/01-appointment-confirmation/README.md) |
-| Qualify opted-in leads                  | [Lead qualification](workflows/commercial/02-lead-qualification/README.md)             |
-| Contact inbound leads promptly          | [Instant inbound leads](workflows/commercial/03-instant-inbound-leads/README.md)       |
-| Recover authorized missed calls         | [Missed-call recovery](workflows/commercial/04-missed-call-recovery/README.md)         |
-| Give an AI Agent an approved phone tool | [AI Agent phone tool](workflows/commercial/05-ai-agent-phone-tool/README.md)           |
-
-The [distribution tracker](docs/distribution/publication-tracker.json) distinguishes local implementation, QA, publication, submission and approval. [QA evidence and remaining acceptance work](docs/distribution/qa-report.md) accompany the release candidates.
+The [appointment template is live](https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation). The remaining eleven are prepared for Ringee.io and GitHub main publication after green CI and final owner authorization. See the [publication tracker](docs/distribution/publication-tracker.md), [template risks and untested integrations](docs/distribution/template-risks.md), and [publication request](docs/distribution/collection-publication-request.md). The exports use published Ringee **0.1.2**, stay inactive, and preserve their validated hashes. Official n8n submissions are held until the external catalog investigation is resolved.
 
 Twelve importable workflows in [`workflows/`](workflows/), documented in [docs/workflow-templates.md](docs/workflow-templates.md):
 

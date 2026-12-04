@@ -1,294 +1,290 @@
 {
-  "preparedOn": "2026-12-03",
-  "publicationStatus": "Planned",
-  "pages": [
-    {
-      "slug": "01-appointment-confirmation",
-      "title": "n8n AI appointment confirmation with Calendar | Ringee",
-      "description": "Confirm eligible Calendar appointments with AI phone calls. Read the real outcome, update the event color and send follow-ups to your team.",
-      "canonicalPath": "/integrations/n8n/templates/01-appointment-confirmation",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n appointment reminders",
-        "n8n Google Calendar AI phone calls",
-        "n8n appointment confirmation"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "01-appointment-confirmation"
-      }
-    },
-    {
-      "slug": "02-lead-qualification",
-      "title": "n8n AI lead qualification calls | Ringee",
-      "description": "Call opted-in leads from Google Sheets with Ringee AI. Save actual conversation outcomes and route sales-ready leads to Slack.",
-      "canonicalPath": "/integrations/n8n/templates/02-lead-qualification",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n lead qualification",
-        "n8n AI voice agents",
-        "n8n sales qualification"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "02-lead-qualification"
-      }
-    },
-    {
-      "slug": "03-instant-inbound-leads",
-      "title": "n8n speed-to-lead calls with HubSpot | Ringee",
-      "description": "Respond to inbound form or CRM leads with authorized AI calls during local hours, then update HubSpot and notify sales.",
-      "canonicalPath": "/integrations/n8n/templates/03-instant-inbound-leads",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n speed-to-lead automation",
-        "n8n inbound lead phone call",
-        "n8n CRM phone call integration"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "03-instant-inbound-leads"
-      }
-    },
-    {
-      "slug": "04-missed-call-recovery",
-      "title": "n8n missed call recovery with AI callbacks | Ringee",
-      "description": "Turn signed Ringee missed-call events into authorized AI callbacks, with caller deduplication, local calling hours and a final outcome log.",
-      "canonicalPath": "/integrations/n8n/templates/04-missed-call-recovery",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n missed call automation",
-        "n8n automatic callback",
-        "n8n recover missed calls"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "04-missed-call-recovery"
-      }
-    },
-    {
-      "slug": "05-ai-agent-phone-tool",
-      "title": "n8n AI Agent phone call tool | Ringee",
-      "description": "Attach a native Ringee tool to an n8n AI Agent for one pre-approved phone call. Keep billable targets outside model control.",
-      "canonicalPath": "/integrations/n8n/templates/05-ai-agent-phone-tool",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n AI Agent phone call tools",
-        "n8n AI phone calls",
-        "n8n agent Ringee tool"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "05-ai-agent-phone-tool"
-      }
-    },
-    {
-      "slug": "06-crm-sales-follow-up",
-      "title": "n8n HubSpot sales follow-up calls | Ringee",
-      "description": "Start authorized AI follow-up calls from due HubSpot activities. Save actual outcomes and create deduplicated follow-up tasks.",
-      "canonicalPath": "/integrations/n8n/templates/06-crm-sales-follow-up",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n sales automation",
-        "n8n CRM follow-up calls",
-        "n8n HubSpot Ringee"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "06-crm-sales-follow-up"
-      }
-    },
-    {
-      "slug": "07-call-summary-to-crm",
-      "title": "n8n call summaries and transcripts to HubSpot | Ringee",
-      "description": "Read Ringee call summaries and available transcripts, update HubSpot and log follow-up tasks without copying sensitive text to Slack.",
-      "canonicalPath": "/integrations/n8n/templates/07-call-summary-to-crm",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n call transcript CRM",
-        "n8n phone call summaries",
-        "n8n Ringee HubSpot"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "07-call-summary-to-crm"
-      }
-    },
-    {
-      "slug": "08-ai-receptionist-handoff",
-      "title": "n8n AI receptionist handoffs to Slack and HubSpot | Ringee",
-      "description": "Route Ringee AI receptionist conversations to Slack and HubSpot. The receptionist handles the call; n8n coordinates the handoff.",
-      "canonicalPath": "/integrations/n8n/templates/08-ai-receptionist-handoff",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n AI receptionist",
-        "n8n receptionist Slack CRM",
-        "n8n inbound voice AI workflows"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "08-ai-receptionist-handoff"
-      }
-    },
-    {
-      "slug": "09-ai-appointment-booking",
-      "title": "n8n AI appointment booking and call outcomes | Ringee",
-      "description": "Use a configured Ringee booking agent to call eligible prospects, then sync genuine meeting events into Google Sheets.",
-      "canonicalPath": "/integrations/n8n/templates/09-ai-appointment-booking",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n AI appointment scheduling",
-        "n8n AI phone appointment booking",
-        "n8n voice AI workflows"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "09-ai-appointment-booking"
-      }
-    },
-    {
-      "slug": "10-authorized-payment-reminders",
-      "title": "n8n authorized invoice reminder phone calls | Ringee",
-      "description": "Send authorized invoice reminder calls from Google Sheets with Ringee AI. Route outcomes to staff without collecting payment details.",
-      "canonicalPath": "/integrations/n8n/templates/10-authorized-payment-reminders",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n invoice payment reminders",
-        "n8n authorized customer reminder calls",
-        "n8n voice payment reminder"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "10-authorized-payment-reminders"
-      }
-    },
-    {
-      "slug": "11-controlled-sheet-calling",
-      "title": "n8n Google Sheets AI call batches | Ringee",
-      "description": "Run small AI call batches from Google Sheets with Ringee. Check local hours and consent, then save the actual call results.",
-      "canonicalPath": "/integrations/n8n/templates/11-controlled-sheet-calling",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n Google Sheets AI calling",
-        "n8n controlled calling workflow",
-        "n8n spreadsheet voice automation"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "11-controlled-sheet-calling"
-      }
-    },
-    {
-      "slug": "12-sales-call-performance-report",
-      "title": "n8n daily and weekly sales call reports | Ringee",
-      "description": "Aggregate Ringee call records into daily or weekly Slack reports, with real answer timestamps, duration and canonical outcome counts.",
-      "canonicalPath": "/integrations/n8n/templates/12-sales-call-performance-report",
-      "canonicalHost": "https://www.ringee.io",
-      "canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
-      "plannedUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
-      "indexable": true,
-      "sitemapPrepared": true,
-      "keywords": [
-        "n8n sales call reporting",
-        "n8n call performance summary",
-        "n8n Ringee reports"
-      ],
-      "structuredData": "SoftwareSourceCode",
-      "officialUrl": null,
-      "utm": {
-        "utm_source": "n8n",
-        "utm_medium": "template",
-        "utm_campaign": "ringee_workflows",
-        "utm_content": "12-sales-call-performance-report"
-      }
-    }
-  ]
+	"preparedOn": "2026-12-04",
+	"publicationStatus": "First template live; remaining eleven prepared in website PR #189, pending CI and final owner merge/deploy authorization",
+	"pages": [
+		{
+			"slug": "01-appointment-confirmation",
+			"title": "n8n AI appointment confirmation with Calendar | Ringee",
+			"description": "Confirm eligible Calendar appointments with Ringee AI phone calls and read real outcomes. Optional Calendar colors, Sheets logging and Slack alerts.",
+			"canonicalPath": "/integrations/n8n/templates/01-appointment-confirmation",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n appointment reminders",
+				"n8n Google Calendar AI phone calls",
+				"n8n appointment confirmation"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "01-appointment-confirmation"
+			},
+			"publicationStatus": "Published on Ringee"
+		},
+		{
+			"slug": "02-lead-qualification",
+			"title": "n8n AI lead qualification calls | Ringee",
+			"description": "Call opted-in leads from Google Sheets with Ringee AI. Save actual conversation outcomes and route sales-ready leads to Slack.",
+			"canonicalPath": "/integrations/n8n/templates/02-lead-qualification",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/02-lead-qualification",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": ["n8n lead qualification", "n8n AI voice agents", "n8n sales qualification"],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "02-lead-qualification"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "03-instant-inbound-leads",
+			"title": "n8n speed-to-lead calls with HubSpot | Ringee",
+			"description": "Respond to inbound form or CRM leads with authorized AI calls during local hours, then update HubSpot and notify sales.",
+			"canonicalPath": "/integrations/n8n/templates/03-instant-inbound-leads",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/03-instant-inbound-leads",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n speed-to-lead automation",
+				"n8n inbound lead phone call",
+				"n8n CRM phone call integration"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "03-instant-inbound-leads"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "04-missed-call-recovery",
+			"title": "n8n missed call recovery with AI callbacks | Ringee",
+			"description": "Turn signed Ringee missed-call events into authorized AI callbacks, with caller deduplication, local calling hours and a final outcome log.",
+			"canonicalPath": "/integrations/n8n/templates/04-missed-call-recovery",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/04-missed-call-recovery",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n missed call automation",
+				"n8n automatic callback",
+				"n8n recover missed calls"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "04-missed-call-recovery"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "05-ai-agent-phone-tool",
+			"title": "n8n AI Agent phone call tool | Ringee",
+			"description": "Attach a native Ringee tool to an n8n AI Agent for one pre-approved phone call. Keep billable targets outside model control.",
+			"canonicalPath": "/integrations/n8n/templates/05-ai-agent-phone-tool",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/05-ai-agent-phone-tool",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": ["n8n AI Agent phone call tools", "n8n AI phone calls", "n8n agent Ringee tool"],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "05-ai-agent-phone-tool"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "06-crm-sales-follow-up",
+			"title": "n8n HubSpot sales follow-up calls | Ringee",
+			"description": "Start authorized AI follow-up calls from due HubSpot activities. Save actual outcomes and create deduplicated follow-up tasks.",
+			"canonicalPath": "/integrations/n8n/templates/06-crm-sales-follow-up",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/06-crm-sales-follow-up",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": ["n8n sales automation", "n8n CRM follow-up calls", "n8n HubSpot Ringee"],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "06-crm-sales-follow-up"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "07-call-summary-to-crm",
+			"title": "n8n call summaries and outcomes to HubSpot | Ringee",
+			"description": "Send Ringee call summaries and outcomes to HubSpot. Keep available transcripts in Ringee and queue follow-ups in Google Sheets.",
+			"canonicalPath": "/integrations/n8n/templates/07-call-summary-to-crm",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/07-call-summary-to-crm",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": ["n8n call transcript CRM", "n8n phone call summaries", "n8n Ringee HubSpot"],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "07-call-summary-to-crm"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "08-ai-receptionist-handoff",
+			"title": "n8n AI receptionist handoffs to Slack and HubSpot | Ringee",
+			"description": "Route Ringee AI receptionist conversations to Slack and HubSpot. The receptionist handles the call; n8n coordinates the handoff.",
+			"canonicalPath": "/integrations/n8n/templates/08-ai-receptionist-handoff",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/08-ai-receptionist-handoff",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n AI receptionist",
+				"n8n receptionist Slack CRM",
+				"n8n inbound voice AI workflows"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "08-ai-receptionist-handoff"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "09-ai-appointment-booking",
+			"title": "n8n AI appointment booking and call outcomes | Ringee",
+			"description": "Use a configured Ringee booking agent to call eligible prospects, then sync genuine meeting events into Google Sheets.",
+			"canonicalPath": "/integrations/n8n/templates/09-ai-appointment-booking",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/09-ai-appointment-booking",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n AI appointment scheduling",
+				"n8n AI phone appointment booking",
+				"n8n voice AI workflows"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "09-ai-appointment-booking"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "10-authorized-payment-reminders",
+			"title": "n8n authorized invoice reminder phone calls | Ringee",
+			"description": "Send authorized invoice reminder calls from Google Sheets with Ringee AI. Route outcomes to staff without collecting payment details.",
+			"canonicalPath": "/integrations/n8n/templates/10-authorized-payment-reminders",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/10-authorized-payment-reminders",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n invoice payment reminders",
+				"n8n authorized customer reminder calls",
+				"n8n voice payment reminder"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "10-authorized-payment-reminders"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "11-controlled-sheet-calling",
+			"title": "n8n Google Sheets AI call batches | Ringee",
+			"description": "Run small AI call batches from Google Sheets with Ringee. Check local hours and consent, then save the actual call results.",
+			"canonicalPath": "/integrations/n8n/templates/11-controlled-sheet-calling",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/11-controlled-sheet-calling",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n Google Sheets AI calling",
+				"n8n controlled calling workflow",
+				"n8n spreadsheet voice automation"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "11-controlled-sheet-calling"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		},
+		{
+			"slug": "12-sales-call-performance-report",
+			"title": "n8n daily and weekly sales call reports | Ringee",
+			"description": "Aggregate Ringee call records into daily or weekly Slack reports, with real answer timestamps, duration and canonical outcome counts.",
+			"canonicalPath": "/integrations/n8n/templates/12-sales-call-performance-report",
+			"canonicalHost": "https://www.ringee.io",
+			"canonicalUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
+			"plannedUrl": "https://www.ringee.io/integrations/n8n/templates/12-sales-call-performance-report",
+			"indexable": true,
+			"sitemapPrepared": true,
+			"keywords": [
+				"n8n sales call reporting",
+				"n8n call performance summary",
+				"n8n Ringee reports"
+			],
+			"structuredData": "SoftwareSourceCode",
+			"officialUrl": null,
+			"utm": {
+				"utm_source": "n8n",
+				"utm_medium": "template",
+				"utm_campaign": "ringee_workflows",
+				"utm_content": "12-sales-call-performance-report"
+			},
+			"publicationStatus": "Ready to publish; final authorization pending"
+		}
+	]
 }

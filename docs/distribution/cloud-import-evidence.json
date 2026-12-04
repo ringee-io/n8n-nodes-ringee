@@ -1,0 +1,92 @@
+{
+	"scope": "Reused prior native n8n Cloud imports/read-back; no new imports or executions for this release. Private credential refs never appear in exports.",
+	"n8n": "2.49.7",
+	"publishedRingee": "0.1.2",
+	"importedTemplates": 12,
+	"imports": [
+		{
+			"slug": "01-appointment-confirmation",
+			"workflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+			"nodes": 31,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "02-lead-qualification",
+			"workflowSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+			"nodes": 29,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "03-instant-inbound-leads",
+			"workflowSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+			"nodes": 32,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "04-missed-call-recovery",
+			"workflowSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+			"nodes": 32,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "05-ai-agent-phone-tool",
+			"workflowSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+			"nodes": 38,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "06-crm-sales-follow-up",
+			"workflowSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+			"nodes": 37,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "07-call-summary-to-crm",
+			"workflowSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+			"nodes": 26,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "08-ai-receptionist-handoff",
+			"workflowSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+			"nodes": 23,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "09-ai-appointment-booking",
+			"workflowSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+			"nodes": 35,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "10-authorized-payment-reminders",
+			"workflowSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+			"nodes": 30,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "11-controlled-sheet-calling",
+			"workflowSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+			"nodes": 30,
+			"inactive": true,
+			"importReadBackVerified": true
+		},
+		{
+			"slug": "12-sales-call-performance-report",
+			"workflowSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+			"nodes": 10,
+			"inactive": true,
+			"importReadBackVerified": true
+		}
+	]
+}

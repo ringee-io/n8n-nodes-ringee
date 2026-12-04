@@ -1,5 +1,7 @@
 # Official n8n submission requirements
 
+**Current instruction — 4 December 2026:** n8n support confirmed verified Ringee 0.1.2 is correctly listed and internally escalated the rejection of #24211. Support said: "There's nothing you need to change for now, and we'll follow up here." Leave #24211 unchanged and hold every official submission. The observations below are historical; they do not authorize portal actions. Ringee.io/GitHub publication continues independently.
+
 Research and authenticated Chrome form observations: **2–3 December 2026**. The current guideline page was read in full on 3 December. The dashboard was rechecked on **3 December** and still showed no shared templates and three remaining to creator verification. Recheck account-specific limits and the final form when submitting. No hidden submission API was used.
 
 ## Primary sources
@@ -25,7 +27,7 @@ Research and authenticated Chrome form observations: **2–3 December 2026**. Th
 | Final action         | “Submit for AI review” was disabled before upload/agreement. It was never clicked. The exact first-template JSON was uploaded on 3 December; Terms remained unchecked and submission stayed disabled.     |
 | Profile requirements | Profile completeness and any later onboarding requirements have not been fully verified. Inspect them before submission; do not assume node verification satisfies them.                                  |
 
-No submission ID, review date, approval date or official template URL exists for these twelve candidates.
+Current exception observed on 3 December: existing draft **24211** is at Finalize submission after automated review. This agent did not trigger that transition and has not clicked Submit for human review. No human-review date, approval date or official library URL is claimed.
 
 ## Quality requirements applied
 
@@ -43,16 +45,11 @@ Every export has a yellow overview at the upper left, between 100 and 300 words,
 
 The pages inspected did not establish a blanket permission for promotional copy or every UTM link. Keep a useful, restrained setup CTA. Inspect the portal-generated description, links and any review feedback before publication. Preserve attribution only where allowed; remove campaign parameters from the official description if requested. The Ringee website can retain its own transparent campaign links.
 
-## Submission sequence
+## Submission sequence after the catalog issue is resolved
 
-1. Finish authorized demo-account acceptance for appointment confirmation, keeping the workflow inactive until every selector and destination is configured.
-2. Inspect the creator profile and final form. Review the candidate's JSON, notes, image and [prepared description](submissions/01-appointment-confirmation.md).
-3. Obtain the owner's explicit approval for this final external submission. Approval has not been given in this session. Terms acceptance also requires the owner's confirmation at the point of action.
-4. Upload the genuine JSON. Review generated metadata for unsupported claims and correct it using visible supported controls, if offered. Submit through the visible portal.
-5. Record the actual submission date/reference and status **Submitted to n8n**. A successful submission is not approval.
-6. Apply review requests under **Changes requested**. Record **Approved** only from an actual approval notice, and **Published in the official library** only after an official URL exists.
-7. With the next available slot, continue P0 in order: qualification, instant inbound leads, missed calls, AI Agent tool. Continue P1 after those submissions, observing the account's current limit each time.
+1. Review the n8n support resolution and current creator-account slot. Leave #24211 unchanged unless the owner explicitly authorizes a specific response to new guidance.
+2. Keep the remaining eleven exact JSON exports, descriptions, categories, keywords, prerequisites and diagrams ready. Existing local QA and Cloud imports are retained; do not claim complete live connected-service validation.
+3. Obtain separate owner authorization for an official submission. Review generated metadata and any required terms through supported visible portal controls at that time.
+4. Record actual submission/reference, review requests, approval and official publication URL only from observed evidence. Resume the prepared P0-first order as account limits permit.
 
-Do not add official-library links to Ringee pages until those pages actually exist. Submission slots and review timing are controlled by n8n; no review or publication date has been promised.
-
-Current scope: only appointment confirmation is being accepted for the first submission. The other eleven descriptions remain prepared; no extra end-to-end tests or submissions are scheduled now.
+No official-library links appear on Ringee pages before those URLs exist. No review timing or publication date is promised. Final authorization for the present release covers only GitHub/Ringee.io merge and deployment; official submissions remain pending.

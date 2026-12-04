@@ -1,35 +1,28 @@
 # Ringee commercial workflow distribution
 
-Release candidate prepared **3 December 2026**. Twelve importable templates are implemented: five P0 and seven P1. Nine adapt existing Ringee templates and three add new use cases. All twelve have been imported into real local n8n and executed with the published Ringee package against a loopback mock. All twelve also imported successfully into n8n Cloud 2.49.7. The owner has limited further live acceptance to the first appointment-confirmation template.
+Updated **4 December 2026**. The first appointment template is live on Ringee.io and GitHub main. The remaining eleven are prepared for the same publication process: scoped repository PRs, passing CI, final owner merge/deployment authorization, then production verification.
 
-**These are release candidates. Live connected-service acceptance remains incomplete; no production deployment or official submission has occurred. No real telephone calls were placed.** The existing twelve starter downloads remain a separate public collection. The isolated GitHub candidate excludes unpublished runtime features.
+n8n support confirmed that **v0.1.2 is correctly listed as verified** and internally escalated the catalog rejection of **#24211**. Support said: "There's nothing you need to change for now, and we'll follow up here." That submission stays unchanged. All official n8n submissions remain held; Ringee.io and GitHub distribution proceed independently.
 
-## Review the deliverables
+## Review the collection
 
-- [All twelve workflows, guides, examples and diagrams](../../workflows/commercial/README.md)
-- [Existing template audit and reuse decisions](template-inventory.md)
-- [Commercial priority matrix](commercial-priority-matrix.md)
-- [Technical compatibility and limitations](technical-compatibility-matrix.md)
-- [QA report and reproducible local checks](qa-report.md)
-- [Clean export review](export-security-review.json) and [bundle file hashes](bundle-manifest.json)
-- [Creator Portal requirements and observed account limits](official-n8n-submission-requirements.md)
-- [Submission descriptions](submissions/README.md) and [metadata](submission-metadata.json)
-- [Publication tracker](publication-tracker.md) and [machine-readable tracker](publication-tracker.json)
-- [SEO metadata](seo-metadata.json)
-- [Distribution and attribution](distribution-and-attribution-report.md)
-- [Existing-site publication overlay and patch instructions](website/README.md)
-- [Remaining blockers and exact next actions](remaining-blockers.md)
+- [Twelve workflows, setup guides, examples and diagrams](../../workflows/commercial/README.md)
+- [Publication tracker](publication-tracker.md) and [machine-readable state](publication-tracker.json)
+- [Final publication request and rollout](collection-publication-request.md)
+- [Template-specific risks and untested external integrations](template-risks.md)
+- [Retained QA report](qa-report.md), [102 runtime scenarios](qa-evidence.json), [Cloud imports](cloud-import-evidence.json) and [read-only production acceptance](live-acceptance.json)
+- [Clean export review](export-security-review.json), [bundle hashes](bundle-manifest.json), [compatibility](technical-compatibility-matrix.md) and [priority matrix](commercial-priority-matrix.md)
+- [SEO metadata](seo-metadata.json), [acquisition and attribution](distribution-and-attribution-report.md) and [existing-site overlay](website/README.md)
+- [Prepared official submission copy](submissions/README.md), [metadata and hashes](submission-metadata.json), and [recorded portal requirements](official-n8n-submission-requirements.md)
 
-## First publication decision
+## Evidence and publication scope
 
-The first candidate is [appointment confirmation](../../workflows/commercial/01-appointment-confirmation/README.md). It has a concrete Calendar outcome, a configurable reminder interval and stable event call keys. Its import file is [workflow.json](../../workflows/commercial/01-appointment-confirmation/workflow.json). Native production reads and original result mapping passed against genuine historical confirmed/cannot_attend calls. Calendar/Sheets/Slack destination acceptance is pending. The other eleven retain their completed local QA and Cloud imports; additional end-to-end testing is deferred. See the [concrete publication request](appointment-publication-request.md) and [sanitized live evidence](live-acceptance.json).
+Reuse the completed **556-test workspace baseline**, **102 local runtime scenarios**, **nine additional safety checks**, **twelve successful n8n Cloud imports**, and the existing website implementation. The isolated candidate previously passed 542 tests; it excludes unrelated unpublished node work included in the 556-test workspace. CI on the publication PRs checks the actual release revisions. No completed runtime scenarios, Cloud imports or live integrations are rerun for distribution.
 
-The observed creator account permits **one pending submission**. Submit appointment confirmation first after acceptance and owner approval. Wait for its review to free the slot before submitting lead qualification, instant inbound leads, missed-call recovery and the AI Agent tool. Preparing the remaining templates does not depend on that review.
+Local mocked services and inactive imports do not prove complete live connected-service behavior. The review records the actual gaps for Google Calendar/Sheets, HubSpot, Slack, authenticated intake, event delivery, model tools and fresh calling lifecycles per template. Shared read-only Ringee production checks and genuine historical reminder outcomes remain separate evidence. Zero new calls are authorized or needed.
 
-`Validated` means only the explicitly recorded scope. The tracker separates mocked validation, production API reads, Cloud imports/executions, connected services and actual telephone calls. It does not imply official approval or complete production acceptance. Setup times are planning estimates; no timed live onboarding has been claimed.
+## Release boundaries
 
-## Maintaining the bundle
+The release contains marketing pages, exact JSON downloads, diagrams, guides, catalog metadata and publication records. It uses native Ringee nodes from published **0.1.2**. It changes no community-node runtime, npm version, production API or #24211 submission. All exports remain inactive, credential-free and unchanged from their validated hashes. Merge the GitHub collection before deploying the website so its guide and review links resolve on main.
 
-`workflows/catalog.json` is the metadata source. `npm run build:commercial` generates the JSON, guides, submission copy and SVG graphs; `npm run docs:templates` refreshes the main catalog documentation. `npm run prepare:commercial:website -- /path/to/ringee` generates the website overlay without changing that checkout. Base generators do not replace live acceptance evidence. Review their output before regenerating over the curated first-template submission description and current publication state. Publication and review states must be updated only from evidence, using the distinct statuses in the tracker.
-
-The checkout already contained unrelated source changes, including unpublished qualification features. Those changes are outside this distribution release. The templates target the actual published package, and the website patch contains no backend/API changes. Review and stage a scoped diff when publication is authorized; do not release the entire dirty checkout by accident.
+`workflows/catalog.json` remains the metadata source. `npm run docs:templates` updates catalog documentation. Website preparation uses `node scripts/prepare-commercial-website.mjs /path/to/ringee --eligible-only` and the overlay hash/patch helper. Do not regenerate workflow JSON or overwrite publication history to perform this release. Final merge and deployment remain pending owner authorization.

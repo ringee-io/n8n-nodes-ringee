@@ -33,8 +33,6 @@ Credentials: Ringee API; HubSpot OAuth2; Google Sheets OAuth2; Slack OAuth2. The
 
 Configure the receptionist and incoming number inside Ringee before using this workflow. n8n does not answer or stream the audio. Only inbound AI conversations pass the use-case gate. The actual summary and extractedData remain available for your team to review; this template does not assume an urgency or department schema. Customize routing only after observing your own agent’s actual output. Missing email skips CRM upsert and still reaches Slack.
 
-
-
 Create HubSpot contact properties ringee_last_call_id, ringee_last_outcome, ringee_last_summary and ringee_last_route as text fields. The native HubSpot node updates by real contact email. Without an email it skips that write; no synthetic address is substituted.
 
 ## Sheets and example data
@@ -53,8 +51,6 @@ Conversation/report records use only fields returned by Ringee’s public call d
 
 Signed Ringee events are verified by the published trigger where used. Two bounded reads label analysis and transcript availability. Destination failures retain a visible execution error; no call is placed.
 
-
-
 Ringee Trigger authenticates the exact raw body using HMAC and checks timestamp freshness. Its event cache and native Remove Duplicates history are bounded, best-effort deduplication, not an atomic exactly-once delivery guarantee. Sheets and CRM contact writes use stable upserts. Slack notifications can repeat after a crash or history eviction; do not trigger additional paid work from those notifications. An output failure stops remaining batch work and exposes a failed execution for reconciliation.
 
 ## Troubleshooting
@@ -69,7 +65,7 @@ Ringee Trigger authenticates the exact raw body using HMAC and checks timestamp 
 
 ## Compatibility and QA
 
-Target: n8n 2.49.7, published n8n-nodes-ringee 0.1.2 and its generated native AI Tool variant. Built-in integrations only; no additional community packages. Verified Ringee is available on n8n Cloud; actual Cloud execution and connected-service acceptance remain separately tracked. Do not infer compatibility with every older or newer n8n release.
+Target: n8n 2.49.7, published n8n-nodes-ringee 0.1.2 and its generated native AI Tool variant. Built-in integrations only; no additional community packages. This exact export successfully imported into n8n Cloud. Existing local/mock execution evidence is retained; connected services remain untested live as listed below. Do not infer compatibility with every older or newer n8n release.
 
 Imported into real n8n: true; real definitions checked: true; published Ringee executed with mock API: true; live third-party end-to-end: false. See the current [QA report](../../../docs/distribution/qa-report.md) for evidence and limitations.
 
@@ -79,4 +75,15 @@ Setup estimate: **25–45 minutes**. Planning estimate for an already approved R
 
 [Ringee integration setup](https://ringee.io/integrations/n8n) · [Public API](https://docs.ringee.io/api/overview) · [Events and results](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/events-and-results.md) · [Idempotency](https://github.com/ringee-io/n8n-nodes-ringee/blob/main/docs/idempotency.md).
 
-[Create your Ringee account and configure a first authorized test](https://ringee.io/integrations/n8n?utm_source=n8n&utm_medium=template&utm_campaign=ringee_workflows&utm_content=08-ai-receptionist-handoff).
+[Create your Ringee account and configure a first authorized test](https://ringee.io/integrations/n8n).
+
+## Publication review and live-test limits
+
+Core outcome: Route the actual completed inbound Ringee receptionist conversation to a team channel and CRM contact.
+
+The workflow JSON is unchanged from its recorded local validation and successful native Cloud import. External operations not live-tested: A genuine inbound receptionist call/event and delayed analysis; HubSpot contact properties, Sheets result upsert and Slack handoff.
+
+- The receptionist answers inside Ringee and must already be assigned to a number. This workflow coordinates records and notifications; it is not a live phone-transfer operation.
+- Use supported returned fields, not an assumed department/urgency schema. Missing email skips CRM; incomplete analysis requires human review. Configure retained handoff destinations. This workflow initiates no outbound call.
+
+This is not a complete live end-to-end test claim. Configure required services and retained outputs using native credentials; no additional demonstration connection or call was performed for this release. Official n8n submission is prepared but held until n8n resolves its catalog issue. [Full risk review](../../../docs/distribution/template-risks.md#08-ai-receptionist-handoff).

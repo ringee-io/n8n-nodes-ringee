@@ -1,0 +1,51 @@
+{
+	"verifiedAt": "2026-12-03T21:06:08.569298+00:00",
+	"websiteUrl": "https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation",
+	"downloadUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
+	"diagramUrl": "https://www.ringee.io/integrations/n8n/workflows/commercial/01-appointment-confirmation.svg",
+	"collectionUrl": "https://www.ringee.io/integrations/n8n",
+	"httpStatus": 200,
+	"workflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+	"diagramSha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d",
+	"inactiveExport": true,
+	"credentialFree": true,
+	"pinDataEmpty": true,
+	"canonicalAndSeoVerified": true,
+	"structuredDataVerified": true,
+	"collectionAndSitemapVerified": true,
+	"optionalWriteDisclosureVerified": true,
+	"registrationAttributionVerified": true,
+	"deploymentCommit": "b746fef5f05dfcc7fc0cc38ee347fe23a232f492",
+	"productionDeploymentId": 8268849252,
+	"newCalls": 0,
+	"nodeMergeCommit": "69db30fd5506a1e6eef0e9775fbcc242c1bd723d",
+	"websiteMergeCommit": "b746fef5f05dfcc7fc0cc38ee347fe23a232f492",
+	"productionDeploymentUrl": "https://ringee-frontend-mdnuasgis-publica-2fdcd970.vercel.app",
+	"productionDeploymentStatus": "success",
+	"creatorSubmission": {
+		"reference": "24211",
+		"portalUrl": "https://creators.n8n.io/workflows/24211/edit",
+		"submittedForHumanReview": true,
+		"confirmationObservedAt": "2026-12-03T21:10:37.700699+00:00",
+		"confirmation": "Template submitted; will be reviewed by the team",
+		"approvalDate": null,
+		"officialPublicationUrl": null,
+		"dashboardStatus": "UNDER REVIEW",
+		"dashboardSection": "Pending",
+		"humanReviewPending": true
+	},
+	"requiredCiAtMerge": {
+		"nodeHead": "afe2390ea6c3bedd2b477901a933e481ff56fc6b",
+		"nodeBuild": "success",
+		"websiteHead": "df2f4e9bf43c920a4ef5b283b9c9f0ce75fa422f",
+		"websiteVerify": "success",
+		"websiteCodeQL": "success",
+		"websiteVercelChecks": "success"
+	},
+	"postMergeCi": {
+		"nodeMainBuild": "success",
+		"websiteMainVerify": "success",
+		"websiteMainCodeQLAnalyzers": "success",
+		"npmPublishJobs": "skipped; no new npm release"
+	}
+}

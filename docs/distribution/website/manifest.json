@@ -1,70 +1,207 @@
 {
-  "templateSlugs": [
-    "01-appointment-confirmation"
-  ],
-  "acceptanceApproved": false,
-  "scope": "First appointment template review candidate. Connected-service acceptance and production deployment authorization pending.",
-  "files": [
-    {
-      "path": "apps/frontend/src/features/marketing/content/n8n-commercial.ts",
-      "artifactPath": "apps/frontend/src/features/marketing/content/n8n-commercial.ts.txt",
-      "originalSha256": null,
-      "sha256": "d63b50fdee5537f3a0f31ecc757ba78c130308cb89b96f7a4324833b24a48099"
-    },
-    {
-      "path": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
-      "artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
-      "originalSha256": null,
-      "sha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8"
-    },
-    {
-      "path": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.svg",
-      "artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.svg",
-      "originalSha256": null,
-      "sha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d"
-    },
-    {
-      "path": "apps/frontend/src/features/marketing/components/n8n-commercial.tsx",
-      "artifactPath": "apps/frontend/src/features/marketing/components/n8n-commercial.tsx.txt",
-      "originalSha256": null,
-      "sha256": "fae9be3108e20c5d9564a45d7a425425b5204060c6509d6052cd403cdfc9f497"
-    },
-    {
-      "path": "apps/frontend/src/app/(marketing)/integrations/n8n/templates/[slug]/page.tsx",
-      "artifactPath": "apps/frontend/src/app/(marketing)/integrations/n8n/templates/[slug]/page.tsx.txt",
-      "originalSha256": null,
-      "sha256": "e3061bc3c87df5e0a3808a4ff81f24ef0ce2523eb894ada31e630626d58088a2"
-    },
-    {
-      "path": "apps/frontend/src/features/marketing/components/n8n-page.tsx",
-      "artifactPath": "apps/frontend/src/features/marketing/components/n8n-page.tsx.txt",
-      "originalSha256": "5ed7a31b2a39bf436f8cf497ac6a5046608b900ac8faa99edabcb4b0b190a71f",
-      "sha256": "90d8e6766d4cc5d92e730f3bc6efe1f3090f221f52c7c218f1ecee238d9c1822"
-    },
-    {
-      "path": "apps/frontend/src/features/marketing/components/n8n-link.tsx",
-      "artifactPath": "apps/frontend/src/features/marketing/components/n8n-link.tsx.txt",
-      "originalSha256": "8e8be9cfe0437bd83099b775b1721e2e1aef181f59cc8d6fd40af5e784f9170a",
-      "sha256": "8d05949abe0cfeb2bbcea61514226b197836cb7a37ff77bf80a61f58dcc8e9f8"
-    },
-    {
-      "path": "apps/frontend/src/app/sitemap.ts",
-      "artifactPath": "apps/frontend/src/app/sitemap.ts.txt",
-      "originalSha256": "e99fc605cf7ce8da7e7df1afb76bbd7cf0d9499c451cce344288f3cb38c1013d",
-      "sha256": "dc8da9461e9794ff62c18829fd9a1e7f9f0aec45273fa4cfe3c66c422a2db75b"
-    },
-    {
-      "path": "apps/frontend/package.json",
-      "artifactPath": "apps/frontend/package.json",
-      "originalSha256": "5cd68efbc2108bd7eb1e7ca1f3f7c876cd5edc001a27e1fa380a9edd0f09e224",
-      "sha256": "c26a6a08e4a677081647dfaf30756d143633b95a89527c8ae8193da2c7fcc4f4"
-    },
-    {
-      "path": "pnpm-lock.yaml",
-      "artifactPath": "pnpm-lock.yaml",
-      "originalSha256": "e388de3fd72606ae6daf7b2ccf9eae1a8e5860faa87f6d4e728fc7d90cdaf9cf",
-      "sha256": "57aa89f7b39163d3ad9cb6ba0b4df6db7cb579d1ec56e1b5839ceb6ba09169b0"
-    }
-  ],
-  "sourceCommit": "7b4e08f12bf366aee5235d189bb7920f51daa7a5"
+	"templateSlugs": [
+		"01-appointment-confirmation",
+		"02-lead-qualification",
+		"03-instant-inbound-leads",
+		"04-missed-call-recovery",
+		"05-ai-agent-phone-tool",
+		"06-crm-sales-follow-up",
+		"07-call-summary-to-crm",
+		"08-ai-receptionist-handoff",
+		"09-ai-appointment-booking",
+		"10-authorized-payment-reminders",
+		"11-controlled-sheet-calling",
+		"12-sales-call-performance-report"
+	],
+	"publicationPreparationEligible": true,
+	"mergeDeployAuthorized": false,
+	"scope": "Reviewed publication preparation overlay with live limits disclosed. Merge and deployment require final owner authorization.",
+	"files": [
+		{
+			"path": "apps/frontend/src/features/marketing/content/n8n-commercial.ts",
+			"artifactPath": "apps/frontend/src/features/marketing/content/n8n-commercial.ts.txt",
+			"originalSha256": "17309ef84f8a41d236e6375df4aa7c70e65756efe209c73d4d049b0f590eb56a",
+			"sha256": "dc5b9b9b9c2485bae8994cd6e6bf7bd9853d34e43f802f4b7881b34647252fba"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.json",
+			"originalSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+			"sha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/01-appointment-confirmation.svg",
+			"originalSha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d",
+			"sha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.json",
+			"originalSha256": null,
+			"sha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/02-lead-qualification.svg",
+			"originalSha256": null,
+			"sha256": "49debdd0d1ce7c0971134860c3f12ce3d5e7cb1f13f694363ec0d6ba9100a336"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.json",
+			"originalSha256": null,
+			"sha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/03-instant-inbound-leads.svg",
+			"originalSha256": null,
+			"sha256": "a286f4a3047b22491d19b7adf1ff15b7282a53b76f848093274a1fd6137aa0f8"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.json",
+			"originalSha256": null,
+			"sha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/04-missed-call-recovery.svg",
+			"originalSha256": null,
+			"sha256": "226caae22de11567aec9475066333e12f52000b356dcae5c4aa85fff25826426"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.json",
+			"originalSha256": null,
+			"sha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/05-ai-agent-phone-tool.svg",
+			"originalSha256": null,
+			"sha256": "c25bdf56b6af7fa179f27510e01e2455bbbb6a872247c9de5d58b72b0d1de446"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.json",
+			"originalSha256": null,
+			"sha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/06-crm-sales-follow-up.svg",
+			"originalSha256": null,
+			"sha256": "2d5802c3bb630dfc4de59130c13cc9cdd76a733adb21c6ccdd263dba9b1b5d9f"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.json",
+			"originalSha256": null,
+			"sha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/07-call-summary-to-crm.svg",
+			"originalSha256": null,
+			"sha256": "cdfd864883fdd8ede1f5006918cf5917d9241f20aeb0d15146ef1c3ff752b601"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.json",
+			"originalSha256": null,
+			"sha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/08-ai-receptionist-handoff.svg",
+			"originalSha256": null,
+			"sha256": "74a7dfb501e4944180e0bda46a600cff3bb6c143a72d27e659743d3d4c470e76"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.json",
+			"originalSha256": null,
+			"sha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/09-ai-appointment-booking.svg",
+			"originalSha256": null,
+			"sha256": "0ea4f6a83bdb7b07ee94653a2a0c859ed3365c63607191f9cd8f68809a31c02c"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.json",
+			"originalSha256": null,
+			"sha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/10-authorized-payment-reminders.svg",
+			"originalSha256": null,
+			"sha256": "42b271e788f69f07b9c88021374dd6f8f16a03ce621ba26e50c0dddb78a95685"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.json",
+			"originalSha256": null,
+			"sha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/11-controlled-sheet-calling.svg",
+			"originalSha256": null,
+			"sha256": "02e6fd58f5eb4025178eedf10a31f5de0080ca07fe7c948462feb21e7dbd4997"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.json",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.json",
+			"originalSha256": null,
+			"sha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1"
+		},
+		{
+			"path": "apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.svg",
+			"artifactPath": "apps/frontend/public/integrations/n8n/workflows/commercial/12-sales-call-performance-report.svg",
+			"originalSha256": null,
+			"sha256": "4f28db4daa3b74dd67f6939201dd672bb74ad4a5054e62302c5fbe3ae1656a3d"
+		},
+		{
+			"path": ".prettierignore",
+			"artifactPath": ".prettierignore",
+			"originalSha256": "53b7c4642d2fe75485cc5f2045dcf0fadf00ba12a854dea0eed6d20420c0e607",
+			"sha256": "6f65bfee7ffd9e564bea0791735f68129a60cf51cd47d059cdcdb3e4de5be3b4"
+		},
+		{
+			"path": "apps/frontend/src/features/marketing/components/n8n-commercial.tsx",
+			"artifactPath": "apps/frontend/src/features/marketing/components/n8n-commercial.tsx.txt",
+			"originalSha256": "328795e2ff14ecde239831b1b15822a048702198875af1922288b0f544a9aac8",
+			"sha256": "cb3dde531c7b574c3504181449f5e8904f4770aa5ad8d0a3e7608216134477e0"
+		},
+		{
+			"path": "apps/frontend/src/app/(marketing)/integrations/n8n/templates/[slug]/page.tsx",
+			"artifactPath": "apps/frontend/src/app/(marketing)/integrations/n8n/templates/[slug]/page.tsx.txt",
+			"originalSha256": "e3061bc3c87df5e0a3808a4ff81f24ef0ce2523eb894ada31e630626d58088a2",
+			"sha256": "e3061bc3c87df5e0a3808a4ff81f24ef0ce2523eb894ada31e630626d58088a2"
+		},
+		{
+			"path": "apps/frontend/src/features/marketing/components/n8n-page.tsx",
+			"artifactPath": "apps/frontend/src/features/marketing/components/n8n-page.tsx.txt",
+			"originalSha256": "90d8e6766d4cc5d92e730f3bc6efe1f3090f221f52c7c218f1ecee238d9c1822",
+			"sha256": "90d8e6766d4cc5d92e730f3bc6efe1f3090f221f52c7c218f1ecee238d9c1822"
+		},
+		{
+			"path": "apps/frontend/src/features/marketing/components/n8n-link.tsx",
+			"artifactPath": "apps/frontend/src/features/marketing/components/n8n-link.tsx.txt",
+			"originalSha256": "8d05949abe0cfeb2bbcea61514226b197836cb7a37ff77bf80a61f58dcc8e9f8",
+			"sha256": "8d05949abe0cfeb2bbcea61514226b197836cb7a37ff77bf80a61f58dcc8e9f8"
+		},
+		{
+			"path": "apps/frontend/src/app/sitemap.ts",
+			"artifactPath": "apps/frontend/src/app/sitemap.ts.txt",
+			"originalSha256": "dc8da9461e9794ff62c18829fd9a1e7f9f0aec45273fa4cfe3c66c422a2db75b",
+			"sha256": "dc8da9461e9794ff62c18829fd9a1e7f9f0aec45273fa4cfe3c66c422a2db75b"
+		}
+	]
 }

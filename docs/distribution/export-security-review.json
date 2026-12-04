@@ -1,114 +1,114 @@
 {
-  "reviewedOn": "2026-12-03",
-  "scope": "12 public commercial workflow exports; pattern/structure checks and template review. Raw QA executions and local credentials excluded.",
-  "templates": [
-    {
-      "slug": "01-appointment-confirmation",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8"
-    },
-    {
-      "slug": "02-lead-qualification",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b"
-    },
-    {
-      "slug": "03-instant-inbound-leads",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274"
-    },
-    {
-      "slug": "04-missed-call-recovery",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732"
-    },
-    {
-      "slug": "05-ai-agent-phone-tool",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d"
-    },
-    {
-      "slug": "06-crm-sales-follow-up",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3"
-    },
-    {
-      "slug": "07-call-summary-to-crm",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1"
-    },
-    {
-      "slug": "08-ai-receptionist-handoff",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d"
-    },
-    {
-      "slug": "09-ai-appointment-booking",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034"
-    },
-    {
-      "slug": "10-authorized-payment-reminders",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a"
-    },
-    {
-      "slug": "11-controlled-sheet-calling",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90"
-    },
-    {
-      "slug": "12-sales-call-performance-report",
-      "inactive": true,
-      "noCredentialReferences": true,
-      "noPinnedData": true,
-      "fictionalPhoneExamplesOnly": true,
-      "callKeysChecked": true,
-      "sha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1"
-    }
-  ]
+	"reviewedOn": "2026-12-03",
+	"scope": "12 public commercial workflow exports; pattern/structure checks and template review. Raw QA executions and local credentials excluded.",
+	"templates": [
+		{
+			"slug": "01-appointment-confirmation",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8"
+		},
+		{
+			"slug": "02-lead-qualification",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b"
+		},
+		{
+			"slug": "03-instant-inbound-leads",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274"
+		},
+		{
+			"slug": "04-missed-call-recovery",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732"
+		},
+		{
+			"slug": "05-ai-agent-phone-tool",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d"
+		},
+		{
+			"slug": "06-crm-sales-follow-up",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3"
+		},
+		{
+			"slug": "07-call-summary-to-crm",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1"
+		},
+		{
+			"slug": "08-ai-receptionist-handoff",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d"
+		},
+		{
+			"slug": "09-ai-appointment-booking",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034"
+		},
+		{
+			"slug": "10-authorized-payment-reminders",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a"
+		},
+		{
+			"slug": "11-controlled-sheet-calling",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90"
+		},
+		{
+			"slug": "12-sales-call-performance-report",
+			"inactive": true,
+			"noCredentialReferences": true,
+			"noPinnedData": true,
+			"fictionalPhoneExamplesOnly": true,
+			"callKeysChecked": true,
+			"sha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1"
+		}
+	]
 }
