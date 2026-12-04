@@ -1,28 +1,34 @@
-> **Executed 3 December 2026:** PR #9 and #188 merged; Ringee.io page/download verified live; submission 24211 is UNDER REVIEW. See the [publication tracker](publication-tracker.md) and [evidence](publication-evidence.json).
+> **Executed 3 December 2026:** PR #9 and #188 merged; Ringee.io page/download verified live; submission #24211 is now blocked by an external n8n catalog issue internally escalated by support. No change or resubmission is requested. See the [publication tracker](publication-tracker.md) and [evidence](publication-evidence.json).
 
-# First appointment template: final publication authorization
+# Appointment confirmation: acceptance and publication request
 
-**Automatically confirm Google Calendar appointments with Ringee AI phone calls** is accepted for distribution using the owner-approved local/production-read-only evidence scope. The exact unchanged JSON remains inactive and calls disabled. SHA-256: `32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8`.
+Updated 3 December 2026. Candidate: **Automatically confirm Google Calendar appointments with Ringee AI phone calls**.
 
-## Essential and optional operations
+## Accepted evidence
 
-The essential result is the authorized reminder conversation and its actual outcome in Ringee. Calendar intake is the required source. Its live Google OAuth read, Ringee contact upsert/new call initiation and fresh elapsed asynchronous waits were not exercised in production during this acceptance. Local native/fixture/mock evidence covers those operations; genuine existing Ringee result reads and original mapping nodes passed in Cloud. The owner accepted those disclosed limits without another call or account connection. This is not a complete live end-to-end claim.
+- Existing local QA and all twelve inactive Cloud imports are complete; no full-suite rerun is required for unchanged exports.
+- Published Ringee 0.1.2 on n8n Cloud 2.49.7 passed native production credential/resource checks and seven read-only operations.
+- The actual reminder agent exposes first_name, last_name, notification, appointment_date, appointment_time and additional_context. The template’s first_name/notification mapping matches supported fields.
+- Two genuine historical reminder calls passed through the original result-read, final-status and business-result nodes: confirmed → green 10; cannot_attend → red 11. Zero new calls and zero destination writes.
+- The export is inactive, callsEnabled=false, has no credentials/pins/private resource identifiers, and matches SHA-256 `32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8`.
 
-Calendar color updates, Sheets result copies and Slack posts are optional. No live writes were performed. The [setup guide](../../workflows/commercial/01-appointment-confirmation/README.md) lists each credential/resource/schema and exact instructions to remove unneeded outputs and reconnect the result path. A connected optional node does not skip itself automatically.
+## Three channels
 
-## Reviewable publication actions
+**GitHub:** the owner already authorized commits and pushes. [Immutable public JSON](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/01-appointment-confirmation/workflow.json), verified HTTP 200/hash match. [Setup and graph](https://github.com/ringee-io/n8n-nodes-ringee/tree/release/commercial-workflows-20261203/workflows/commercial/01-appointment-confirmation). Candidate branch publication does not imply complete acceptance or official n8n approval.
 
-1. Merge the **first-template-only** n8n-node repository PR. It adds this workflow, documentation/catalog entry and a README promotion. Runtime source and npm version 0.1.2 are unchanged. Do not merge the all-twelve candidate PR for this release.
-2. Merge the **first-template-only** Ringee website PR and deploy through the existing production flow. It adds one page/card, the exact JSON/SVG, setup/disclosures, SEO, sitemap and existing attribution. The minimal direct CSS dependency reuses the already locked react-resizable version; no backend/API feature is changed. The monorepo’s existing main-branch deployment workflows also match a lockfile change.
-3. Submit existing Creator Portal draft **24211** for **human review**. Its visible metadata fields now explain optional outputs and untested live operations. Its AI-generated title is “Confirm Google Calendar appointments with Ringee AI calls and Slack”. Automated annotation feedback was reviewed against existing overview/section notes. The Submit for human review button is enabled and has not been clicked by this agent. Do not create another draft or bypass the one-pending limit.
+**Ringee.io:** first-template-only website patch prepared against the current production main branch. Target after authorized deployment: https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation. Expected JSON: /integrations/n8n/workflows/commercial/01-appointment-confirmation.json. These URLs were verified live after the authorized deployment; see publication-evidence.json. Review [patch](website/ringee-website.patch), [manifest](website/manifest.json) and [HTTP evidence](website/qa-evidence.json).
 
-Planned Ringee page after deployment: https://www.ringee.io/integrations/n8n/templates/01-appointment-confirmation.
+**n8n:** exact clean JSON loaded in the existing authenticated Creator Portal, Free selected. The current record is draft 24211 at Finalize submission; this agent did not send it for human review. [Prepared title/description](submissions/01-appointment-confirmation.md) and actual SVG diagram are available. The portal generates metadata after submission; inspect it through supported visible controls. Submission is not approval. Respect one pending slot.
 
-The workflow is already downloadable as a [public immutable candidate](https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/91bf5c0018f64c6cfed7cdc5ffcf9e67d9c5bd31/workflows/commercial/01-appointment-confirmation/workflow.json). After merge, verify its stable main-branch URL; after deployment, verify the real Ringee page/download/SVG; after submission, record pending review without claiming approval.
+## Accepted scope and final authorization
 
-[Evidence](live-acceptance.json) · [QA scope](qa-report.md) · [Tracker](publication-tracker.json) · [Prepared official description](submissions/01-appointment-confirmation.md) · [Visible portal](https://creators.n8n.io/workflows/24211/edit).
+The owner has explicitly accepted local validation and production read-only evidence for publication. **Additional Google/Slack accounts are not required.** The essential outcome is the authorized Ringee conversation and its real confirmation result. Source Calendar intake is required at customer setup; Calendar color writes, Sheets logging and Slack notifications are optional. They are connected in the unchanged export, so the guide gives exact configure-or-remove/reconnect instructions rather than implying automatic skipping.
 
-No more phone calls, account connections, npm releases or tests of the remaining eleven are part of this authorization request. Merge, production deployment and human-review submission were authorized and completed. Human approval in n8n remains pending. Commit and push permission is already recorded.
+Live evidence gaps remain truthful: the source Calendar read, Ringee contact upsert/new call initiation and elapsed asynchronous transitions have local/fixture coverage but were not freshly exercised against live accounts in this session. Optional Calendar/Sheets/Slack writes are also not live-tested. These are disclosed setup limitations accepted for distribution, not a claim of full live end-to-end testing. Zero new calls and zero external writes were made.
+
+Only final approval is requested for: (1) merging the first-template-only node and website PRs, (2) deploying that exact website revision on Ringee.io and (3) submitting the existing Creator Portal draft **24211** for human review, with the disclosed validation scope. Do not create another portal submission or merge the all-twelve candidate PR. Commit/push authorization already exists.
+
+The visible portal has advanced externally to Finalize your submission after automated review. This agent did not click Submit for AI review or Submit for human review. Existing annotation feedback is advisory and was reviewed against the existing overview/section notes. Final human-review submission remains pending authorization.
 
 ## Authorized actions completed
 

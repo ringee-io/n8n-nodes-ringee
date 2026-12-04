@@ -1,5 +1,5 @@
 {
-	"updatedOn": "2026-12-03",
+	"updatedOn": "2026-12-04",
 	"allowedStatuses": [
 		"Planned",
 		"Implemented",
@@ -26,7 +26,8 @@
 		"profileComplete": null,
 		"dashboardRecheckedOn": "2026-12-03",
 		"profileCheckNote": "n8n support confirmed verified node v0.1.2 and internally escalated #24211 catalog rejection; no change requested. Official submissions held.",
-		"guidelinesReviewedOn": "2026-12-03"
+		"guidelinesReviewedOn": "2026-12-03",
+		"supportUpdateRecordedOn": "2026-12-04"
 	},
 	"templates": [
 		{
@@ -151,12 +152,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -171,23 +172,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#02-lead-qualification",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/02-lead-qualification/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "03-instant-inbound-leads",
@@ -198,12 +221,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -218,23 +241,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#03-instant-inbound-leads",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/03-instant-inbound-leads/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "04-missed-call-recovery",
@@ -245,12 +290,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -265,23 +310,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#04-missed-call-recovery",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/04-missed-call-recovery/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "05-ai-agent-phone-tool",
@@ -292,12 +359,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -312,23 +379,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#05-ai-agent-phone-tool",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/05-ai-agent-phone-tool/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "06-crm-sales-follow-up",
@@ -339,12 +428,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -359,23 +448,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#06-crm-sales-follow-up",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/06-crm-sales-follow-up/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "07-call-summary-to-crm",
@@ -386,12 +497,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -406,23 +517,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#07-call-summary-to-crm",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/07-call-summary-to-crm/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "08-ai-receptionist-handoff",
@@ -433,12 +566,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -453,23 +586,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#08-ai-receptionist-handoff",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/08-ai-receptionist-handoff/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "09-ai-appointment-booking",
@@ -480,12 +635,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -500,23 +655,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#09-ai-appointment-booking",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/09-ai-appointment-booking/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "10-authorized-payment-reminders",
@@ -527,12 +704,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -547,23 +724,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#10-authorized-payment-reminders",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/10-authorized-payment-reminders/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "11-controlled-sheet-calling",
@@ -574,12 +773,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -594,23 +793,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#11-controlled-sheet-calling",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/11-controlled-sheet-calling/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		},
 		{
 			"slug": "12-sales-call-performance-report",
@@ -621,12 +842,12 @@
 			"qaScope": "Local real n8n 2.49.7, published Ringee 0.1.2, loopback Ringee mock, service fixtures and accelerated waits. Live service acceptance pending.",
 			"liveServiceAcceptance": false,
 			"cloudExecutionValidated": false,
-			"ringeeWebsiteStatus": "Planned",
+			"ringeeWebsiteStatus": "Ready to publish",
 			"githubStatus": "Published on GitHub",
-			"n8nSubmissionStatus": "Planned",
+			"n8nSubmissionStatus": "Ready to submit",
 			"submissionDate": null,
 			"submissionReference": null,
-			"reviewStatus": null,
+			"reviewStatus": "Not submitted; held until n8n resolves its external catalog issue",
 			"requestedChanges": [],
 			"approvalDate": null,
 			"officialPublicationUrl": null,
@@ -641,23 +862,45 @@
 				"firstSuccessfulCalls": null,
 				"payingCustomers": null
 			},
-			"nextAction": "Deferred by owner scope: retain completed local QA and Cloud import; no additional end-to-end testing or submission now.",
+			"nextAction": "Merge/deploy collection PRs only after green CI and final owner authorization. Hold official submission for n8n catalog resolution.",
 			"acceptance": {
 				"mocked": "Passed; see qa-evidence.json",
 				"productionApi": "Shared credential/resources and seven native read-only operations passed in n8n Cloud against production",
-				"connectedServices": "Pending",
+				"connectedServices": "Not live-tested; exact required operations and setup are disclosed in template-risks.md#12-sales-call-performance-report",
 				"cloudImport": "Passed; exact source imported and read back, inactive, native Ringee credential selected only in private Cloud copies",
 				"cloudExecution": "Pending",
-				"telephone": "Not run; no billable call authorized"
+				"telephone": "No new calls; prior mocked lifecycle evidence reused. Reporting/summary/receptionist handoff workflows do not initiate outbound calls."
 			},
-			"releaseEligible": false,
-			"releaseBlockers": [
-				"Connected-service acceptance incomplete",
-				"Business outcome acceptance incomplete"
-			],
-			"githubPublicationStage": "Public candidate branch; acceptance release pending",
+			"releaseEligible": true,
+			"releaseBlockers": [],
+			"githubPublicationStage": "Public candidate download; main collection publication awaits final merge authorization",
 			"githubPublicationDate": "2026-12-03",
-			"cloudImportValidated": true
+			"cloudImportValidated": true,
+			"publicationReadiness": {
+				"reviewed": true,
+				"evidenceAcceptedForPreparation": true,
+				"unverifiedOperationsDisclosed": true,
+				"sourceWorkflowSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+				"fullLiveEndToEndClaimed": false,
+				"ownerMergeDeployAuthorizationRequired": true
+			},
+			"submissionHold": {
+				"held": true,
+				"reason": "External n8n submission catalog issue investigated on #24211",
+				"submitOnlyAfter": "n8n confirms the issue is resolved and owner authorizes submission",
+				"submissionAttempted": false
+			},
+			"plannedGithubUrl": "https://raw.githubusercontent.com/ringee-io/n8n-nodes-ringee/main/workflows/commercial/12-sales-call-performance-report/workflow.json",
+			"officialSubmissionHold": "External n8n catalog issue; no upload or submission until support resolves the incident and the owner authorizes submission",
+			"publicationActions": {
+				"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+				"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+				"authorizationState": "Preparation authorized; merge and production deployment await final owner authorization",
+				"nodeMerged": false,
+				"websiteMerged": false,
+				"productionDeployed": false,
+				"humanReviewSubmitted": false
+			}
 		}
 	],
 	"acceptanceEnvironment": {
@@ -675,15 +918,16 @@
 		"allTwelveCloudImports": "Passed and read back; no activation or commercial executions"
 	},
 	"activeAcceptanceScope": {
-		"slug": "01-appointment-confirmation",
-		"ownerInstruction": "Existing local and production read-only evidence is sufficient. Publish only the first template with untested external operations disclosed. No more service connections, tests of remaining eleven or calls.",
-		"recordedOn": "2026-12-03"
+		"scope": "Prepare remaining eleven commercial templates for Ringee.io and GitHub using existing evidence",
+		"ownerInstruction": "Reuse completed tests, runtime scenarios, Cloud imports and website implementation. Disclose untested integrations. Prepare PRs and pass CI; request final merge/deploy authorization. Hold official submissions and leave #24211 unchanged.",
+		"recordedOn": "2026-12-04"
 	},
 	"publicationAuthorization": {
-		"commitAndPush": "Authorized by owner; public candidate branch pushed",
+		"commitAndPush": "Authorized for preparing the commercial collection pull requests",
 		"productionDeployment": false,
 		"officialN8nSubmission": false,
-		"billableCalls": false
+		"billableCalls": false,
+		"merge": false
 	},
 	"firstTemplatePublicationAuthorization": {
 		"authorizedByOwner": true,
@@ -709,5 +953,51 @@
 		"officialSubmissionsOnHold": true,
 		"websiteAndGithubPublicationBlocked": false,
 		"nextAction": "Await n8n follow-up. Do not modify or resubmit #24211; keep all official submissions on hold."
+	},
+	"collectionPublication": {
+		"stage": "Prepared for final review; merge/deploy require green PR checks and owner authorization",
+		"templates": [
+			"01-appointment-confirmation",
+			"02-lead-qualification",
+			"03-instant-inbound-leads",
+			"04-missed-call-recovery",
+			"05-ai-agent-phone-tool",
+			"06-crm-sales-follow-up",
+			"07-call-summary-to-crm",
+			"08-ai-receptionist-handoff",
+			"09-ai-appointment-booking",
+			"10-authorized-payment-reminders",
+			"11-controlled-sheet-calling",
+			"12-sales-call-performance-report"
+		],
+		"newTemplates": [
+			"02-lead-qualification",
+			"03-instant-inbound-leads",
+			"04-missed-call-recovery",
+			"05-ai-agent-phone-tool",
+			"06-crm-sales-follow-up",
+			"07-call-summary-to-crm",
+			"08-ai-receptionist-handoff",
+			"09-ai-appointment-booking",
+			"10-authorized-payment-reminders",
+			"11-controlled-sheet-calling",
+			"12-sales-call-performance-report"
+		],
+		"evidenceReused": {
+			"tests": 556,
+			"runtimeScenarios": 102,
+			"safetyChecks": 9,
+			"cloudImports": 12
+		},
+		"nodeRuntimeChanged": false,
+		"workflowJsonChanged": false,
+		"mergeDeployAuthorized": false,
+		"officialSubmissionsHeld": true,
+		"nodePullRequest": "https://github.com/ringee-io/n8n-nodes-ringee/pull/8",
+		"websitePullRequest": "https://github.com/ringee-io/ringee-app/pull/189",
+		"finalAuthorizationRequest": "docs/distribution/collection-publication-request.md",
+		"requiredCi": "Use current exact-head checks on PR #8 and website PR #189; all required checks must pass before merge",
+		"websiteHead": "968f552ea4b088380e0f4bb42bdca8b2199bae1d",
+		"integrityEvidence": "docs/distribution/collection-integrity-evidence.json"
 	}
 }

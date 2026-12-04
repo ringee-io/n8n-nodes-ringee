@@ -49,7 +49,12 @@
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease",
 		"docs:templates": "node scripts/build-template-docs.mjs",
-		"validate:templates": "node scripts/validate-workflows.mjs"
+		"validate:templates": "node scripts/validate-workflows.mjs",
+		"build:commercial": "node scripts/build-commercial-workflows.mjs && node scripts/build-workflow-diagrams.mjs",
+		"prepare:commercial:website": "node scripts/prepare-commercial-website.mjs",
+		"build:distribution": "node scripts/build-distribution-docs.mjs",
+		"qa:commercial:setup": "node scripts/qa-commercial-setup.mjs",
+		"qa:commercial": "node scripts/qa-commercial-n8n.mjs"
 	},
 	"files": [
 		"dist"

@@ -1,3 +1,9 @@
+## Unreleased
+
+- Add 12 commercial workflow release candidates using the published 0.1.2 node, with independent setup guides, synthetic inputs, commercial metadata and distribution tracking. Preserve the original starter download paths. No package release or production API change is required.
+- Add explicit calling enablement, permission and timezone checks, stable source-based call keys, serial processing, queued-call withdrawal and bounded analysis reads to the commercial collection. AI tool calls keep billable parameters outside model control and reconcile the accepted call by its external key.
+- Reuse completed local/mock and n8n Cloud import evidence; disclose per-template untested integrations for Ringee.io/GitHub distribution. Hold official submissions while n8n investigates its external catalog rejection of #24211. Native Ringee 0.1.2, exact workflow exports and production APIs remain unchanged.
+
 # Changelog
 
 All notable changes. Format: [Keep a Changelog](https://keepachangelog.com), versions follow [semver](https://semver.org). A release that needs a newer Ringee says so under **Needs Ringee**.

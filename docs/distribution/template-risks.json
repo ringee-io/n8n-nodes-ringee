@@ -1,0 +1,268 @@
+{
+	"reviewedAtUtc": "2026-12-04T03:37:48.208134+00:00",
+	"scope": "Remaining eleven; exported workflow JSON and graphs unchanged. No live calls, external account writes or official submissions performed.",
+	"evidenceReused": {
+		"repositoryTests": 556,
+		"runtimeScenarios": 102,
+		"additionalSafetyChecks": 9,
+		"cloudImports": 12,
+		"fixtureEvidence": "qa-evidence.json",
+		"cloudImportEvidence": "Prior native Cloud imports recorded separately; source SHA-256 matches exact imported files."
+	},
+	"templates": [
+		{
+			"core": "Read an approved Sheets queue, make the permitted Ringee conversation and retain its actual outcome for sales handoff.",
+			"untested": [
+				"Google Sheets trigger and result upsert",
+				"Slack message delivery",
+				"New live call initiation and fresh asynchronous completion"
+			],
+			"limits": [
+				"Published Ringee 0.1.2 does not expose a direct qualification score. Routing uses actual supported outcomes, not an invented score.",
+				"Use a unique input record ID, current source permission/suppression evidence and a recipient IANA timezone. Configure the selected result tab and Slack channel."
+			],
+			"slug": "02-lead-qualification",
+			"title": "Qualify new leads with Ringee AI voice calls and Google Sheets",
+			"services": ["Ringee", "Google Sheets", "Slack"],
+			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+			"sourceSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 29,
+			"nativeRingeeNodes": 5,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Accept a trusted authenticated lead payload, make the permitted call and update HubSpot contact properties when a real email is present.",
+			"untested": [
+				"Production authenticated-intake delivery",
+				"HubSpot contact upsert and custom properties",
+				"Google Sheets result upsert and Slack post",
+				"New live call initiation and fresh completion"
+			],
+			"limits": [
+				"A webhook payload must come from a trusted form/CRM and cannot invent permission. Configure native header authentication and replace source placeholders.",
+				"HubSpot writes contact properties, not a timeline-note engagement. Missing email skips that write. Connected destinations must be configured; failure after initiation requires reconciliation, never a replacement call."
+			],
+			"slug": "03-instant-inbound-leads",
+			"title": "Call new inbound leads instantly with Ringee AI and HubSpot",
+			"services": ["Ringee", "Authenticated webhook", "HubSpot", "Google Sheets", "Slack"],
+			"credentials": [
+				"Ringee API",
+				"HubSpot OAuth2",
+				"Google Sheets OAuth2",
+				"Slack OAuth2",
+				"n8n HTTP Header Auth for the intake webhook"
+			],
+			"sourceSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 32,
+			"nativeRingeeNodes": 5,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Verify a genuine missed inbound event and an authoritative permission row before one controlled callback per caller/local day.",
+			"untested": [
+				"Genuine production missed-call delivery and detail reconciliation",
+				"Google Sheets permission lookup/result write",
+				"Slack notification and a new real callback"
+			],
+			"limits": [
+				"A missed call is not consent. Call Get establishes inbound human direction because call.missed alone does not. Keep callback permissions separate from result rows.",
+				"Configure the native Ringee Trigger signing secret, HTTPS production URL and subscribed events. HMAC freshness, loop guards and bounded dedupe were checked locally; delivery is not exactly once."
+			],
+			"slug": "04-missed-call-recovery",
+			"title": "Recover missed inbound calls with authorized Ringee AI callbacks",
+			"services": ["Ringee", "Ringee Trigger", "Google Sheets", "Slack"],
+			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+			"sourceSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 32,
+			"nativeRingeeNodes": 8,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Let a native n8n AI Agent use a Ringee phone tool for an already approved fixed recipient and call identity.",
+			"untested": [
+				"Live OpenAI/model-provider credentials, tool invocation and selected model behavior",
+				"Production authenticated intake",
+				"Sheets result upsert, Slack post and fresh telephone lifecycle"
+			],
+			"limits": [
+				"Recipient, agent and idempotency key stay outside model control. A model response cannot grant consent or change the approved billable target. Destructive operations are not tools.",
+				"Use the documented n8n 2.49.7/Ringee 0.1.2 native generated Tool variant. Configure a tool-capable chat model; self-hosted community-tool usage must be enabled where required."
+			],
+			"slug": "05-ai-agent-phone-tool",
+			"title": "Give your n8n AI Agent an approved Ringee phone call tool",
+			"services": [
+				"Ringee",
+				"Authenticated webhook",
+				"n8n AI Agent",
+				"OpenAI-compatible chat model",
+				"Google Sheets",
+				"Slack"
+			],
+			"credentials": [
+				"Ringee API",
+				"Google Sheets OAuth2",
+				"Slack OAuth2",
+				"n8n HTTP Header Auth for the intake webhook",
+				"Chat-model API credential"
+			],
+			"sourceSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 38,
+			"nativeRingeeNodes": 10,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Use an authorized due-activity webhook, enrich the HubSpot contact and retain the Ringee outcome with a follow-up task queue.",
+			"untested": [
+				"CRM automation delivery, HubSpot contact read/upsert and properties",
+				"Sheets results/task upserts and Slack post",
+				"New live call initiation and fresh asynchronous completion"
+			],
+			"limits": [
+				"The customer CRM automation supplies a stable due-activity ID and permission evidence. This export does not poll or create a native HubSpot engagement.",
+				"Follow-up tasks are upserted in a dedicated Sheets Tasks tab. Match real email and configure the four documented HubSpot text properties; preserve activity IDs for duplicate prevention."
+			],
+			"slug": "06-crm-sales-follow-up",
+			"title": "Automate authorized HubSpot sales follow-up calls with Ringee",
+			"services": ["Ringee", "Authenticated webhook", "HubSpot", "Google Sheets", "Slack"],
+			"credentials": [
+				"Ringee API",
+				"HubSpot OAuth2",
+				"Google Sheets OAuth2",
+				"Slack OAuth2",
+				"n8n HTTP Header Auth for the intake webhook"
+			],
+			"sourceSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 37,
+			"nativeRingeeNodes": 5,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Read supported Ringee conversation results and write summary/outcome contact properties to HubSpot, with a Sheets follow-up queue.",
+			"untested": [
+				"Genuine production completion/recording events for this workflow",
+				"HubSpot contact-property upsert",
+				"Sheets result/task upserts and Slack message delivery"
+			],
+			"limits": [
+				"Available transcript text stays in the Conversation record/Ringee; the export does not copy it to HubSpot or Slack by default. CRM summary writes are essential to the advertised CRM sync and require configuration.",
+				"Analysis/transcripts can be missing or delayed; bounded reads retain analysis_pending. A real email is required for the CRM match. Follow-up tasks use Sheets, not duplicate-prone CRM engagements. This workflow initiates no calls."
+			],
+			"slug": "07-call-summary-to-crm",
+			"title": "Summarize Ringee phone calls and update HubSpot automatically",
+			"services": ["Ringee", "Ringee Trigger", "HubSpot", "Google Sheets", "Slack"],
+			"credentials": ["Ringee API", "HubSpot OAuth2", "Google Sheets OAuth2", "Slack OAuth2"],
+			"sourceSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 26,
+			"nativeRingeeNodes": 3,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Route the actual completed inbound Ringee receptionist conversation to a team channel and CRM contact.",
+			"untested": [
+				"A genuine inbound receptionist call/event and delayed analysis",
+				"HubSpot contact properties, Sheets result upsert and Slack handoff"
+			],
+			"limits": [
+				"The receptionist answers inside Ringee and must already be assigned to a number. This workflow coordinates records and notifications; it is not a live phone-transfer operation.",
+				"Use supported returned fields, not an assumed department/urgency schema. Missing email skips CRM; incomplete analysis requires human review. Configure retained handoff destinations. This workflow initiates no outbound call."
+			],
+			"slug": "08-ai-receptionist-handoff",
+			"title": "Connect your Ringee AI receptionist to Slack and HubSpot",
+			"services": ["Ringee", "Ringee Trigger", "HubSpot", "Google Sheets", "Slack"],
+			"credentials": ["Ringee API", "HubSpot OAuth2", "Google Sheets OAuth2", "Slack OAuth2"],
+			"sourceSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 23,
+			"nativeRingeeNodes": 3,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Call eligible prospects with an existing Ringee booking agent, then sync genuine meeting.created events to a booking log.",
+			"untested": [
+				"Live Sheets intake/result/booking upserts and Slack posts",
+				"The agent's real calendar write and genuine production meeting.created delivery",
+				"A new live booking call and asynchronous completion"
+			],
+			"limits": [
+				"Configure the booking agent and its connected calendar in Ringee. A meeting_booked outcome alone does not prove an external calendar write.",
+				"Sync the actual meetingId/scheduledAt/duration and optional externalEventId from the signed event. Never create a second Calendar event from an outcome or depend on an appointment object absent from the published result serializer."
+			],
+			"slug": "09-ai-appointment-booking",
+			"title": "Book appointments through Ringee AI calls and sync the booking log",
+			"services": ["Ringee", "Google Sheets", "Ringee Trigger", "Slack"],
+			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+			"sourceSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 35,
+			"nativeRingeeNodes": 6,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Read eligible authorized invoice rows and record the reminder conversation for staff review.",
+			"untested": [
+				"Live Sheets invoice reads/result upserts and Slack delivery",
+				"Configured reminder agent behavior and a fresh real call"
+			],
+			"limits": [
+				"Only authorized, open, undisputed invoices in the documented due window qualify. Paid/disputed/previously attempted records are held.",
+				"The agent must not collect card/bank credentials, passwords or payment tokens. The workflow neither charges a customer nor marks an invoice paid; staff verify payment in the billing system."
+			],
+			"slug": "10-authorized-payment-reminders",
+			"title": "Send authorized invoice reminder calls with Ringee AI and Google Sheets",
+			"services": ["Ringee", "Google Sheets", "Slack"],
+			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+			"sourceSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 30,
+			"nativeRingeeNodes": 5,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Process a small approved Sheets queue serially with persistent call identities and explicit hold reasons.",
+			"untested": [
+				"Live Sheets queue/result operations and Slack notification",
+				"Fresh real batch calling and asynchronous provider timing"
+			],
+			"limits": [
+				"Default one call per run; hard cap five. This is a per-execution count limit, not a global currency budget or cross-execution mutex.",
+				"No public DNC-query or hard spending-budget operation is used. Supply authoritative suppression/permission data and monitor credit; keep stable row IDs and namespace after an ambiguous initiation."
+			],
+			"slug": "11-controlled-sheet-calling",
+			"title": "Turn Google Sheets contacts into controlled Ringee AI call batches",
+			"services": ["Ringee", "Google Sheets", "Slack"],
+			"credentials": ["Ringee API", "Google Sheets OAuth2", "Slack OAuth2"],
+			"sourceSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 30,
+			"nativeRingeeNodes": 5,
+			"graphUnchanged": true
+		},
+		{
+			"core": "Aggregate actual public Ringee call records into a scheduled Slack activity report.",
+			"untested": [
+				"The real reporting-period dataset/pagination for this workflow",
+				"Slack destination/permissions and scheduled delivery"
+			],
+			"limits": [
+				"Completed is not proof of an answered or successful sales call. Use answeredAt, recorded duration and canonical outcomes; do not infer revenue, conversion, cost or qualification scores.",
+				"Configure the reporting period, schedule/timezone, Ringee credential and Slack channel. Empty periods still produce a report; local pagination coverage included 205 records. This workflow initiates no calls."
+			],
+			"slug": "12-sales-call-performance-report",
+			"title": "Send daily or weekly Ringee sales call reports to Slack",
+			"services": ["Ringee", "Slack"],
+			"credentials": ["Ringee API", "Slack OAuth2"],
+			"sourceSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+			"cloudImportPassed": true,
+			"cloudImportedNodes": 10,
+			"nativeRingeeNodes": 1,
+			"graphUnchanged": true
+		}
+	],
+	"limits": "Connected services and fresh telephone lifecycles are not fully live-tested. Core CRM/report/booking outputs remain required where advertised; they are not all relabeled optional."
+}

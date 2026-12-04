@@ -1,0 +1,176 @@
+{
+	"verifiedOn": "2026-12-04",
+	"scope": "Read-only publication artifact integrity and scope checks; no workflow execution, Cloud import, live integration, call or deployment.",
+	"evidenceReused": {
+		"workspaceTests": 556,
+		"isolatedCandidateTests": 542,
+		"runtimeScenarios": 102,
+		"additionalSafetyChecks": 9,
+		"cloudImports": 12
+	},
+	"templates": [
+		{
+			"slug": "01-appointment-confirmation",
+			"workflowSha256": "32e6e09d3eddd1ddfb3d43b8f742473e4f182f8d760a366680bf4b6f385827f8",
+			"diagramSha256": "d619156b2968dd638cd2e0e82f9e3b5ee11fe96779e10cddf613357c13facf6d",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "02-lead-qualification",
+			"workflowSha256": "4ad1e0967c8f6bb01c8a9fa4ce708a031655fddd51df6308c1344accfa7e6a0b",
+			"diagramSha256": "49debdd0d1ce7c0971134860c3f12ce3d5e7cb1f13f694363ec0d6ba9100a336",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "03-instant-inbound-leads",
+			"workflowSha256": "99e29ebd6d07894ccd5682ee316f9aafdf2f6a95bac2597098eaa9396f071274",
+			"diagramSha256": "a286f4a3047b22491d19b7adf1ff15b7282a53b76f848093274a1fd6137aa0f8",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "04-missed-call-recovery",
+			"workflowSha256": "288b7a9193554ba33286e9272517ce672514be4b11be93015e552ab64d037732",
+			"diagramSha256": "226caae22de11567aec9475066333e12f52000b356dcae5c4aa85fff25826426",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "05-ai-agent-phone-tool",
+			"workflowSha256": "c021b7a3ff755da85d838e63310239495cb6459bab6b0c773a3c1d61755b331d",
+			"diagramSha256": "c25bdf56b6af7fa179f27510e01e2455bbbb6a872247c9de5d58b72b0d1de446",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "06-crm-sales-follow-up",
+			"workflowSha256": "ab17e5764ab0c070ee2caea35e7e2d5ab4adf3ae829b3ba40b8709669b4dd3d3",
+			"diagramSha256": "2d5802c3bb630dfc4de59130c13cc9cdd76a733adb21c6ccdd263dba9b1b5d9f",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "07-call-summary-to-crm",
+			"workflowSha256": "783a745497f3374396c6de1d1969948a64f5c0e0ead1f66b7a6c641f00b3fad1",
+			"diagramSha256": "cdfd864883fdd8ede1f5006918cf5917d9241f20aeb0d15146ef1c3ff752b601",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "08-ai-receptionist-handoff",
+			"workflowSha256": "61b8821dca5e4ebe95fb87cd902563a53287229c29449fcf344332395906f03d",
+			"diagramSha256": "74a7dfb501e4944180e0bda46a600cff3bb6c143a72d27e659743d3d4c470e76",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "09-ai-appointment-booking",
+			"workflowSha256": "70c3b264dc2f2235fbb7dc6695fcdc2f90113309a6cd21536daa26e880dca034",
+			"diagramSha256": "0ea4f6a83bdb7b07ee94653a2a0c859ed3365c63607191f9cd8f68809a31c02c",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "10-authorized-payment-reminders",
+			"workflowSha256": "78468ab4627cd79bb9b0f81e0a4689d05ea15e1ad15cc757969d91f8ac6baa2a",
+			"diagramSha256": "42b271e788f69f07b9c88021374dd6f8f16a03ce621ba26e50c0dddb78a95685",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "11-controlled-sheet-calling",
+			"workflowSha256": "acf51de2284fd8d2863673fc02dec59e470838e4352acd3e144aab763f84fe90",
+			"diagramSha256": "02e6fd58f5eb4025178eedf10a31f5de0080ca07fe7c948462feb21e7dbd4997",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		},
+		{
+			"slug": "12-sales-call-performance-report",
+			"workflowSha256": "27b26e782f0a135ad9ded31b1640027d1f59cf3e11a6421b9775f6eab27fb9f1",
+			"diagramSha256": "4f28db4daa3b74dd67f6939201dd672bb74ad4a5054e62302c5fbe3ae1656a3d",
+			"retainedRuntimeAndCloudHashesMatch": true,
+			"websiteBytesMatch": true,
+			"inactiveCredentialFreeExport": true,
+			"nativeRingeePreserved": true,
+			"documentationPrepared": true,
+			"seoPrepared": true,
+			"integrationLimitsDisclosed": true
+		}
+	],
+	"firstTemplateFilesUnchangedFromPublishedMain": true,
+	"nodeRuntimeUnchangedFromPublishedMain": true,
+	"packageVersion": "0.1.2",
+	"sourceHashes": {
+		"apps/frontend/src/features/marketing/content/n8n-commercial.ts": "dc5b9b9b9c2485bae8994cd6e6bf7bd9853d34e43f802f4b7881b34647252fba",
+		"apps/frontend/src/features/marketing/components/n8n-commercial.tsx": "cb3dde531c7b574c3504181449f5e8904f4770aa5ad8d0a3e7608216134477e0"
+	},
+	"inheritedWebsiteBehavior": [
+		"existing static template route and unknown-slug notFound",
+		"metadata/canonical builder",
+		"SoftwareSourceCode JSON-LD",
+		"collection rendering",
+		"sitemap mapping",
+		"template-level account attribution"
+	],
+	"productionHttpVerification": "Deferred until authorized deployment. Retain historical website QA separately.",
+	"requiredCi": "Must pass on the final PR heads before merge authorization is executed",
+	"officialN8nSubmissions": "Held; #24211 unchanged under external n8n catalog investigation",
+	"newCalls": 0
+}

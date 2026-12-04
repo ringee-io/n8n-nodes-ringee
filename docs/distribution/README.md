@@ -1,9 +1,28 @@
-# Appointment confirmation publication
+# Ringee commercial workflow distribution
 
-This release adds only the first commercial template: [Automatically confirm Google Calendar appointments with Ringee AI phone calls](../../workflows/commercial/01-appointment-confirmation/README.md).
+Updated **4 December 2026**. The first appointment template is live on Ringee.io and GitHub main. The remaining eleven are prepared for the same publication process: scoped repository PRs, passing CI, final owner merge/deployment authorization, then production verification.
 
-The owner accepted existing local validation and n8n Cloud production read-only evidence for distribution. Calendar intake is required at customer setup. Calendar color writes, Sheets result copies and Slack notifications are optional and were not tested against live connected accounts; configure or remove them as documented. No complete live end-to-end claim is made.
+n8n support confirmed that **v0.1.2 is correctly listed as verified** and internally escalated the catalog rejection of **#24211**. Support said: "There's nothing you need to change for now, and we'll follow up here." That submission stays unchanged. All official n8n submissions remain held; Ringee.io and GitHub distribution proceed independently.
 
-[Acceptance and final authorization](appointment-publication-request.md) · [Sanitized evidence](live-acceptance.json) · [QA scope](qa-report.md) · [Tracker](publication-tracker.json) · [Prepared official description](submissions/01-appointment-confirmation.md).
+## Review the collection
 
-The remaining eleven candidates stay on the separate [commercial candidate branch](https://github.com/ringee-io/n8n-nodes-ringee/tree/release/commercial-workflows-20261203/workflows/commercial). Their tests and imports are retained; this first release adds no files or new tests for those eleven. No npm release or Ringee runtime/API change is included.
+- [Twelve workflows, setup guides, examples and diagrams](../../workflows/commercial/README.md)
+- [Publication tracker](publication-tracker.md) and [machine-readable state](publication-tracker.json)
+- [Final publication request and rollout](collection-publication-request.md)
+- [Template-specific risks and untested external integrations](template-risks.md)
+- [Retained QA report](qa-report.md), [102 runtime scenarios](qa-evidence.json), [Cloud imports](cloud-import-evidence.json) and [read-only production acceptance](live-acceptance.json)
+- [Clean export review](export-security-review.json), [bundle hashes](bundle-manifest.json), [compatibility](technical-compatibility-matrix.md) and [priority matrix](commercial-priority-matrix.md)
+- [SEO metadata](seo-metadata.json), [acquisition and attribution](distribution-and-attribution-report.md) and [existing-site overlay](website/README.md)
+- [Prepared official submission copy](submissions/README.md), [metadata and hashes](submission-metadata.json), and [recorded portal requirements](official-n8n-submission-requirements.md)
+
+## Evidence and publication scope
+
+Reuse the completed **556-test workspace baseline**, **102 local runtime scenarios**, **nine additional safety checks**, **twelve successful n8n Cloud imports**, and the existing website implementation. The isolated candidate previously passed 542 tests; it excludes unrelated unpublished node work included in the 556-test workspace. CI on the publication PRs checks the actual release revisions. No completed runtime scenarios, Cloud imports or live integrations are rerun for distribution.
+
+Local mocked services and inactive imports do not prove complete live connected-service behavior. The review records the actual gaps for Google Calendar/Sheets, HubSpot, Slack, authenticated intake, event delivery, model tools and fresh calling lifecycles per template. Shared read-only Ringee production checks and genuine historical reminder outcomes remain separate evidence. Zero new calls are authorized or needed.
+
+## Release boundaries
+
+The release contains marketing pages, exact JSON downloads, diagrams, guides, catalog metadata and publication records. It uses native Ringee nodes from published **0.1.2**. It changes no community-node runtime, npm version, production API or #24211 submission. All exports remain inactive, credential-free and unchanged from their validated hashes. Merge the GitHub collection before deploying the website so its guide and review links resolve on main.
+
+`workflows/catalog.json` remains the metadata source. `npm run docs:templates` updates catalog documentation. Website preparation uses `node scripts/prepare-commercial-website.mjs /path/to/ringee --eligible-only` and the overlay hash/patch helper. Do not regenerate workflow JSON or overwrite publication history to perform this release. Final merge and deployment remain pending owner authorization.
